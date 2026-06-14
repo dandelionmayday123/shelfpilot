@@ -69,15 +69,83 @@ model User {
   listingJobs     ListingJob[]
   imagePlanJobs   ImagePlanJob[]
   appChats        AppChat[]
+  products        Product[]
 
   @@index([companyId])
   @@map("auth_users")
+}
+
+/// User-owned product (「我的商品」). Central entity that strings together
+/// listing copy, image plans, and studio chats. Holds the raw onboarding
+/// material (`rawDescription`) plus optional AI-extracted structured fields.
+model Product {
+  id                String   @id @default(cuid())
+  userId            String
+  companyId         String?
+  name              String
+  brand             String?
+  marketplace       String   @default("US")
+  /// Original free-form onboarding text kept verbatim for re-extraction.
+  rawDescription    String?
+  sellingPointsJson Json     @default("[]")
+  attributesJson    Json     @default("{}")
+  targetAudience    String?
+  useCasesJson      Json     @default("[]")
+  /// Last extraction metadata: { model, extractedAt, fieldSources, confidence }.
+  extractionMeta    Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user            User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  competitorLinks ProductCompetitor[]
+  assets          ProductAsset[]
+  listingJobs     ListingJob[]
+  imagePlanJobs   ImagePlanJob[]
+  studioChats     AppChat[]
+
+  @@index([userId, updatedAt])
+  @@index([companyId])
+  @@map("products")
+}
+
+/// Links a Product to a cached `AsinProduct` competitor (FK, not text snapshot).
+model ProductCompetitor {
+  id            String   @id @default(cuid())
+  productId     String
+  asinProductId String
+  createdAt     DateTime @default(now())
+
+  product     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  asinProduct AsinProduct @relation(fields: [asinProductId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, asinProductId])
+  @@index([productId])
+  @@index([asinProductId])
+  @@map("product_competitors")
+}
+
+/// Product-scoped media asset (素材库). `kind`: uploaded | generated | imported.
+model ProductAsset {
+  id        String   @id @default(cuid())
+  productId String
+  url       String
+  kind      String   @default("uploaded")
+  name      String?
+  source    String?
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([productId, createdAt])
+  @@map("product_assets")
 }
 
 /// Chat sessions for the AI gateway (Postgres source of truth; replaces legacy file + Drizzle Chat for this app).
 model AppChat {
   id         String   @id
   userId     String
+  productId  String?
   title      String
   visibility String   @default("private")
   status     String   @default("active")
@@ -85,10 +153,12 @@ model AppChat {
   updatedAt  DateTime @updatedAt
 
   user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product  Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
   messages AppChatMessage[]
   votes    AppChatVote[]
 
   @@index([userId, updatedAt])
+  @@index([productId])
   @@map("app_chats")
 }
 
@@ -216,6 +286,7 @@ model ListingGeneration {
 model ListingJob {
   id          String   @id @default(cuid())
   userId      String
+  productId   String?
   title       String
   marketplace String   @default("US")
   productInfo String   @default("")
@@ -228,10 +299,12 @@ model ListingJob {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([userId, updatedAt])
   @@index([userId, state])
+  @@index([productId])
   @@map("listing_jobs")
 }
 
@@ -240,6 +313,7 @@ model ListingJob {
 model ImagePlanJob {
   id                 String   @id @default(cuid())
   userId             String
+  productId          String?
   title              String
   notes              String   @default("")
   imageCount         Int      @default(7)
@@ -250,9 +324,11 @@ model ImagePlanJob {
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
   @@index([userId, updatedAt])
+  @@index([productId])
   @@map("image_plan_jobs")
 }
 
@@ -300,6 +376,7 @@ model AsinProduct {
   updatedAt          DateTime @updatedAt
 
   companyLinks CompanyAsinProduct[]
+  productLinks ProductCompetitor[]
 
   @@unique([asin, amazonDomain])
   @@index([asin])

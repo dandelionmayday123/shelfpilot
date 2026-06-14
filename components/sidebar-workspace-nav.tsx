@@ -19,6 +19,8 @@ export function SidebarWorkspaceNav({ user }: { user: User | undefined }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
 
+  const onCatalog =
+    pathname === "/catalog" || pathname?.startsWith("/catalog/") === true;
   const onQueue =
     pathname === "/queue" || pathname?.startsWith("/queue/") === true;
   const onProducts =
@@ -38,6 +40,13 @@ export function SidebarWorkspaceNav({ user }: { user: User | undefined }) {
       </SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild isActive={onCatalog}>
+              <Link href="/catalog" onClick={() => setOpenMobile(false)}>
+                <span>{t("catalog.sidebar.entry")}</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={onQueue}>
               <Link href="/queue" onClick={() => setOpenMobile(false)}>
