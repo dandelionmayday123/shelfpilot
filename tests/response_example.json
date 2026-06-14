@@ -1,0 +1,1525 @@
+{
+    "request_info": {
+      "success": true,
+      "credits_used": 1,
+      "credits_remaining": 99,
+      "credits_used_this_request": 1
+    },
+    "request_parameters": {
+      "amazon_domain": "amazon.com",
+      "asin": "B0BS1RT9S2",
+      "type": "product"
+    },
+    "request_metadata": {
+      "created_at": "2026-06-05T08:06:25.711Z",
+      "processed_at": "2026-06-05T08:06:33.862Z",
+      "total_time_taken": 8.15,
+      "amazon_url": "https://www.amazon.com/dp/B0BS1RT9S2?th=1&psc=1"
+    },
+    "product": {
+      "title": "Sony WH-CH520 Wireless Headphones Bluetooth On-Ear Headset with Microphone and up to 50 Hours Battery Life with Quick Charging, Blue",
+      "search_alias": {
+        "title": "Electronics",
+        "value": "search-alias=electronics"
+      },
+      "keywords": "Sony WH-CH520 Wireless Headphones Bluetooth On-Ear Headset with Microphone and up to 50 Hours Battery Life with Quick Charging, Blue",
+      "keywords_list": [
+        "Sony WH-CH520 Wireless Headphones Bluetooth On-Ear Headset with Microphone and up to 50 Hours Battery Life with Quick Charging",
+        "Blue"
+      ],
+      "is_collection": false,
+      "asin": "B0BS1RT9S2",
+      "parent_asin": "B0BWK6B2T4",
+      "gtin": "027242925472",
+      "link": "https://www.amazon.com/Sony-WH-CH520-Headphones-Bluetooth-Microphone/dp/B0BS1RT9S2",
+      "brand": "Sony",
+      "protection_plans": [
+        {
+          "name": "2-Year Protection Plan",
+          "duration_months": 24,
+          "price": {
+            "value": "5.99",
+            "billing_type": "one_time"
+          }
+        },
+        {
+          "name": "3-Year Protection Plan",
+          "duration_months": 36,
+          "price": {
+            "value": "7.99",
+            "billing_type": "one_time"
+          }
+        },
+        {
+          "name": "Complete Protect",
+          "description": "One plan covers all eligible past and future purchases",
+          "renewal_policy": "Best Value",
+          "price": {
+            "value": "16.99",
+            "billing_type": "monthly"
+          }
+        }
+      ],
+      "sell_on_amazon": false,
+      "variants": [
+        {
+          "asin": "B0BS1PRC4L",
+          "title": "Black",
+          "is_current_product": false,
+          "link": "https://www.amazon.com/dp/B0BS1PRC4L?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/41lArSiD5hL._AC_SL1200_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/41lArSiD5hL._AC_SL1200_.jpg"
+            }
+          ]
+        },
+        {
+          "asin": "B0DY918NGN",
+          "title": "Pink",
+          "is_current_product": false,
+          "link": "https://www.amazon.com/dp/B0DY918NGN?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "Pink"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/61QmoIufSAL._AC_SL1500_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/61QmoIufSAL._AC_SL1500_.jpg"
+            }
+          ]
+        },
+        {
+          "asin": "B0BS1RT9S2",
+          "title": "Blue",
+          "is_current_product": true,
+          "link": "https://www.amazon.com/dp/B0BS1RT9S2?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/41JACWT-wWL._AC_SL1200_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/41JACWT-wWL._AC_SL1200_.jpg"
+            }
+          ]
+        },
+        {
+          "asin": "B0BS1QB15L",
+          "title": "White",
+          "is_current_product": false,
+          "link": "https://www.amazon.com/dp/B0BS1QB15L?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/41PA8xgXx4L._AC_SL1200_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/41PA8xgXx4L._AC_SL1200_.jpg"
+            }
+          ]
+        },
+        {
+          "asin": "B0DY8XNFP9",
+          "title": "Yellow",
+          "is_current_product": false,
+          "link": "https://www.amazon.com/dp/B0DY8XNFP9?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "Yellow"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/61rkvvibupL._AC_SL1500_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/61rkvvibupL._AC_SL1500_.jpg"
+            }
+          ]
+        },
+        {
+          "asin": "B0BSGQL41X",
+          "title": "Cappuccino",
+          "is_current_product": false,
+          "link": "https://www.amazon.com/dp/B0BSGQL41X?th=1&psc=1",
+          "dimensions": [
+            {
+              "name": "Color",
+              "value": "Cappuccino"
+            }
+          ],
+          "main_image": "https://m.media-amazon.com/images/I/41fn3hNjnRL._AC_SL1000_.jpg",
+          "images": [
+            {
+              "variant": "MAIN",
+              "link": "https://m.media-amazon.com/images/I/41fn3hNjnRL._AC_SL1000_.jpg"
+            }
+          ]
+        }
+      ],
+      "variant_asins_flat": "B0BS1PRC4L,B0DY918NGN,B0BS1RT9S2,B0BS1QB15L,B0DY8XNFP9,B0BSGQL41X",
+      "proposition_65_warning": false,
+      "has_size_guide": true,
+      "add_on_item": {
+        "is_add_on_item": true
+      },
+      "documents": [
+        {
+          "name": "User Manual (PDF)",
+          "link": "https://m.media-amazon.com/images/I/B1fDXfYsFNL.pdf"
+        }
+      ],
+      "categories": [
+        {
+          "name": "Electronics",
+          "link": "https://www.amazon.com/electronics-store/b/ref=dp_bc_1?ie=UTF8&node=172282",
+          "category_id": "172282"
+        },
+        {
+          "name": "Headphones, Earbuds & Accessories",
+          "link": "https://www.amazon.com/Headphones-Earbuds-Accessories/b/ref=dp_bc_2?ie=UTF8&node=24046923011",
+          "category_id": "24046923011"
+        },
+        {
+          "name": "Headphones & Earbuds",
+          "link": "https://www.amazon.com/Headphones-Accessories-Supplies/b/ref=dp_bc_3?ie=UTF8&node=172541",
+          "category_id": "172541"
+        },
+        {
+          "name": "On-Ear Headphones",
+          "link": "https://www.amazon.com/On-Ear-Headphones/b/ref=dp_bc_4?ie=UTF8&node=12097480011",
+          "category_id": "12097480011"
+        }
+      ],
+      "categories_flat": "Electronics > Headphones, Earbuds & Accessories > Headphones & Earbuds > On-Ear Headphones",
+      "description": "High quality sound and comfortable, all-day listening in a wireless headphone. The WH-CH520 have an ultra-long battery life of up to 50 hours and a 3-minute quick charge gives you up to 1.5 hours of audio playback.",
+      "sub_title": {
+        "text": "Visit the Sony Store",
+        "link": "https://www.amazon.com/stores/Sony/page/AEA5D08A-7FC6-45D4-B121-C8A6FA25219F?lp_asin=B0BS1RT9S2&ref_=ast_bln&store_ref=bl_ast_dp_brandlogo_sto"
+      },
+      "amazons_choice": {
+        "badge_text": "Amazon's  Choice"
+      },
+      "marketplace_id": "ATVPDKIKX0DER",
+      "promotions": [
+        {
+          "name": "Limited time deal"
+        }
+      ],
+      "rating": 4.5,
+      "rating_breakdown": {
+        "five_star": {
+          "percentage": 76,
+          "count": 24757
+        },
+        "four_star": {
+          "percentage": 12,
+          "count": 3909
+        },
+        "three_star": {
+          "percentage": 5,
+          "count": 1629
+        },
+        "two_star": {
+          "percentage": 2,
+          "count": 652
+        },
+        "one_star": {
+          "percentage": 5,
+          "count": 1629
+        }
+      },
+      "ratings_total": 32575,
+      "main_image": {
+        "link": "https://m.media-amazon.com/images/I/41JACWT-wWL.jpg"
+      },
+      "images": [
+        {
+          "link": "https://m.media-amazon.com/images/I/811UeUfPYdL._AC_SL1500_.jpg",
+          "variant": "PT01"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/91tTIC0vQML._AC_SL1500_.jpg",
+          "variant": "PT02"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/81gqmwsufOL._AC_SL1500_.jpg",
+          "variant": "PT03"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/81bncfm5veL._AC_SL1500_.jpg",
+          "variant": "PT04"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/41gRLKXlONL._AC_SL1200_.jpg",
+          "variant": "PT05"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/51UBVW9enzL._AC_SL1200_.jpg",
+          "variant": "PT06"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/71Le-tTWbsL._AC_SL1500_.jpg",
+          "variant": "PT07"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/41jR+301vvL._AC_SL1200_.jpg",
+          "variant": "PT08"
+        },
+        {
+          "link": "https://m.media-amazon.com/images/I/41CfkMqSbsL._AC_SL1200_.jpg",
+          "variant": "PT09"
+        }
+      ],
+      "images_count": 9,
+      "images_flat": "https://m.media-amazon.com/images/I/811UeUfPYdL._AC_SL1500_.jpg,https://m.media-amazon.com/images/I/91tTIC0vQML._AC_SL1500_.jpg,https://m.media-amazon.com/images/I/81gqmwsufOL._AC_SL1500_.jpg,https://m.media-amazon.com/images/I/81bncfm5veL._AC_SL1500_.jpg,https://m.media-amazon.com/images/I/41gRLKXlONL._AC_SL1200_.jpg,https://m.media-amazon.com/images/I/51UBVW9enzL._AC_SL1200_.jpg,https://m.media-amazon.com/images/I/71Le-tTWbsL._AC_SL1500_.jpg,https://m.media-amazon.com/images/I/41jR+301vvL._AC_SL1200_.jpg,https://m.media-amazon.com/images/I/41CfkMqSbsL._AC_SL1200_.jpg",
+      "videos_count": 7,
+      "videos_additional": [
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0af488f048a743caac21ed09bcaba435",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1RT9S2,B0BWK6B2T4",
+          "title": "Sony Wireless Headphones - Is It Worth It?",
+          "profile_image_url": "https://m.media-amazon.com/images/I/81vnzhxb4BL._CR0,0,1230,1230_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/terina.rogo23",
+          "public_name": "Terina Rogo",
+          "vendor_code": "terina.rogo23:shop",
+          "vendor_name": "Terina Rogo",
+          "vendor_tracking_id": "onamzterinaro-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/71YD7FDoLGL._CR2,0,1276,720_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/71YD7FDoLGL.jpg",
+          "video_image_width": "1280",
+          "video_image_height": "720",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/391cdc0e-ab5b-4437-8c60-70119f785da6/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/c368f2fe-93a8-41d8-afd1-c9019d86c5c8/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/c368f2fe-93a8-41d8-afd1-c9019d86c5c8/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "0:32",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/aede4b86-2048-4b1d-817e-b6420cfa6dfa.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0ba3ea8b06524821b1dc3fd07a95bbf3",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1QB15L,B0B829NT4Q,B0CD6358P7",
+          "title": "#thisorthat bluetooth over the ear headphones vs Ear Buds",
+          "profile_image_url": "https://images-na.ssl-images-amazon.com/images/S/influencer-profile-image-prod/logo/stewartbros_1678214198948_original._FMjpg_._SL34_.jpeg",
+          "profile_link": "/shop/stewartbros",
+          "public_name": "Notorious Reviews",
+          "vendor_code": "stewartbros:shop",
+          "vendor_name": "Notorious Reviews",
+          "vendor_tracking_id": "onamzjose0868-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/71mBhVQ+hlL._CR14,0,1143,645_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/71mBhVQ+hlL.jpg",
+          "video_image_width": "1170",
+          "video_image_height": "645",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/82e5e480-50d3-406b-81a0-d436f4399a68/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/93771752-9865-4729-8d41-b8a89df967e7/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/93771752-9865-4729-8d41-b8a89df967e7/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/93771752-9865-4729-8d41-b8a89df967e7/44397e7a-2730-4c09-bb7b-ea1f074dc79a/0ba3ea8b06524821b1dc3fd07a95bbf3_0-100-0-100_gandalf_preview.m3u8,gandalf,application/x-mpegURL",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "2:50",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/2e9f882f-3d3a-4762-a653-eaac8fe641e7.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.09ed400ab4b14dd1b5e1f8a57ab7cdd5",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BSGQL41X",
+          "title": "Sony Wireless Headphones",
+          "profile_image_url": "https://m.media-amazon.com/images/I/A10T86bDYbL._CR0,0,3744,3744_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/beautywithkalise",
+          "public_name": "Kalise",
+          "vendor_code": "beautywithkalise:shop",
+          "vendor_name": "Kalise",
+          "vendor_tracking_id": "onamzkalisewi-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/71+PQMXZARL._CR0,0,1179,665_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/71+PQMXZARL.jpg",
+          "video_image_width": "1179",
+          "video_image_height": "2066",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/cab1c0f9-1fa7-45a3-95d6-1a7907748517/default.vertical.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/bdd069bd-7a0f-4d08-8b61-ae00f70da1cd/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/bdd069bd-7a0f-4d08-8b61-ae00f70da1cd/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "0:29",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/c68c4299-d0b6-452a-b827-7324e7d1cdd0.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.09cf1ed085d4422bb7ae5e2db31c6c0b",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B07R4BXTPS,B0BS1PRC4L,B07RYQX9DG",
+          "title": "Sony vs Jlab Studio headphones! #thisorthat",
+          "profile_image_url": "https://m.media-amazon.com/images/I/A1pDcyHwzDL._CR0,0,3024,3024_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/1life2live",
+          "public_name": "✅️  Gina and Dan",
+          "vendor_code": "1life2live:shop",
+          "vendor_name": "✅️  Gina and Dan",
+          "vendor_tracking_id": "onamzginamai-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/51QbCoYYQkL._CR1,0,638,360_SR342,193_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/51QbCoYYQkL.jpg",
+          "video_image_width": "640",
+          "video_image_height": "360",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/4be7681b-09ec-4833-b476-af03986ba0c7/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/b626f8d2-6713-408c-84a9-f4b371c2c5f2/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/b626f8d2-6713-408c-84a9-f4b371c2c5f2/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/b626f8d2-6713-408c-84a9-f4b371c2c5f2/5b6e971c-01e4-4bb3-8fc6-43d1d5b1dbd1/09cf1ed085d4422bb7ae5e2db31c6c0b_0-100-0-100_gandalf_preview.m3u8,gandalf,application/x-mpegURL",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "2:15",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/7ebffd63-3433-4492-a4b3-040c11fc5352.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0c73d3aad2264e4bb1a88926ca50db64",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1RT9S2",
+          "title": "Do NOT Buy the Sony WH-CH520 Headphones Until You Watch!",
+          "profile_image_url": "https://m.media-amazon.com/images/I/61PSz0yYbUL._CR0,0,1500,1500_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/jonnycutuli",
+          "public_name": "VNP | Very Normal People!",
+          "vendor_code": "jonnycutuli:shop",
+          "vendor_name": "VNP | Very Normal People!",
+          "vendor_tracking_id": "onamzgiovamba-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/91yiFLjr6-L._CR2,0,1276,720_SR684,386_.png",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/91yiFLjr6-L.png",
+          "video_image_width": "1280",
+          "video_image_height": "720",
+          "video_image_extension": "png",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/ba63e668-c81c-4ef6-941a-f76d887adfc7/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/1d4504a6-4553-46d0-86ee-1e5cb90fe38b/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/1d4504a6-4553-46d0-86ee-1e5cb90fe38b/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "2:33",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/e7d82395-c9f4-440a-af74-5d0c981f7b9d.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0fd3f8aa6385454ba40b30712f00e98c",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1RT9S2",
+          "title": "Review of Sony Wireless Headphones",
+          "profile_image_url": "https://m.media-amazon.com/images/I/C1BpkVgrnuL._CR260,738,2240,2240_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/preppy.baby",
+          "public_name": "Jake Recommends ",
+          "vendor_code": "preppy.baby:shop",
+          "vendor_name": "Jake Recommends ",
+          "vendor_tracking_id": "onamzjacobfai-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/51mftHK0plL._CR1,0,638,360_SR342,193_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/51mftHK0plL.jpg",
+          "video_image_width": "640",
+          "video_image_height": "360",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/ca9d2915-3553-4c77-a3d6-cd66599f785c/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/5d4619bb-941b-449f-aafe-86896d1be88c/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/5d4619bb-941b-449f-aafe-86896d1be88c/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "0:50",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/1a3b6bed-2947-4dca-80db-1a232b713113.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.026a4e31df3f4bc4a4d7a1d270a5f41e",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BSGQL41X",
+          "title": "Unboxing, honest review, and demo of these headphones!",
+          "profile_image_url": "https://m.media-amazon.com/images/I/A1ZqNLtOeYL._CR0,0,3072,3072_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/influencer-e59883ac",
+          "public_name": "Ryan Campbell",
+          "vendor_code": "influencer-e59883ac:shop",
+          "vendor_name": "Ryan Campbell",
+          "vendor_tracking_id": "onamzryancamp-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/A1oTeR36i6L._CR7,0,4019,2268_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/A1oTeR36i6L.jpg",
+          "video_image_width": "4032",
+          "video_image_height": "2268",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/2bf73ab6-2fff-4b36-950a-51cad13e5e05/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/acc83dcc-078b-4975-b440-fb322b27fd4f/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/acc83dcc-078b-4975-b440-fb322b27fd4f/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/acc83dcc-078b-4975-b440-fb322b27fd4f/5b85d6ae-e43c-4a68-8dd5-498095125b45/026a4e31df3f4bc4a4d7a1d270a5f41e_0-100-0-100_gandalf_preview.m3u8,gandalf,application/x-mpegURL",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "2:52",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/60a3c4d7-5839-4edf-98cf-86f66c692bf7.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.08089fb0bd26462caeb5f69636f54510",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BSGQL41X",
+          "title": "EXPOSING The Sony WH-CH520 Wireless Headphones",
+          "profile_image_url": "https://m.media-amazon.com/images/I/81WNdS7LXKL._CR94,173,569,569_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/underwaterworldwithhenrydiaz",
+          "public_name": "✅Henry Diaz✅",
+          "vendor_code": "underwaterworldwithhenrydiaz:shop",
+          "vendor_name": "✅Henry Diaz✅",
+          "vendor_tracking_id": "onamzhenryd02-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/91d74t+CoiL._CR213,0,1914,1080_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/91d74t+CoiL.jpg",
+          "video_image_width": "2340",
+          "video_image_height": "1080",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/db052115-f2a9-47d8-b21d-d9f739eb130c/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/f10224aa-de1d-41b5-aae4-eb6ad0d53e71/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/f10224aa-de1d-41b5-aae4-eb6ad0d53e71/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "0:38",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/aaa29293-8488-4ec6-9365-36faad58d1ec.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0db0ddaa883447c8875e0b0ce66552a1",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1PRC4L",
+          "title": "Answering FAQs from my experience.",
+          "profile_image_url": "https://m.media-amazon.com/images/I/91ZwxEDaenL._CR0,631,1080,1080_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/elizabeth.online.today",
+          "public_name": "Elizabeth Corbett",
+          "vendor_code": "elizabeth.online.today:shop",
+          "vendor_name": "Elizabeth Corbett",
+          "vendor_tracking_id": "onamzeliz076a-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/A1CMqOcV+3L._CR0,0,4096,2311_SR684,386_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/A1CMqOcV+3L.jpg",
+          "video_image_width": "4096",
+          "video_image_height": "3072",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/a317a325-2296-4e0e-a4f6-db5185aa54fa/default.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/b61f7f6c-ea22-4fa7-8b18-47f41e0ab77d/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/b61f7f6c-ea22-4fa7-8b18-47f41e0ab77d/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "1:44",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/a532e4fb-79bd-47c7-9290-047cc83c1baa.vtt"
+        },
+        {
+          "type": "videos_for_this_product",
+          "id": "amzn1.vse.video.0012465837f146279cfe48cb4f5736eb",
+          "product_asin": "B0BS1RT9S2",
+          "parent_asin": "B0BWK6B2T4",
+          "related_products": "B0BS1PRC4L",
+          "title": "Perfect for a music lover!",
+          "profile_image_url": "https://m.media-amazon.com/images/I/A1fxMi59hRL._CR0,0,3333,3334_._FMjpg_._SL34_.jpg",
+          "profile_link": "/shop/lyanmb10",
+          "public_name": "Lyan Marie",
+          "vendor_code": "lyanmb10:shop",
+          "vendor_name": "Lyan Marie",
+          "vendor_tracking_id": "onamzlyaberna-20",
+          "video_image_url": "https://m.media-amazon.com/images/I/61TCpbGd48L._CR0,0,640,361_SR342,193_.jpg",
+          "video_image_url_unchanged": "https://m.media-amazon.com/images/I/61TCpbGd48L.jpg",
+          "video_image_width": "640",
+          "video_image_height": "1137",
+          "video_image_extension": "jpg",
+          "video_url": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/53284cbe-f87d-465c-9603-892a5fb7f42b/default.vertical.jobtemplate.hls.m3u8",
+          "video_previews": "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/78924cb7-45f2-42b6-8b61-b7bd7a61c0e7/videopreview.jobtemplate.mp4.default.mp4,342X192P_20HZ_350KBPS_VER_1_0,video/mp4,https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-us-east-1-prod/78924cb7-45f2-42b6-8b61-b7bd7a61c0e7/videopreview.jobtemplate.mp4.default.mp4,default,video/mp4",
+          "video_mime_type": "application/x-mpegURL",
+          "duration": "0:49",
+          "closed_captions": "en,https://m.media-amazon.com/images/S/vse-vms-closed-captions-artifact-us-east-1-prod/closedCaptions/c849e0e4-d2b8-4d09-92b5-b437039615d4.vtt"
+        }
+      ],
+      "is_bundle": false,
+      "feature_bullets": [
+        "LONG BATTERY LIFE: With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends.(USB Type-C Cable included)",
+        "HIGH QUALITY SOUND: Great sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App.",
+        "LIGHT & COMFORTABLE: The lightweight build and swivel earcups gently slip on and off, while the adjustable headband, cushion and soft ear pads give you all-day comfort.",
+        "CRYSTAL CLEAR CALLS: A built-in microphone provides you with hands-free calling. No need to even take your phone from your pocket.",
+        "MULTIPOINT CONNECTION: Quickly switch between two devices at once.",
+        "AVAILABLE IN SIX COLORS: With Black, Blue, White, Pink, Yellow and Cappuccino to choose from, find the color that suits you best.",
+        "GIVE YOUR MUSIC A BOOST: Boost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE.",
+        "FIND YOUR HEADPHONES WITH FAST PAIR: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone.",
+        "EASY CONNECTION TO YOUR PC: Swift Pair makes it quick and easy to pair your headphones with your Windows 10 computer via Bluetooth."
+      ],
+      "feature_bullets_count": 9,
+      "feature_bullets_flat": "EASY CONNECTION TO YOUR PC: Swift Pair makes it quick and easy to pair your headphones with your Windows 10 computer via Bluetooth. FIND YOUR HEADPHONES WITH FAST PAIR: Easily find your missing headphones by sound or check their last known location in Google’s Find My Device app on your smartphone. GIVE YOUR MUSIC A BOOST: Boost the quality of compressed music files and enjoy streaming music with high quality sound through DSEE. AVAILABLE IN SIX COLORS: With Black, Blue, White, Pink, Yellow and Cappuccino to choose from, find the color that suits you best. MULTIPOINT CONNECTION: Quickly switch between two devices at once. CRYSTAL CLEAR CALLS: A built-in microphone provides you with hands-free calling. No need to even take your phone from your pocket. LIGHT & COMFORTABLE: The lightweight build and swivel earcups gently slip on and off, while the adjustable headband, cushion and soft ear pads give you all-day comfort. HIGH QUALITY SOUND: Great sound quality customizable to your music preference with EQ Custom on the Sony | Headphones Connect App. LONG BATTERY LIFE: With up to 50-hour battery life and quick charging, you’ll have enough power for multi-day road trips and long festival weekends.(USB Type-C Cable included).",
+      "top_reviews": [
+        {
+          "id": "R3THRVQD4G0OLW",
+          "title": "Great headphones",
+          "body": "So far im really enjoying these headphones, for the price I paid these are amazing. Significantly better than the slightly cheaper bluetooth headphones I usually get, twice the volume, base and sound quality. Its very light weigh and comfortable to wear too. Battery also appears to be exceptional, ive used it for hours now and the battery is still nearly full. Downloading the app is essential, it dramatically helps with improving and customizing the sound to your personal preference, the apps easy to install and use so there's no reason not too. Assuming these last awhile, its easily 5 stars for the price alone.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>So far im really enjoying these headphones, for the price I paid these are amazing. Significantly better than the slightly cheaper bluetooth headphones I usually get, twice the volume, base and sound quality. Its very light weigh and comfortable to wear too. Battery also appears to be exceptional, ive used it for hours now and the battery is still nearly full. Downloading the app is essential, it dramatically helps with improving and customizing the sound to your personal preference, the apps easy to install and use so there's no reason not too. Assuming these last awhile, its easily 5 stars for the price alone.</span></p></div>",
+          "link": "https://www.amazon.com/review/R3THRVQD4G0OLW/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on May 5, 2026",
+            "utc": "2026-05-05T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Justin",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AE2QGHV3OFVZXCO7GHRYTPYHVJAA?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AE2QGHV3OFVZXCO7GHRYTPYHVJAA?ref=cm_cr_dp_d_bdcrb_top",
+            "image": "https://m.media-amazon.com/images/S/amazon-avatars-global/805fede3-bd6b-4904-a41f-4a5eacbe8761._CR0%2C0%2C400%2C400_UX460_SX48_.jpg"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 18,
+          "review_country": "us"
+        },
+        {
+          "id": "R29G8POMVCYC6O",
+          "title": "I AM IMPRESSED",
+          "body": "The product arrived well packaged.  There was a delivery delay but it was not horrendous and to be expected given that it was ordered during Parime Days,The headphones arrived almost fully charged,  Set up was relatively easy, but you really do need to use their app to complete the set up process.  The app also allows you to change some settings and select equalizer settings that work for you.The switches have a nice feel to them.  They do have raised areas designed to help you find the correct switch by feel.  There are times however when I find that it is easier to adjust the volume using the phone or I remove the headphone to make a change.  This is a very subjective items so you may not have the same issue.  No stars were deducted for that reason.These are an on ear device.  It was not uncomfortable to me, but it did take some getting used to and here again...Personal preference comes into play.  On a warm and humid day you may experience some sweating where the ear cup rides on your ear.  That may allow for some movement / shifting of the headphone depending on what you are doing.  They may thus not work out well for use doing exercising as an example.The sound quality is great at this price point.  I have Bose ear buds.  The sound from this device is not Bose quality and you should not expect it to be Bose quality.  It is good to very good however.  The equalizer settings allow you to control all five typical equalizer settings PLUS a separate adjustment for th4 bass.Paring was easy and fast.  The connection remains stable most of the time.  There is a selection that allows you to select either top quality sound or a more stable connection.  I chose sound quality an the vast majority of the time the connection was stable with no noise present.  There may be times however, that due to local conditions / interference you may have a little popping or very brief drop out.  I have worn these headphones a LOT since they arrived and while I have experienced that, it was very limited.  Now I also have a lot of electric / electronic devices in use on my property and that will may explain what I experienced.  I did have some interference from some household devices when I wass very close to them.The battery life seems to be very good.  I have worn m for several hours and the voice system still indicates 100% at startup. Unlike my Bose products the battery monitoring system is not linear where it will call out 100%, 90%, 80%b etc...  It may call out 100% until the battery hits 50% (As an example) and then te voice system will drop from stating 100% to 50%.  I do not see that as an issue or negative given the very long stated by the manufacturer battery life, and I have no disagreement with their claims about battery life aty this point in time,So again...Thus far I am very pleased with the fit, quality, and sound quality of these headphones.  Do bed aware that tey are NOT noise cancelling.  There will be some outside noise reduction dur to the ear cups of course.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>The product arrived well packaged.  There was a delivery delay but it was not horrendous and to be expected given that it was ordered during Parime Days,</span></p><p><span></span></p><p><span>The headphones arrived almost fully charged,  Set up was relatively easy, but you really do need to use their app to complete the set up process.  The app also allows you to change some settings and select equalizer settings that work for you.</span></p><p><span></span></p><p><span>The switches have a nice feel to them.  They do have raised areas designed to help you find the correct switch by feel.  There are times however when I find that it is easier to adjust the volume using the phone or I remove the headphone to make a change.  This is a very subjective items so you may not have the same issue.  No stars were deducted for that reason.</span></p><p><span></span></p><p><span>These are an on ear device.  It was not uncomfortable to me, but it did take some getting used to and here again...Personal preference comes into play.  On a warm and humid day you may experience some sweating where the ear cup rides on your ear.  That may allow for some movement / shifting of the headphone depending on what you are doing.  They may thus not work out well for use doing exercising as an example.</span></p><p><span></span></p><p><span>The sound quality is great at this price point.  I have Bose ear buds.  The sound from this device is not Bose quality and you should not expect it to be Bose quality.  It is good to very good however.  The equalizer settings allow you to control all five typical equalizer settings PLUS a separate adjustment for th4 bass.</span></p><p><span></span></p><p><span>Paring was easy and fast.  The connection remains stable most of the time.  There is a selection that allows you to select either top quality sound or a more stable connection.  I chose sound quality an the vast majority of the time the connection was stable with no noise present.  There may be times however, that due to local conditions / interference you may have a little popping or very brief drop out.  I have worn these headphones a LOT since they arrived and while I have experienced that, it was very limited.  Now I also have a lot of electric / electronic devices in use on my property and that will may explain what I experienced.  I did have some interference from some household devices when I wass very close to them.</span></p><p><span></span></p><p><span>The battery life seems to be very good.  I have worn m for several hours and the voice system still indicates 100% at startup. Unlike my Bose products the battery monitoring system is not linear where it will call out 100%, 90%, 80%b etc...  It may call out 100% until the battery hits 50% (As an example) and then te voice system will drop from stating 100% to 50%.  I do not see that as an issue or negative given the very long stated by the manufacturer battery life, and I have no disagreement with their claims about battery life aty this point in time,</span></p><p><span></span></p><p><span>So again...Thus far I am very pleased with the fit, quality, and sound quality of these headphones.  Do bed aware that tey are NOT noise cancelling.  There will be some outside noise reduction dur to the ear cups of course.</span></p></div>",
+          "link": "https://www.amazon.com/review/R29G8POMVCYC6O/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on July 31, 2024",
+            "utc": "2024-07-31T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Alan F. Jordano",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AHYY37NV6RO76MQAI53AL6BZ6RHQ?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AHYY37NV6RO76MQAI53AL6BZ6RHQ?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 332,
+          "review_country": "us"
+        },
+        {
+          "id": "R1YA45YQRM2YCK",
+          "title": "Battery lasts a long time",
+          "body": "Very nice headphones really really like them they have great sound adjustable app to adjust the settings on the earphones has great Bass not loud bass great Bass and charge time last is forever great value for your money easy to set up make sure you download the app you can change a lot with them charge time about an hour but it lasted for like a week for me and I use it like 2 hours a day",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Very nice headphones really really like them they have great sound adjustable app to adjust the settings on the earphones has great Bass not loud bass great Bass and charge time last is forever great value for your money easy to set up make sure you download the app you can change a lot with them charge time about an hour but it lasted for like a week for me and I use it like 2 hours a day</span></p></div>",
+          "link": "https://www.amazon.com/review/R1YA45YQRM2YCK/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on April 22, 2026",
+            "utc": "2026-04-22T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Jason S Kinder",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AHXNS2VJIMSYPOWJUDCLWNSQTXWQ?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AHXNS2VJIMSYPOWJUDCLWNSQTXWQ?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 3,
+          "review_country": "us"
+        },
+        {
+          "id": "RA15IYMBQ2KLW",
+          "title": "Great no-frills Bluetooth wireless headphones",
+          "body": "I did not read the description carefully. It states what devices these headphones are compatible with and \"desktop computer\" is not one of them.  I called Sony and they told me they will work with almost any modern device that has Bluetooth connectivity. I easily wirelessly connected them to my desktop computer and they work great.  Strangely the user guide gives instructions on how to use them with Mac and Windows computers, so read the user guide/manual that is linked in the description. If you want to use any of the functions of the Sony Headphones Connect app you will need a compatible phone. If you do not use the app (not compatible with computers)  they function as a basic pair of wireless headphones. All rather confusing and the Amazon description does nothing to clear it up.With that being said I connected it easily to my desktop computer. I am no audiophile and do not need a $400 pair of headphones. To me they sound great especially for the inexpensive price. They are NOT noise cancelling headphones  and I did not want noise cancelling. They are \"on the ear\" headphones meaning they are about the size of your ear and press your ears against your head creating a bit of a seal keeping some exterior noise out. Works fine, but if you wear eyeglasses and wear the glasses and the headphones at the same time after a few hours it can become uncomfortable as the headphones press your ear against the arm of the glasses and the arm of the glasses into the side of your head.The charging port on the headphones is USB C and they come with a USB A to USB C cable but no charging brick. I connected mine to my computer with a USB C to USB C cable and it charged fine. 50 hours of playtime on one charge is great.One star for a confusing and unclear Amazon description. 4 stars for a good basic pair of headphones that works with almost any modern Bluetooth device, albeit without the functions of the Sony app (unless you are using it with a compatible phone).",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>I did not read the description carefully. It states what devices these headphones are compatible with and \"desktop computer\" is not one of them.  I called Sony and they told me they will work with almost any modern device that has Bluetooth connectivity. I easily wirelessly connected them to my desktop computer and they work great.  Strangely the user guide gives instructions on how to use them with Mac and Windows computers, so read the user guide/manual that is linked in the description. If you want to use any of the functions of the Sony Headphones Connect app you will need a compatible phone. If you do not use the app (not compatible with computers)  they function as a basic pair of wireless headphones. All rather confusing and the Amazon description does nothing to clear it up.</span></p><p><span></span></p><p><span>With that being said I connected it easily to my desktop computer. I am no audiophile and do not need a $400 pair of headphones. To me they sound great especially for the inexpensive price. They are NOT noise cancelling headphones  and I did not want noise cancelling. They are \"on the ear\" headphones meaning they are about the size of your ear and press your ears against your head creating a bit of a seal keeping some exterior noise out. Works fine, but if you wear eyeglasses and wear the glasses and the headphones at the same time after a few hours it can become uncomfortable as the headphones press your ear against the arm of the glasses and the arm of the glasses into the side of your head.</span></p><p><span></span></p><p><span>The charging port on the headphones is USB C and they come with a USB A to USB C cable but no charging brick. I connected mine to my computer with a USB C to USB C cable and it charged fine. 50 hours of playtime on one charge is great.</span></p><p><span></span></p><p><span>One star for a confusing and unclear Amazon description. 4 stars for a good basic pair of headphones that works with almost any modern Bluetooth device, albeit without the functions of the Sony app (unless you are using it with a compatible phone).</span></p></div>",
+          "link": "https://www.amazon.com/review/RA15IYMBQ2KLW/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 4,
+          "date": {
+            "raw": "Reviewed in the United States on December 12, 2025",
+            "utc": "2025-12-12T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Brett Summers",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AGH2MLBD5K3MWNTSDA7DBR6PY75A?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AGH2MLBD5K3MWNTSDA7DBR6PY75A?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            }
+          ],
+          "attributes_flat": "Color: Blue",
+          "asin_review": "B0BS1RT9S2",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 98,
+          "review_country": "us"
+        },
+        {
+          "id": "R34G6GM88V1ICJ",
+          "title": "Lightweight, great sound and beautiful color.",
+          "body": "I absolutely love these headphones. The color is great, they're lightweight, feel great on my ears and head. They're great quality and love that they twist down when testing then on my neck so they're not hitting my face. I would recommend this product!",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>I absolutely love these headphones. The color is great, they're lightweight, feel great on my ears and head. They're great quality and love that they twist down when testing then on my neck so they're not hitting my face. I would recommend this product!</span></p></div>",
+          "link": "https://www.amazon.com/review/R34G6GM88V1ICJ/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on May 16, 2026",
+            "utc": "2026-05-16T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Love_is_Love",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AEJCN2M6WKFNACQ2LOTXZG2AL47A?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AEJCN2M6WKFNACQ2LOTXZG2AL47A?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Cappuccino"
+            }
+          ],
+          "attributes_flat": "Color: Cappuccino",
+          "asin_review": "B0BSGQL41X",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 7,
+          "review_country": "us"
+        },
+        {
+          "id": "R3ATS222K5J92G",
+          "title": "Good sound",
+          "body": "Not super noise canceling but good quality charge last a very long time. Controls on the ear piece are a bit awkward to use.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Not super noise canceling but good quality charge last a very long time. Controls on the ear piece are a bit awkward to use.</span></p></div>",
+          "link": "https://www.amazon.com/review/R3ATS222K5J92G/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on May 30, 2026",
+            "utc": "2026-05-30T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Jocelyn Solano",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AHTX7OL6PXKJ7T6APNRK2SJ5JB3Q?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AHTX7OL6PXKJ7T6APNRK2SJ5JB3Q?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Cappuccino"
+            }
+          ],
+          "attributes_flat": "Color: Cappuccino",
+          "asin_review": "B0BSGQL41X",
+          "vine_program": false,
+          "verified_purchase": true,
+          "review_country": "us"
+        },
+        {
+          "id": "R2NRDYSS9JP30X",
+          "title": "Affordable, Clear & Crisp Customizable Sound",
+          "body": "Oh heck yeah! Got these on sale for $36, and they’re worth every penny! These actually fit my head however loose or tight I want them. I downloaded the app, and I LOVE the multiple equalizer settings for all the different kinds I music I listen to. The sound quality is superb. If you’re on the fence about buying these, I say go for it, you won’t be disappointed!",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Oh heck yeah! Got these on sale for $36, and they’re worth every penny! These actually fit my head however loose or tight I want them. I downloaded the app, and I LOVE the multiple equalizer settings for all the different kinds I music I listen to. The sound quality is superb. If you’re on the fence about buying these, I say go for it, you won’t be disappointed!</span></p></div>",
+          "link": "https://www.amazon.com/review/R2NRDYSS9JP30X/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on May 29, 2026Reviewed in the United States on May 29, 2026"
+          },
+          "profile": {
+            "name": "GFLFam",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AFGXHAZXGONCWCWZH67OVVP3F5DA?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AFGXHAZXGONCWCWZH67OVVP3F5DA?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 5,
+          "review_country": "us"
+        },
+        {
+          "id": "R3P5E6NOHM4NYQ",
+          "title": "Comfortable and Great Sound",
+          "body": "These are great.  They are comfortable and the sound quality if good and I love the feature to answer my phone while walking hands free.  Totally worth the price.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-US\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>These are great.  They are comfortable and the sound quality if good and I love the feature to answer my phone while walking hands free.  Totally worth the price.</span></p></div>",
+          "link": "https://www.amazon.com/review/R3P5E6NOHM4NYQ/ref=cm_cr_dp_d_rvw_ttl?ie=UTF8",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in the United States on May 14, 2026",
+            "utc": "2026-05-14T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Lauren D",
+            "link": "https://www.amazon.com/gp/profile/amzn1.account.AEFMPRTCN3ORFC7JYP7YVKPWDAFA?ref=cm_cr_dp_d_bdcrb_top",
+            "id": "AEFMPRTCN3ORFC7JYP7YVKPWDAFA?ref=cm_cr_dp_d_bdcrb_top"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "helpful_votes": 1,
+          "review_country": "us"
+        },
+        {
+          "id": "R11B0G8XN2E67Y",
+          "title": "Order didn’t get to my hands",
+          "body": "This is a good product but now I couldn’t get a hold of it because of DPD laser",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-ZA\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>This is a good product but now I couldn’t get a hold of it because of DPD laser</span></p></div>",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in South Africa on May 28, 2026",
+            "utc": "2026-05-28T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Monde Mkhonto"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true
+        },
+        {
+          "id": "R1BRHY4Z8HEYMM",
+          "title": "Cuffie di qualità",
+          "body": "Acquisto soddisfacente, in termini di ascolto e modalità di utilizzo. Unico neo, la pressione sulle orecchie, arrecando lieve fastidio. Prodotto di qualità.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"it-IT\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Acquisto soddisfacente, in termini di ascolto e modalità di utilizzo. Unico neo, la pressione sulle orecchie, arrecando lieve fastidio. Prodotto di qualità.</span></p></div>",
+          "asin": "B0BS1RT9S2",
+          "rating": 4,
+          "date": {
+            "raw": "Reviewed in Italy on December 7, 2025",
+            "utc": "2025-12-07T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "francesca"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "review_country": "it",
+          "is_global_review": true
+        },
+        {
+          "id": "R1VIQIWWXRSPQP",
+          "title": "Más de lo que esperaba por el precio",
+          "body": "Muy cómodos, en mi trabajo participo en muchas reuniones virtuales y hay días en que los traigo puestos tal vez 5 o 6 horas seguidas sin quitármelos y no me molestan, a veces hasta se me olvida que los traigo. Excelente conectividad bluetooth con el celular y laptop, se pueden conectar ambos a la vez. En el gimnasio los he usado corriendo y haciendo todo tipo de ejercicios y son cómodos, ligeros y no se mueven. Los he sudado y la cubierta de las almohadillas no se ha dañado nada. El audio es buenísimo, muy bien nivelado y aunque no tienen cancelación de ruido, con un volumen moderado y por las mismas almohadillas, aisla lo suficientemente bien como para que los ruidos o música del gimnasio, por ejemplo, queden muy en el fondo. Nunca ha sido necesario subir al máximo el volumen. Además con la app puedes ecualizar a tu gusto, también recomiendo, si usas Spotify, ecualizar ahí para tener la mejor experiencia posible. La batería dura muchísimo, en 3 meses de uso usándolos en promedio 3 o 4 horas diarias y solo los he puesto a cargar 3 veces. Cargan muy rápido también. El único detalle que les he encontrado es que con mi SmartTV Hisense, jugando Playstation tiene un delay de medio segundo o 1 segundo, y con Youtube cada 40 segundos o 1 minuto \"se brinca\" o \"se come\" como 1 segundo tanto del audio como del video. Pero para mi no ha sido problema porque realmente solo los uso para escuchar música desde mi celular y para tener llamadas de trabajo. En resumen, son cómodos, lucen bien, sobrios y de buena calidad, muy buen audio y excelente rendimiento de batería.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"es-MX\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Muy cómodos, en mi trabajo participo en muchas reuniones virtuales y hay días en que los traigo puestos tal vez 5 o 6 horas seguidas sin quitármelos y no me molestan, a veces hasta se me olvida que los traigo. Excelente conectividad bluetooth con el celular y laptop, se pueden conectar ambos a la vez. En el gimnasio los he usado corriendo y haciendo todo tipo de ejercicios y son cómodos, ligeros y no se mueven. Los he sudado y la cubierta de las almohadillas no se ha dañado nada. El audio es buenísimo, muy bien nivelado y aunque no tienen cancelación de ruido, con un volumen moderado y por las mismas almohadillas, aisla lo suficientemente bien como para que los ruidos o música del gimnasio, por ejemplo, queden muy en el fondo. Nunca ha sido necesario subir al máximo el volumen. Además con la app puedes ecualizar a tu gusto, también recomiendo, si usas Spotify, ecualizar ahí para tener la mejor experiencia posible. La batería dura muchísimo, en 3 meses de uso usándolos en promedio 3 o 4 horas diarias y solo los he puesto a cargar 3 veces. Cargan muy rápido también. El único detalle que les he encontrado es que con mi SmartTV Hisense, jugando Playstation tiene un delay de medio segundo o 1 segundo, y con Youtube cada 40 segundos o 1 minuto \"se brinca\" o \"se come\" como 1 segundo tanto del audio como del video. Pero para mi no ha sido problema porque realmente solo los uso para escuchar música desde mi celular y para tener llamadas de trabajo. En resumen, son cómodos, lucen bien, sobrios y de buena calidad, muy buen audio y excelente rendimiento de batería.</span></p></div>",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in Mexico on December 26, 2023",
+            "utc": "2023-12-26T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Alberto G."
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ],
+          "attributes_flat": "Color: Black",
+          "asin_review": "B0BS1PRC4L",
+          "vine_program": false,
+          "verified_purchase": true,
+          "review_country": "mx",
+          "is_global_review": true
+        },
+        {
+          "id": "R1ZNJ8SD6X710",
+          "title": "Exceptional Value and Performance!",
+          "body": "As a frequent traveler and avid music enthusiast, I sought an affordable pair of wireless headphones that could deliver reliable performance without compromising on essentials like sound quality and comfort. The Sony WH-CH520, in the striking blue finish, exceeded my expectations and has swiftly become my go-to choice for daily use.From the moment I unboxed them, the build quality impressed me—lightweight at just 147 grams, with a durable plastic construction that feels premium for the price point. The on-ear design provides a secure fit without excessive pressure, making them ideal for extended listening sessions during commutes or workouts. The adjustable headband and soft ear cushions ensure a personalized fit, and the foldable structure enhances portability, fitting neatly into my bag alongside my laptop.Audio performance is where these headphones truly shine. Equipped with Sony’s 30mm drivers, they produce a balanced sound profile with clear mids and highs, complemented by a punchy bass that handles genres from classical to electronic with finesse. The DSEE (Digital Sound Enhancement Engine) upscales compressed audio files effectively, restoring details lost in streaming. Bluetooth 5.2 connectivity is stable, supporting multipoint pairing for seamless switching between my phone and tablet. Calls are crisp thanks to the integrated microphone, which effectively suppresses background noise—a boon for remote work.Battery life is outstanding, offering up to 50 hours of playback on a single charge, with a quick 3-minute top-up yielding 1.5 hours of use. In my testing, it consistently lasted over a week with moderate daily use before needing a recharge via the included USB-C cable. The Sony Headphones Connect app adds further value, allowing EQ customization and firmware updates for ongoing improvements.While the on-ear cushions may warm slightly during very prolonged wear in hot climates, this is a minor trade-off given the overall excellence. Particularly noteworthy is their suitability for late-night entertainment; the passive noise isolation ensures immersive listening without disturbing household members, allowing me to enjoy podcasts, movies, or music in bed long after others have retired.I wholeheartedly recommend these headphones to anyone prioritizing affordability, functionality, and style. They have transformed my listening routine, and I anticipate years of reliable service ahead. Five stars without reservation.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-CA\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>As a frequent traveler and avid music enthusiast, I sought an affordable pair of wireless headphones that could deliver reliable performance without compromising on essentials like sound quality and comfort. The Sony WH-CH520, in the striking blue finish, exceeded my expectations and has swiftly become my go-to choice for daily use.</span></p><p><span>From the moment I unboxed them, the build quality impressed me—lightweight at just 147 grams, with a durable plastic construction that feels premium for the price point. The on-ear design provides a secure fit without excessive pressure, making them ideal for extended listening sessions during commutes or workouts. The adjustable headband and soft ear cushions ensure a personalized fit, and the foldable structure enhances portability, fitting neatly into my bag alongside my laptop.</span></p><p><span>Audio performance is where these headphones truly shine. Equipped with Sony’s 30mm drivers, they produce a balanced sound profile with clear mids and highs, complemented by a punchy bass that handles genres from classical to electronic with finesse. The DSEE (Digital Sound Enhancement Engine) upscales compressed audio files effectively, restoring details lost in streaming. Bluetooth 5.2 connectivity is stable, supporting multipoint pairing for seamless switching between my phone and tablet. Calls are crisp thanks to the integrated microphone, which effectively suppresses background noise—a boon for remote work.</span></p><p><span>Battery life is outstanding, offering up to 50 hours of playback on a single charge, with a quick 3-minute top-up yielding 1.5 hours of use. In my testing, it consistently lasted over a week with moderate daily use before needing a recharge via the included USB-C cable. The Sony Headphones Connect app adds further value, allowing EQ customization and firmware updates for ongoing improvements.</span></p><p><span>While the on-ear cushions may warm slightly during very prolonged wear in hot climates, this is a minor trade-off given the overall excellence. Particularly noteworthy is their suitability for late-night entertainment; the passive noise isolation ensures immersive listening without disturbing household members, allowing me to enjoy podcasts, movies, or music in bed long after others have retired.</span></p><p><span>I wholeheartedly recommend these headphones to anyone prioritizing affordability, functionality, and style. They have transformed my listening routine, and I anticipate years of reliable service ahead. Five stars without reservation.</span></p></div>",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in Canada on October 7, 2025",
+            "utc": "2025-10-07T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Sola_Fides",
+            "image": "https://m.media-amazon.com/images/S/amazon-avatars-global/eb378455-8008-406a-802a-9aa4360029fd._CR0%2C0%2C500%2C500_SX460_SX48_.jpg"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            }
+          ],
+          "attributes_flat": "Color: Blue",
+          "asin_review": "B0BS1RT9S2",
+          "vine_program": false,
+          "verified_purchase": true,
+          "review_country": "ca",
+          "is_global_review": true
+        },
+        {
+          "id": "R21TYRJE26NWDY",
+          "title": "Good basic headphones!",
+          "body": "Good sound and build quality and also light to wear. Recommended for youngsters/teens.",
+          "body_html": "<div data-hook=\"reviewRichContentContainer\" lang=\"en-SG\" class=\"_Y3Itd_contain-rich-content_2IORW\"><p><span>Good sound and build quality and also light to wear. Recommended for youngsters/teens.</span></p></div>",
+          "asin": "B0BS1RT9S2",
+          "rating": 5,
+          "date": {
+            "raw": "Reviewed in Singapore on October 28, 2025",
+            "utc": "2025-10-28T00:00:00.000Z"
+          },
+          "profile": {
+            "name": "Mauro"
+          },
+          "attributes": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            }
+          ],
+          "attributes_flat": "Color: Blue",
+          "asin_review": "B0BS1RT9S2",
+          "vine_program": false,
+          "verified_purchase": true,
+          "review_country": "sg",
+          "is_global_review": true
+        }
+      ],
+      "bestsellers_rank": [
+        {
+          "rank": 24,
+          "category": "Electronics",
+          "link": "https://www.amazon.com/gp/bestsellers/electronics/ref=pd_zg_ts_electronics"
+        },
+        {
+          "rank": 1,
+          "category": "On-Ear Headphones",
+          "link": "https://www.amazon.com/gp/bestsellers/electronics/12097480011/ref=pd_zg_hrsr_electronics"
+        }
+      ],
+      "a_plus_content": {
+        "has_a_plus_content": true,
+        "has_brand_story": true,
+        "brand_story": {
+          "brand_logo": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a60a1252-c97e-4ab6-b94c-6e6c8c4cd6d5.__CR72,0,511,235_PT0_SX315_V1___.png",
+          "hero_image": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/0d10532b-bcbb-4243-8b6e-64f96fec2b74.__CR0,0,1464,625_PT0_SX1464_V1___.jpg",
+          "description": "Sonyisacreativeentertainmentcompanywithaportfoliothatencompasseselectronics,music,motionpictures,mobile,gaming,andmore.",
+          "brand_store": {
+            "link": "/stores/page/AA9307AA-7562-44A3-B47D-B70C0499F91A",
+            "id": "AA9307AA-7562-44A3-B47D-B70C0499F91A"
+          },
+          "images": [
+            "https://m.media-amazon.com/images/S/aplus-media-library-service-media/0d10532b-bcbb-4243-8b6e-64f96fec2b74.__CR0,0,1464,625_PT0_SX1464_V1___.jpg"
+          ]
+        },
+        "all_images": [
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/8fba63a3-0610-49e6-b0a4-a332b765ba89.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+            "name": "WH-CH520"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/f26a0949-5ac2-4bc3-bed4-38fbc4c584e8.__CR0,0,1464,600_PT0_SX1464_V1___.jpg",
+            "name": "50 hr battery &amp;amp; quick charge"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a8271a6d-fbb6-443d-b1d6-aaec3212bcbd.__CR0,0,650,350_PT0_SX650_V1___.jpg",
+            "name": "Sony | Headphones Connect App"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a65979c0-5534-46bc-a592-980fcdc1e562.__CR0,193,3000,1615_PT0_SX650_V1___.jpg",
+            "name": "Designed to be lightweight"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/3d8e04e7-5ce2-4bc2-86ed-e1f569dd6e35.__CR0,0,650,350_PT0_SX650_V1___.jpg",
+            "name": "Hands Free-Calling"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/8a406ca4-3b4d-4b6c-a10f-24e6ec79f668.__CR0,0,650,350_PT0_SX650_V1___.jpg",
+            "name": "Multipoint connection"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/55760ac2-026c-4e2b-8525-1e5e880efe1b.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": "Swivel design for compact and easy carrying"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/7a5b7c63-a611-446e-8110-8fa04e023256.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": "Google Assistant"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/0c8e3b5e-1a27-4043-a2ff-487cbfcb84a8.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": "Fast Pair"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/4aa38b02-d5b7-4ad9-a12d-032ffa2ada2c.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": "DSEE"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1ccc9c25-0565-411c-8995-de5dec5226a2.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": ""
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/21c0c080-eaf6-4d5a-b34c-f9dca05e1044.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": ""
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/6ddde3a5-248d-4c77-83c6-e6c2bd2abcb0.__CR0,0,300,225_PT0_SX300_V1___.jpg",
+            "name": ""
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/0d10532b-bcbb-4243-8b6e-64f96fec2b74.__CR0,0,1464,625_PT0_SX1464_V1___.jpg",
+            "name": ""
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a60a1252-c97e-4ab6-b94c-6e6c8c4cd6d5.__CR72,0,511,235_PT0_SX315_V1___.png",
+            "name": ""
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/46914bf9-90c0-4dc6-a1de-b055b925290c.__CR1093,63,1738,1905_PT0_SX166_V1___.jpg",
+            "name": "touch control"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9f6f1bbf-5149-4c65-96a3-b430a2ed8939.__CR113,0,373,409_PT0_SX166_V1___.jpg",
+            "name": "LinkBuds Clip"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/438e33ae-aa79-4932-99a3-a99b889cdda6.__CR324,661,1334,1463_PT0_SX166_V1___.jpg",
+            "name": "1000X THE COLLEXION"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/523bcf8d-945b-4d38-a872-a4e4d2cf03bf.__CR210,42,663,727_PT0_SX166_V1___.jpg",
+            "name": "WFM6"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/d3bb9d57-e8f2-4a92-81b5-1c7087424db1.__CR484,0,2032,2228_PT0_SX166_V1___.jpg",
+            "name": "ULT FIELD 1"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/3a3cf963-3414-4a26-a4e8-ba2f2de5e7f1.__CR680,445,1285,1409_PT0_SX166_V1___.jpg",
+            "name": "ULT FIELD 7"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a9a65b69-98a8-4ab4-8b1b-08525112f8c4.__CR342,0,405,444_PT0_SX166_V1___.jpg",
+            "name": "ULT FIELD 5"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9e401e2d-bea4-4fa0-9ee3-217e940e7fbe.__CR1019,637,961,1054_PT0_SX166_V1___.jpg",
+            "name": "ult tower"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/73f83389-28df-4d88-91d3-f2fcf5fea3ab.__AC_SR166,182___.jpg",
+            "name": "LED"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e67be694-6a71-41f1-8829-e10add8307ed.__AC_SR166,182___.jpg",
+            "name": "MINI LED"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/cb995291-3912-4c4e-a709-c0b711c2ed99.__AC_SR166,182___.jpg",
+            "name": "OLED"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1e591c5e-9bcc-4619-9b94-e1884ea3d626.__AC_SR166,182___.jpg",
+            "name": "MINI LED QLED"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/1ff29de4-c75d-43e4-8fe2-0b4604e485f1.__CR305,0,1825,2001_PT0_SX166_V1___.jpg",
+            "name": "bar 9"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/ab156668-a786-4be5-8ff1-cb86586b520f.__CR884,0,1520,1667_PT0_SX166_V1___.jpg",
+            "name": "BAR 5"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/69c44fbb-b9ea-40b5-92aa-c26f45d4d712.__CR909,0,2128,2333_PT0_SX166_V1___.jpg",
+            "name": "an1000"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/31mi1wR0VbL.__AC_SR166,182___.jpg",
+            "name": "Sony CS Speakers, SS-CS5M2 3-Way 3-Driver Hi-res Bookshelf Speakers (Pair), 2025 Model,Black"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/e2d293e2-2440-47b7-8c19-128e2cd960e3.__CR1897,242,2873,3150_PT0_SX166_V1___.jpg",
+            "name": "INZONE BUDS"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a7dada7c-1e1c-4b08-93b7-77f6d21a2f40.__CR134,0,659,722_PT0_SX166_V1___.png",
+            "name": "INZONE H9 II"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/9fed8bcf-6123-4fdf-9c02-11f4967895a2.__AC_SR166,182___.jpg",
+            "name": "Sony INZONE M10S 27” OLED QHD (2560x1440) 480Hz 0.03ms GTG NVIDIA G-SYNC Compatible Gaming Monito..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a41726b4-4345-4d88-bf31-adcef32268de.__AC_SR166,182___.jpg",
+            "name": "Sony INZONE KBD-H75 75% Wired Aluminum Chassis Gaming Keyboard, Hall-Effect Switch, Rapid Trigger..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/dfc5eec3-55d1-4cfa-aabc-eeb93d6c4d5f.__AC_SR166,182___.jpg",
+            "name": "Sony ZV-1 Digital Camera for Content Creators, Vlogging and YouTube with Flip Screen, Built-in Mi..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/0c010a62-2089-4c01-9f31-e6be3e64ebf5.__AC_SR166,182___.jpg",
+            "name": "Sony Alpha 7 IV Full-frame Mirrorless Interchangeable Lens Camera,Body Only , Black"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/ae5068d8-c200-4f59-9398-c5b22273a58a.__AC_SR166,182___.jpg",
+            "name": "Sony ZV-1F Vlog Camera for Content Creators and Vloggers"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/41CDk8LPGHL.__AC_SR166,182___.jpg",
+            "name": "Sony SEL2470GM2 FE 24-70mm f/2.8 GM II Full-Frame Constant-Aperture G-Master Standard Zoom Lens"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/21Di96L49zL.__AC_SR166,182___.jpg",
+            "name": "Sony UBP-X700U 4K Ultra HD Home Theater Blu-ray DVD Player 4K upscaling, HDR10, Hi Res Audio, Dol..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/11CSG0yGvhL.__AC_SR166,182___.jpg",
+            "name": "Sony BDP-S1700U Blu-ray DVD Player Dolby Digital TrueHD/DTS and DVD upscaling, with Included HDMI..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/31if13yTyrL.__AC_SR166,182___.jpg",
+            "name": "Sony PS-LX5BT Premium Wireless Bluetooth Turntable (2026 Model) : Fully Automatic Belt Drive Viny..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/31xUj9SLTcL.__AC_SR166,182___.jpg",
+            "name": "Sony PS-LX3BT Wireless Bluetooth Turntable (2026 Model) : Fully Automatic Belt Drive Vinyl Record..."
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/2194iGUMjuL.__AC_SR166,182___.jpg",
+            "name": "PlayStation5 Digital Edition – 825GB"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/31BOwB3-RXL.__AC_SR166,182___.jpg",
+            "name": "PlayStation 5 Portal Remote Player"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/314tR9OEWsL.__AC_SR166,182___.jpg",
+            "name": "PlayStation DualSense Edge Wireless Controller - Midnight Black"
+          },
+          {
+            "link": "https://m.media-amazon.com/images/I/311TaD23MzL.__AC_SR166,182___.jpg",
+            "name": "PlayStation Pulse Elite Wireless Headset - Midnight Black"
+          }
+        ],
+        "third_party": true,
+        "company_logo": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/a60a1252-c97e-4ab6-b94c-6e6c8c4cd6d5.__CR72,0,511,235_PT0_SX315_V1___.png",
+        "company_description_text": "Sony is a creative entertainment company with a portfolio that encompasses electronics, music, motion pictures, mobile, gaming, and more. For over 70 years, imagination has been the fuel of everything we do. From how people listen to music, to how they play games, to how they watch TV, our big imaginations have led us to create products that innovate and inspire generations."
+      },
+      "buybox_winner": {
+        "maximum_order_quantity": {
+          "value": 30,
+          "hard_maximum": true
+        },
+        "secondary_buybox": {
+          "offer_id": "ucAfDxJLo26jqfDu6cQHA5%2Fo%2Bs9oituI4VaV%2FXbdBbnjV3DsuI4q%2BOLZ9fIz1Qc1o2inZaUHPfaX8qMkTvB3%2F35nQMgHwXJ3DPLWwJXUPfzpFXQ6sBDAB%2Bz2QRsGH9Wl3C8zf0zW2q36iIQJfEG0S7lDZG%2Fcpl3s%2FK4pn3x6Uvhg3geW%2F%2F%2FXdjhoa%2FI%2FI%2BTk",
+          "caption": "Used - Very Good",
+          "availability": {
+            "raw": "Only 1 left in stock - order soon.",
+            "type": "in_stock"
+          },
+          "product_condition": "Looks and functions as if it were new. Item may not come in original packaging.",
+          "condition": {
+            "raw": "Used - Very Good",
+            "isNew": false
+          },
+          "price": {
+            "symbol": "$",
+            "value": 33.06,
+            "currency": "USD",
+            "raw": "$33.06"
+          },
+          "fulfillment": {
+            "standard_delivery": {
+              "date": "Monday, June 15",
+              "name": "FREE"
+            },
+            "fastest_delivery": {
+              "date": "Thursday, June 11",
+              "name": "Or fastest delivery Thursday, June 11"
+            },
+            "amazon_seller": {
+              "name": "Amazon Resale"
+            },
+            "is_sold_by_amazon": true,
+            "is_sold_by_third_party": false,
+            "fulfilled_by": "Fulfilled by Amazon",
+            "is_fulfilled_by_amazon": true,
+            "is_fulfilled_by_third_party": false,
+            "fulfillment_type": "p1"
+          },
+          "ship_details": "Sold by Amazon Resale and Fulfilled by Amazon.",
+          "accept_free_return": true
+        },
+        "price_only_available_in_cart": false,
+        "offer_id": "ucAfDxJLo26jqfDu6cQHA5/o+s9oituI4VaV/XbdBbnjV3DsuI4q+OLZ9fIz1Qc1o2inZaUHPfaX8qMkTvB3/35nQMgHwXJ3DPLWwJXUPfzpFXQ6sBDAB+z2QRsGH9Wl3C8zf0zW2q36iIQJfEG0S7lDZG/cpl3s/K4pn3x6Uvhg3geW///Xdjhoa/I/I+Tk",
+        "mixed_offers_count": 6,
+        "mixed_offers_from": {
+          "symbol": "$",
+          "value": 35,
+          "currency": "USD",
+          "raw": "FREE Shipping on orders over $35.00 shipped by Amazon."
+        },
+        "trade_in_and_save": true,
+        "protection_plans": [
+          {
+            "name": "2-Year Protection Plan",
+            "duration_months": 24,
+            "price": {
+              "value": "5.99",
+              "billing_type": "one_time",
+              "currency": "USD"
+            }
+          },
+          {
+            "name": "3-Year Protection Plan",
+            "duration_months": 36,
+            "price": {
+              "value": "7.99",
+              "billing_type": "one_time",
+              "currency": "USD"
+            }
+          },
+          {
+            "name": "Complete Protect",
+            "description": "One plan covers all eligible past and future purchases",
+            "renewal_policy": "Best Value",
+            "price": {
+              "value": "16.99",
+              "billing_type": "monthly",
+              "currency": "USD"
+            }
+          }
+        ],
+        "return_policy": {
+          "duration_days": 30,
+          "type": "refund/replacement",
+          "seller": "Amazon"
+        },
+        "is_prime": true,
+        "is_prime_exclusive_deal": false,
+        "is_amazon_fresh": false,
+        "condition": {
+          "is_new": true
+        },
+        "availability": {
+          "type": "in_stock",
+          "raw": "In Stock",
+          "dispatch_days": 1
+        },
+        "fulfillment": {
+          "type": "p1",
+          "standard_delivery": {
+            "date": "Wednesday, June 10",
+            "name": "FREE"
+          },
+          "fastest_delivery": {
+            "date": "Thursday, June 11",
+            "name": "Or fastest delivery Thursday, June 11"
+          },
+          "is_sold_by_amazon": true,
+          "amazon_seller": {
+            "name": "Amazon",
+            "link": "https://www.amazon.com/b?node=10158976011"
+          },
+          "is_fulfilled_by_amazon": true,
+          "is_fulfilled_by_third_party": false,
+          "is_sold_by_third_party": false
+        },
+        "price": {
+          "symbol": "$",
+          "value": 38,
+          "currency": "USD",
+          "raw": "$38.00"
+        },
+        "rrp": {
+          "symbol": "$",
+          "value": 69.99,
+          "currency": "USD",
+          "raw": "$69.99"
+        },
+        "shipping": {
+          "raw": "FREE"
+        }
+      },
+      "specifications": [
+        {
+          "name": "Brand",
+          "value": "Sony"
+        },
+        {
+          "name": "Color",
+          "value": "Blue"
+        },
+        {
+          "name": "Ear Placement",
+          "value": "On Ear"
+        },
+        {
+          "name": "Form Factor",
+          "value": "On Ear"
+        },
+        {
+          "name": "Impedance",
+          "value": "32 Ohms"
+        },
+        {
+          "name": "Brand Name",
+          "value": "Sony"
+        },
+        {
+          "name": "Model Number",
+          "value": "WHCH520/L"
+        },
+        {
+          "name": "Model Name",
+          "value": "WH-CH520"
+        },
+        {
+          "name": "Built-In Media",
+          "value": "Headphones, USB Type-C cable (USB-A to USB-C) (approx. 20 cm (7.88 in.))"
+        },
+        {
+          "name": "Age Range Description",
+          "value": "Adult"
+        },
+        {
+          "name": "Warranty Description",
+          "value": "1 year"
+        },
+        {
+          "name": "Number of Items",
+          "value": "1"
+        },
+        {
+          "name": "UPC",
+          "value": "027242925472"
+        },
+        {
+          "name": "Global Trade Identification Number",
+          "value": "00027242925472"
+        },
+        {
+          "name": "Manufacturer",
+          "value": "SONY"
+        },
+        {
+          "name": "Is Autographed",
+          "value": "No"
+        },
+        {
+          "name": "Best Sellers Rank",
+          "value": "#24 in Electronics (See Top 100 in Electronics) #1 in On-Ear Headphones"
+        },
+        {
+          "name": "ASIN",
+          "value": "B0BS1RT9S2"
+        },
+        {
+          "name": "Customer Reviews",
+          "value": "4.5    4.5 out of 5 stars         (32,575)           4.5 out of 5 stars"
+        },
+        {
+          "name": "Headphone Jack",
+          "value": "No Jack"
+        },
+        {
+          "name": "Connectivity Technology",
+          "value": "Wireless"
+        },
+        {
+          "name": "Wireless Technology",
+          "value": "Bluetooth"
+        },
+        {
+          "name": "Bluetooth Range",
+          "value": "10 Meters"
+        },
+        {
+          "name": "Bluetooth Version",
+          "value": "5.2"
+        },
+        {
+          "name": "Control Type",
+          "value": "Media Control"
+        },
+        {
+          "name": "Control Method",
+          "value": "App"
+        },
+        {
+          "name": "Controller Type",
+          "value": "Touch"
+        },
+        {
+          "name": "Item Weight",
+          "value": "147 Grams"
+        },
+        {
+          "name": "Unit Count",
+          "value": "1 Count"
+        },
+        {
+          "name": "Noise Control",
+          "value": "None"
+        },
+        {
+          "name": "Frequency Response",
+          "value": "20000 Hz"
+        },
+        {
+          "name": "Sensitivity",
+          "value": "100 dB"
+        },
+        {
+          "name": "Audio Driver Type",
+          "value": "Dynamic Driver"
+        },
+        {
+          "name": "Audio Driver Size",
+          "value": "12 Millimeters"
+        },
+        {
+          "name": "Frequency Range",
+          "value": "20 Hz–20,000 Hz"
+        },
+        {
+          "name": "Enclosure Material",
+          "value": "Plastic"
+        },
+        {
+          "name": "Specific Uses For Product",
+          "value": "Music"
+        },
+        {
+          "name": "Antenna Location",
+          "value": "Calling"
+        },
+        {
+          "name": "Compatible Devices",
+          "value": "Electronic Devices with Bluetooth Capabilities"
+        },
+        {
+          "name": "Cable Features",
+          "value": "Without Cable"
+        },
+        {
+          "name": "Water Resistance Level",
+          "value": "Not Water Resistant"
+        },
+        {
+          "name": "Carrying Case Material",
+          "value": "plastic"
+        },
+        {
+          "name": "Additional Features",
+          "value": "Fast Pair, Hands-free calling, Lightweight, Long battery and quick charging, Microphone Included, Swift Pair"
+        },
+        {
+          "name": "Headphones Ear Placement",
+          "value": "On Ear"
+        },
+        {
+          "name": "Headphone Folding Features",
+          "value": "On Ear"
+        },
+        {
+          "name": "Earpiece Shape",
+          "value": "Round"
+        },
+        {
+          "name": "Style Name",
+          "value": "Classic"
+        },
+        {
+          "name": "Carrying Case Color",
+          "value": "blue"
+        },
+        {
+          "name": "Theme",
+          "value": "Music"
+        },
+        {
+          "name": "Subject Character",
+          "value": "no character"
+        },
+        {
+          "name": "Battery Charge Time",
+          "value": "50 Hours"
+        },
+        {
+          "name": "Battery Average Life",
+          "value": "50 Hour"
+        },
+        {
+          "name": "GTIN",
+          "value": "027242925472"
+        }
+      ],
+      "specifications_flat": "GTIN: 027242925472. Battery Average Life: 50 Hour. Battery Charge Time: 50 Hours. Subject Character: no character. Theme: Music. Carrying Case Color: blue. Style Name: Classic. Earpiece Shape: Round. Headphone Folding Features: On Ear. Headphones Ear Placement: On Ear. Additional Features: Fast Pair, Hands-free calling, Lightweight, Long battery and quick charging, Microphone Included, Swift Pair. Carrying Case Material: plastic. Water Resistance Level: Not Water Resistant. Cable Features: Without Cable. Compatible Devices: Electronic Devices with Bluetooth Capabilities. Antenna Location: Calling. Specific Uses For Product: Music. Enclosure Material: Plastic. Frequency Range: 20 Hz–20,000 Hz. Audio Driver Size: 12 Millimeters. Audio Driver Type: Dynamic Driver. Sensitivity: 100 dB. Frequency Response: 20000 Hz. Noise Control: None. Unit Count: 1 Count. Item Weight: 147 Grams. Controller Type: Touch. Control Method: App. Control Type: Media Control. Bluetooth Version: 5.2. Bluetooth Range: 10 Meters. Wireless Technology: Bluetooth. Connectivity Technology: Wireless. Headphone Jack: No Jack. Customer Reviews: 4.5    4.5 out of 5 stars         (32,575)           4.5 out of 5 stars. ASIN: B0BS1RT9S2. Best Sellers Rank: #24 in Electronics (See Top 100 in Electronics) #1 in On-Ear Headphones. Is Autographed: No. Manufacturer: SONY. Global Trade Identification Number: 00027242925472. UPC: 027242925472. Number of Items: 1. Warranty Description: 1 year. Age Range Description: Adult. Built-In Media: Headphones, USB Type-C cable (USB-A to USB-C) (approx. 20 cm (7.88 in.)). Model Name: WH-CH520. Model Number: WHCH520/L. Brand Name: Sony. Impedance: 32 Ohms. Form Factor: On Ear. Ear Placement: On Ear. Color: Blue. Brand: Sony.",
+      "recent_sales": "1K+ bought in past month",
+      "gift_guide_badge": {
+        "badge_text": "1K+ bought in past month"
+      },
+      "deal_badge": "Limited time deal",
+      "product_deal": {
+        "badge_text": "Limited time deal",
+        "percentage_off": 46,
+        "raw": "-46%"
+      },
+      "color": "blue",
+      "material": "plastic",
+      "manufacturer": "SONY",
+      "weight": "147 Grams",
+      "model_number": "WHCH520/L",
+      "bestsellers_rank_flat": "Category: Electronics | Rank: 24, Category: On-Ear Headphones | Rank: 1",
+      "whats_in_the_box": [
+        "Headphones",
+        "USB Type-C cable (USB-A to USB-C) (approx. 20 cm (7.88 in.))"
+      ]
+    },
+    "brand_store": {
+      "id": "AEA5D08A-7FC6-45D4-B121-C8A6FA25219F",
+      "link": "https://www.amazon.com/stores/Sony/page/AEA5D08A-7FC6-45D4-B121-C8A6FA25219F"
+    }
+  }

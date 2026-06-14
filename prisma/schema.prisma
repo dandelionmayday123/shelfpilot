@@ -1,0 +1,461 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("POSTGRES_URL")
+  directUrl = env("POSTGRES_URL_DIRECT")
+}
+
+enum OrderStatus {
+  pending
+  paid
+  failed
+  canceled
+}
+
+enum CompanyRole {
+  owner
+  admin
+  member
+}
+
+/// Platform-wide identity, orthogonal to per-company role. `superadmin` may
+/// create companies and top up their shared pools across all tenants.
+enum PlatformRole {
+  none
+  superadmin
+}
+
+/// Enterprise account. Holds a shared credit pool consumed by all member users.
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  /// Shared credit pool (CNY). Deducted atomically as members consume usage.
+  balance   Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members          User[]
+  usageLedger      UsageLedger[]
+  asinProductLinks CompanyAsinProduct[]
+
+  @@map("companies")
+}
+
+model User {
+  id               String        @id @default(cuid())
+  email            String        @unique
+  passwordHash     String
+  name             String?
+  balance          Float         @default(1.0)
+  isBypassBilling  Boolean       @default(false)
+  platformRole     PlatformRole  @default(none)
+  companyId        String?
+  companyRole      CompanyRole   @default(member)
+  /// Optional per-member cap (CNY) on cumulative spend from the company shared
+  /// pool. null = no cap (bounded only by the pool). Set by company owner/admin.
+  companyCreditLimit Float?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  company     Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  plans       UserPlan[]
+  usageLedger UsageLedger[]
+  orders      Order[]
+  listingProjects ListingProject[]
+  listingTasks    ListingTask[]
+  listingJobs     ListingJob[]
+  imagePlanJobs   ImagePlanJob[]
+  appChats        AppChat[]
+
+  @@index([companyId])
+  @@map("auth_users")
+}
+
+/// Chat sessions for the AI gateway (Postgres source of truth; replaces legacy file + Drizzle Chat for this app).
+model AppChat {
+  id         String   @id
+  userId     String
+  title      String
+  visibility String   @default("private")
+  status     String   @default("active")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AppChatMessage[]
+  votes    AppChatVote[]
+
+  @@index([userId, updatedAt])
+  @@map("app_chats")
+}
+
+model AppChatMessage {
+  id        String   @id
+  chatId    String
+  role      String
+  parts     Json
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  chat  AppChat       @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  votes AppChatVote[]
+
+  @@index([chatId, createdAt])
+  @@map("app_chat_messages")
+}
+
+model AppChatVote {
+  chatId    String
+  messageId String
+  isUpvoted Boolean
+
+  chat    AppChat        @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  message AppChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@id([chatId, messageId])
+  @@map("app_chat_votes")
+}
+
+model ListingProject {
+  id              String   @id @default(cuid())
+  userId          String
+  name            String
+  mainKeyword     String   @default("")
+  subKeywordsJson Json     @default("[]")
+  featuresJson    Json     @default("[]")
+  marketplace     String   @default("US")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user       User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  candidates ListingCandidateAsin[]
+  keywords   ListingKeyword[]
+  references ListingReferenceAsin[]
+  generations ListingGeneration[]
+
+  @@index([userId])
+  @@map("listing_projects")
+}
+
+model ListingCandidateAsin {
+  id         String   @id @default(cuid())
+  projectId  String
+  asin       String
+  title      String   @default("")
+  price      String   @default("")
+  imageUrl   String   @default("")
+  source     String   @default("manual")
+  isSelected Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  project ListingProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("listing_candidate_asins")
+}
+
+model ListingKeyword {
+  id              String   @id @default(cuid())
+  projectId       String
+  keyword         String
+  appearCount     Int      @default(1)
+  avgTrafficShare Float?
+  maxTrafficShare Float?
+  avgAbaRank      Float?
+  relevanceRatio  Float?
+  isSelected      Boolean  @default(false)
+  notes           String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  project ListingProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("listing_keywords")
+}
+
+model ListingReferenceAsin {
+  id            String   @id @default(cuid())
+  projectId     String
+  asin          String
+  title         String   @default("")
+  bulletsJson   Json     @default("[]")
+  sourceKeyword String   @default("")
+  isSelected    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  project ListingProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("listing_reference_asins")
+}
+
+model ListingGeneration {
+  id                 String   @id @default(cuid())
+  projectId          String
+  titleOptionsJson   Json
+  bulletsJson        Json
+  promptSnapshotJson Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  project ListingProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("listing_generations")
+}
+
+/// Workflow-driven listing job. Long-lived entity that moves through a
+/// declarative state machine (see lib/queue/job-states.ts). Outputs from each
+/// stage are persisted as JSON so the workflow is fully resumable.
+model ListingJob {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  marketplace String   @default("US")
+  productInfo String   @default("")
+  keywords    String   @default("")
+  state       String   @default("draft")
+  /// Per-stage outputs, e.g. { keywords: {...}, listing: {...}, qa: {...}, exportRef: {...} }
+  stageData   Json     @default("{}")
+  /// Free-form review notes captured at review checkpoints.
+  reviewNotes String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@index([userId, state])
+  @@map("listing_jobs")
+}
+
+/// Independent image-requirements workflow. Persists reference images, optional
+/// linked listing copy, and generated listing image plan in stageData JSON.
+model ImagePlanJob {
+  id                 String   @id @default(cuid())
+  userId             String
+  title              String
+  notes              String   @default("")
+  imageCount         Int      @default(7)
+  sourceListingJobId String?
+  referenceImages    Json     @default("[]")
+  state              String   @default("draft")
+  stageData          Json     @default("{}")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@map("image_plan_jobs")
+}
+
+model ListingTask {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String?
+  productInfo String
+  keywords    String
+  options     Json
+  status      String   @default("pending")
+  result      Json?
+  history     Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@map("listing_tasks")
+}
+
+/// Cached Amazon product data fetched via the Rainforest API, keyed by
+/// ASIN + amazonDomain. Globally shared for Rainforest dedup; per-company
+/// visibility is tracked in `CompanyAsinProduct`. `createdByUserId` records
+/// the first saver for audit and personal (non-company) catalogs.
+model AsinProduct {
+  id                 String   @id @default(cuid())
+  asin               String
+  amazonDomain       String
+  marketplace        String?
+  title              String   @default("")
+  brand              String?
+  price              String?
+  mainImage          String?
+  rating             Float?
+  ratingsTotal       Int?
+  featureBulletsJson Json     @default("[]")
+  description        String?
+  link               String?
+  rawJson            Json
+  creditsUsed        Int?
+  createdByUserId    String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  companyLinks CompanyAsinProduct[]
+
+  @@unique([asin, amazonDomain])
+  @@index([asin])
+  @@index([createdByUserId])
+  @@map("asin_products")
+}
+
+/// Per-company product catalog entry. The underlying `AsinProduct` row remains
+/// globally shared so Rainforest lookups can reuse cached data across tenants.
+model CompanyAsinProduct {
+  id            String   @id @default(cuid())
+  companyId     String
+  asinProductId String
+  addedByUserId String?
+  createdAt     DateTime @default(now())
+
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  asinProduct AsinProduct @relation(fields: [asinProductId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, asinProductId])
+  @@index([companyId])
+  @@index([asinProductId])
+  @@map("company_asin_products")
+}
+
+model Plan {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  durationDays Int
+  isTrial      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  userPlans UserPlan[]
+  orders    Order[]
+
+  @@map("plans")
+}
+
+model UserPlan {
+  id          String        @id @default(cuid())
+  userId      String
+  planId      String
+  status      String
+  startsAt    DateTime
+  endsAt      DateTime
+  source      String
+  requestUsed Int           @default(0)
+  createdAt   DateTime      @default(now())
+
+  // Stripe subscription linkage — populated for recurring (subscription-mode) plans
+  // so renewal (invoice.paid) and cancellation (customer.subscription.deleted)
+  // webhooks can locate the right UserPlan. Null for one-time payments / trials.
+  providerCustomerId     String?
+  providerSubscriptionId String?
+  canceledAt             DateTime?
+
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan        Plan          @relation(fields: [planId], references: [id])
+  usageLedger UsageLedger[]
+
+  @@index([userId, status])
+  @@index([endsAt])
+  @@index([providerSubscriptionId])
+  @@map("user_plans")
+}
+
+model UsageLedger {
+  id               String    @id @default(cuid())
+  userId           String
+  userPlanId       String?
+  /// Set when the charge was billed against a company shared pool (enterprise members).
+  companyId        String?
+  chatId           String?
+  messageId        String?
+  operationType    String
+  idempotencyKey   String    @unique
+  requestDelta     Int       @default(1)
+  outputDelta      Int       @default(0)
+  promptTokens     Int       @default(0)
+  completionTokens Int       @default(0)
+  cost             Float     @default(0)
+  status           String    @default("pending")
+  failureReason    String?
+  metadata         Json?
+  createdAt        DateTime  @default(now())
+  committedAt      DateTime?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userPlan UserPlan? @relation(fields: [userPlanId], references: [id])
+  company  Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([userPlanId])
+  @@index([companyId])
+  @@map("usage_ledger")
+}
+
+model Order {
+  id                      String      @id @default(cuid())
+  userId                  String
+  planId                  String
+  status                  OrderStatus @default(pending)
+  amountCents             Int         @default(0)
+  currency                String      @default("usd")
+  provider                String      @default("stripe")
+  providerSessionId       String?     @unique
+  providerPaymentIntentId String?
+  providerCustomerId      String?
+  providerSubscriptionId  String?
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+  paidAt                  DateTime?
+
+  user                User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan                Plan                    @relation(fields: [planId], references: [id])
+  processedWebhookEvents ProcessedWebhookEvent[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("orders")
+}
+
+model ProcessedWebhookEvent {
+  id                String   @id @default(cuid())
+  provider          String
+  providerEventId   String   @unique
+  eventType         String
+  orderId           String?
+  createdAt         DateTime @default(now())
+
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@map("processed_webhook_events")
+}
+
+enum EntityType {
+  brand
+  ip
+}
+
+/// Global Brand / IP entities discovered during Search Terms and future compliance flows.
+model EntityDictionary {
+  id             String     @id @default(cuid())
+  term           String
+  normalizedTerm String
+  entityType     EntityType
+  confidence     Float      @default(0)
+  seenCount      Int        @default(1)
+  firstSeenAt    DateTime   @default(now())
+  lastSeenAt     DateTime   @default(now())
+  source         String     @default("search_terms")
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@unique([normalizedTerm, entityType])
+  @@index([entityType])
+  @@map("entity_dictionary")
+}
