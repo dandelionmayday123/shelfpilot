@@ -1,14 +1,14 @@
 "use client";
 import type { UseChatHelpers } from "@ai-sdk/react";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
 import { cn, sanitizeText } from "@/lib/utils";
 import { useDataStream } from "./data-stream-provider";
 import { DocumentToolResult } from "./document";
-import { DocumentPreview } from "./document-preview";
 import { MessageContent } from "./elements/message";
-import { Response } from "./elements/response";
+import { DynamicResponse } from "./elements/response";
 import {
   Tool,
   ToolContent,
@@ -22,6 +22,11 @@ import { MessageEditor } from "./message-editor";
 import { MessageReasoning } from "./message-reasoning";
 import { PreviewAttachment } from "./preview-attachment";
 import { Weather } from "./weather";
+
+const DocumentPreview = dynamic(
+  () => import("./document-preview").then((mod) => mod.DocumentPreview),
+  { ssr: false }
+);
 
 const PurePreviewMessage = ({
   addToolApprovalResponse,
@@ -125,6 +130,10 @@ const PurePreviewMessage = ({
 
             if (type === "text") {
               if (mode === "view") {
+                const isSkillIntake =
+                  message.role === "assistant" &&
+                  message.metadata?.kind === "skill-intake";
+
                 return (
                   <div key={key}>
                     <MessageContent
@@ -141,7 +150,13 @@ const PurePreviewMessage = ({
                           : undefined
                       }
                     >
-                      <Response>{sanitizeText(part.text)}</Response>
+                      {isSkillIntake ? (
+                        <p className="whitespace-pre-line text-sm leading-relaxed">
+                          {sanitizeText(part.text)}
+                        </p>
+                      ) : (
+                        <DynamicResponse>{sanitizeText(part.text)}</DynamicResponse>
+                      )}
                     </MessageContent>
                   </div>
                 );

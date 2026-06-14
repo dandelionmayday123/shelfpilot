@@ -290,10 +290,10 @@ function PipelineSection({
           status={pipeline.imagePlan.status}
         />
         <StepCard
-          createHref={"/"}
+          createHref={`/studio/new?productId=${productId}`}
           label={t("catalog.detail.stepImage")}
           openHref={
-            pipeline.image.chatId ? `/chat/${pipeline.image.chatId}` : null
+            pipeline.image.chatId ? `/studio/${pipeline.image.chatId}` : null
           }
           status={pipeline.image.status}
         />

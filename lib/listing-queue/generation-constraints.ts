@@ -4,5 +4,5 @@ export {
   DEFAULT_BULLET_COUNT,
   DEFAULT_LISTING_GENERATION_CONSTRAINTS,
   formatOperationalTargetsSection,
-  OPERATIONAL_WORD_TOLERANCE,
+  OPERATIONAL_CHARACTER_TOLERANCE,
 } from "@/src/private/amazon-engine/listing/generation-constraints";

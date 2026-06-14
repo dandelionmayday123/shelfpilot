@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useCallback, useId, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { surfaceCardClass } from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import {
   emptyGenerationConstraints,
@@ -35,15 +36,15 @@ export function GenerationConstraintsForm({
   );
 
   return (
-    <section
-      className={cn(
-        "rounded-xl border bg-card p-4 shadow-sm",
-        className
-      )}
-    >
+    <section className={cn(surfaceCardClass, "p-4", className)}>
       <header className="mb-3 space-y-1">
-        <h2 className="font-medium text-sm">{t("queue.constraints.title")}</h2>
-        <p className="text-muted-foreground text-xs">
+        <h2 className="font-semibold text-[15px] text-white">
+          {t("queue.constraints.title")}{" "}
+          <span className="font-normal text-xs text-zinc-500">
+            ({t("queue.draft.competitorRefsOptional")})
+          </span>
+        </h2>
+        <p className="text-xs text-zinc-500">
           {t("queue.constraints.subtitle")}
         </p>
       </header>
@@ -51,7 +52,6 @@ export function GenerationConstraintsForm({
       <div className="grid gap-4">
         <TagListField
           disabled={disabled}
-          hint={t("queue.constraints.mustIncludeHint")}
           label={t("queue.constraints.mustInclude")}
           onChange={updateList("mustInclude")}
           placeholder={t("queue.constraints.mustIncludePlaceholder")}
@@ -61,12 +61,10 @@ export function GenerationConstraintsForm({
 
         <TagListField
           disabled={disabled}
-          hint={t("queue.constraints.titleRequiredHint")}
           label={t("queue.constraints.titleRequired")}
           onChange={updateList("titleRequired")}
           placeholder={t("queue.constraints.titleRequiredPlaceholder")}
           removeLabel={t("queue.constraints.tagRemove")}
-          tone="accent"
           values={value.titleRequired}
         />
 
@@ -77,7 +75,6 @@ export function GenerationConstraintsForm({
           onChange={updateList("mustNotInclude")}
           placeholder={t("queue.constraints.forbiddenPlaceholder")}
           removeLabel={t("queue.constraints.tagRemove")}
-          tone="danger"
           values={value.mustNotInclude}
         />
       </div>
@@ -93,7 +90,7 @@ function TagListField({
   hint,
   removeLabel,
   disabled,
-  tone = "neutral",
+  tone = "accent",
 }: {
   values: string[];
   onChange: (next: string[]) => void;
@@ -150,7 +147,7 @@ function TagListField({
       <Label htmlFor={id}>{label}</Label>
       <div
         className={cn(
-          "flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2 py-1.5",
+          "flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-white/[0.08] bg-[#16161c] px-2 py-1.5",
           disabled && "cursor-not-allowed opacity-60"
         )}
       >
@@ -162,7 +159,7 @@ function TagListField({
                 "bg-destructive/12 text-destructive dark:text-red-300",
               tone === "accent" &&
                 "bg-violet-500/15 text-violet-700 dark:text-violet-300",
-              tone === "neutral" && "bg-muted text-foreground"
+              tone === "neutral" && "bg-white/[0.06] text-zinc-200"
             )}
             key={`${tag}-${i}`}
           >
@@ -211,9 +208,7 @@ function TagListField({
           value={draft}
         />
       </div>
-      {hint ? (
-        <p className="text-muted-foreground text-xs">{hint}</p>
-      ) : null}
+      {hint ? <p className="text-xs text-zinc-500">{hint}</p> : null}
     </div>
   );
 }

@@ -9,7 +9,10 @@ export {
   emitWarning,
   estimatePromptTokens,
   isSemanticPromptDebugEnabled,
+  isSemanticResponseDebugEnabled,
   logFinalLlmInputSections,
   logKeywordRowCounts,
+  logSemanticListingResponse,
   logSemanticPromptDebug,
+  shouldLogSemanticListingResponseOnParseFailure,
 } from "@/src/private/amazon-engine/listing/semantic-debug";

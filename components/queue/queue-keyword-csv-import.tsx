@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { surfaceCardClass } from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { KeywordImportStats } from "@/lib/queue/job-types";
 import { cn } from "@/lib/utils";
@@ -189,8 +190,9 @@ export function QueueKeywordCsvImport({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-background p-3 shadow-xs transition-all duration-200",
-        dragActive && "border-primary ring-1 ring-primary/20"
+        surfaceCardClass,
+        "p-3 transition-all duration-200",
+        dragActive && "border-violet-500/60 ring-1 ring-violet-500/20"
       )}
     >
       <input
@@ -211,12 +213,14 @@ export function QueueKeywordCsvImport({
       {fileName && stats ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border bg-muted text-muted-foreground text-xs">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#16161c] text-xs text-zinc-400">
               {fileBadge}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-sm">{fileName}</p>
-              <p className="text-muted-foreground text-xs">
+              <p className="truncate font-medium text-sm text-white">
+                {fileName}
+              </p>
+              <p className="text-xs text-zinc-500">
                 已解析 {stats.parsedKeywordCount} 个关键词
               </p>
             </div>
@@ -238,7 +242,7 @@ export function QueueKeywordCsvImport({
 
           {availableSheets.length > 1 ? (
             <div className="flex items-center gap-2">
-              <span className="shrink-0 text-muted-foreground text-xs">
+              <span className="shrink-0 text-xs text-zinc-500">
                 工作表
               </span>
               <Select
@@ -265,10 +269,10 @@ export function QueueKeywordCsvImport({
       ) : (
         <button
           className={cn(
-            "flex min-h-[88px] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-muted-foreground/30 bg-muted/20 px-4 py-5 text-center transition-colors",
-            dragActive && "border-primary/50 bg-muted/40",
+            "flex min-h-[88px] w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/[0.08] bg-[#16161c] px-4 py-5 text-center transition-colors",
+            dragActive && "border-violet-500/50 bg-[#1c1c24]",
             (disabled || reading) && "cursor-not-allowed opacity-60",
-            !(disabled || reading) && "cursor-pointer hover:bg-muted/35"
+            !(disabled || reading) && "cursor-pointer hover:bg-[#1c1c24]"
           )}
           disabled={disabled || reading}
           onClick={openPicker}
@@ -296,10 +300,10 @@ export function QueueKeywordCsvImport({
           type="button"
         >
           <PaperclipIcon size={18} style={{ width: 18, height: 18 }} />
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-zinc-400">
             {t("queue.draft.keywordsUploadHint")}
           </p>
-          <span className="font-medium text-primary text-sm underline-offset-4 hover:underline">
+          <span className="font-medium text-[#6339F9] text-sm underline-offset-4 hover:underline">
             {reading ? "解析中…" : "选择文件"}
           </span>
         </button>
@@ -310,20 +314,24 @@ export function QueueKeywordCsvImport({
 
 export function ImportStatsBar({ stats }: { stats: KeywordImportStats }) {
   return (
-    <div className="grid grid-cols-3 gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-center text-xs">
+    <div className="grid grid-cols-3 gap-2 rounded-xl border border-white/[0.08] bg-[#16161c] px-3 py-2 text-center text-xs">
       <div>
-        <p className="font-semibold tabular-nums">{stats.importedRowCount}</p>
-        <p className="text-muted-foreground">导入行数</p>
+        <p className="font-semibold text-white tabular-nums">
+          {stats.importedRowCount}
+        </p>
+        <p className="text-zinc-500">导入行数</p>
       </div>
       <div>
         <p className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
           {stats.parsedKeywordCount}
         </p>
-        <p className="text-muted-foreground">有效关键词</p>
+        <p className="text-zinc-500">有效关键词</p>
       </div>
       <div>
-        <p className="font-semibold tabular-nums">{stats.skippedRowCount}</p>
-        <p className="text-muted-foreground">跳过行数</p>
+        <p className="font-semibold text-white tabular-nums">
+          {stats.skippedRowCount}
+        </p>
+        <p className="text-zinc-500">跳过行数</p>
       </div>
     </div>
   );

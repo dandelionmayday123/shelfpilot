@@ -7,7 +7,8 @@ import type { Chat } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
 import { generateUUID } from "@/lib/utils";
 
-export const DEFAULT_CHAT_TITLE = "New chat";
+import { DEFAULT_CHAT_TITLE } from "@/lib/chat/constants";
+export { DEFAULT_CHAT_TITLE } from "@/lib/chat/constants";
 
 export interface MessagePart {
   type: string;
@@ -425,19 +426,6 @@ export async function deleteAppChatMessagesAfterTimestamp({
       where: { chatId, id: { in: messageIds } },
     }),
   ]);
-}
-
-export async function updateAppChatVisibilityById({
-  chatId,
-  visibility,
-}: {
-  chatId: string;
-  visibility: "private" | "public";
-}) {
-  await prisma.appChat.update({
-    where: { id: chatId },
-    data: { visibility },
-  });
 }
 
 export async function deleteConversationById(

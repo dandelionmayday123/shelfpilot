@@ -32,7 +32,15 @@ import {
   parseKeywordsFromText,
 } from "@/src/services/keyword-signal-service";
 import { mapJobDTO } from "./job-mapper";
-import { getJobByIdForUser, persistTransition } from "./job-repository";
+import {
+  createJob,
+  getJobByIdForUser,
+  persistTransition,
+} from "./job-repository";
+import {
+  buildCreateJobInputFromJob,
+  buildRetryTitle,
+} from "./retry-job";
 import {
   INTERNAL_STATE_ALIASES,
   isRunning,
@@ -60,6 +68,10 @@ import {
   loadSemanticArtifacts,
   saveSemanticArtifacts,
 } from "./semantic-artifacts-utils";
+import {
+  readBulletCharacterCount,
+  readTitleCharacterCount,
+} from "./workflow-context";
 
 export type TransitionError =
   | { code: "UNAUTHENTICATED" }
@@ -70,6 +82,14 @@ export type TransitionError =
 export type TransitionResult =
   | { ok: true; job: JobDTO }
   | { ok: false; error: TransitionError };
+
+export type RetryJobError =
+  | { code: "NOT_FOUND" }
+  | { code: "NOT_RETRYABLE"; state: JobState };
+
+export type RetryJobResult =
+  | { ok: true; job: JobDTO }
+  | { ok: false; error: RetryJobError };
 
 export async function requireSessionUserId(): Promise<
   { ok: true; userId: string; actor: string } | { ok: false }
@@ -135,14 +155,49 @@ export async function applyTransition(
   return { ok: true, job: mapJobDTO(fresh) };
 }
 
+/**
+ * Clone a running job into a new draft for editing before generation.
+ * The source job is left unchanged.
+ */
+export async function retryJobAsNew(
+  userId: string,
+  _actor: string,
+  sourceJobId: string
+): Promise<RetryJobResult> {
+  const row = await getJobByIdForUser(userId, sourceJobId);
+  if (!row) {
+    return { ok: false, error: { code: "NOT_FOUND" } };
+  }
+
+  const source = mapJobDTO(row);
+  if (!isRunning(source.state)) {
+    return {
+      ok: false,
+      error: { code: "NOT_RETRYABLE", state: source.state },
+    };
+  }
+
+  const created = await createJob(
+    userId,
+    buildCreateJobInputFromJob(source, buildRetryTitle(source.title))
+  );
+
+  const fresh = await getJobByIdForUser(userId, created.id);
+  if (!fresh) {
+    return { ok: false, error: { code: "NOT_FOUND" } };
+  }
+
+  return { ok: true, job: mapJobDTO(fresh) };
+}
+
 function applyStageEffects(stageData: StageData, event: JobEvent): StageData {
   if (event === "request_revision" || event === "cancel") {
     return {
       outputLanguage: stageData.outputLanguage,
       competitorRefs: stageData.competitorRefs,
       keywordSource: stageData.keywordSource,
-      titleWordCount: stageData.titleWordCount,
-      bulletWordCount: stageData.bulletWordCount,
+      titleCharacterCount: stageData.titleCharacterCount,
+      bulletCharacterCount: stageData.bulletCharacterCount,
       bulletCount: stageData.bulletCount,
       ...(stageData.brand ? { brand: stageData.brand } : {}),
       ...(stageData.generationConstraints
@@ -482,8 +537,8 @@ async function buildListingFromSemanticPipeline(
     [];
 
   const operational = buildListingGenerationConstraints({
-    titleWordCount: dto.stageData.titleWordCount,
-    bulletWordCount: dto.stageData.bulletWordCount,
+    titleCharacterCount: readTitleCharacterCount(dto.stageData),
+    bulletCharacterCount: readBulletCharacterCount(dto.stageData),
     bulletCount: dto.stageData.bulletCount,
   });
 
@@ -499,8 +554,8 @@ async function buildListingFromSemanticPipeline(
       : {}),
     ...(dto.stageData.brand ? { brand: dto.stageData.brand } : {}),
     operational: {
-      titleTargetWords: operational.titleTargetWords,
-      bulletTargetWords: operational.bulletTargetWords,
+      titleTargetCharacters: operational.titleTargetCharacters,
+      bulletTargetCharacters: operational.bulletTargetCharacters,
       bulletCount: operational.bulletCount,
     },
   };
@@ -518,8 +573,8 @@ async function buildListingFromSemanticPipeline(
     constraints,
     brand: dto.stageData.brand,
     expectedBulletCount: operational.bulletCount,
-    titleTargetWords: operational.titleTargetWords,
-    bulletTargetWords: operational.bulletTargetWords,
+    titleTargetCharacters: operational.titleTargetCharacters,
+    bulletTargetCharacters: operational.bulletTargetCharacters,
   });
 
   // One revision pass when listing-side hard failure is detected.
@@ -542,8 +597,8 @@ async function buildListingFromSemanticPipeline(
       constraints,
       brand: dto.stageData.brand,
       expectedBulletCount: operational.bulletCount,
-      titleTargetWords: operational.titleTargetWords,
-      bulletTargetWords: operational.bulletTargetWords,
+      titleTargetCharacters: operational.titleTargetCharacters,
+      bulletTargetCharacters: operational.bulletTargetCharacters,
     });
   }
 

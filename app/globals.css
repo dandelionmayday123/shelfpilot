@@ -39,12 +39,13 @@
   --chart-5: hsl(27 87% 67%);
   --sidebar-background: hsl(0 0% 98%);
   --sidebar-foreground: hsl(240 5.3% 26.1%);
-  --sidebar-primary: hsl(240 5.9% 10%);
-  --sidebar-primary-foreground: hsl(0 0% 98%);
-  --sidebar-accent: hsl(240 4.8% 95.9%);
-  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-primary: hsl(263 55% 45%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(263 55% 45%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
   --sidebar-border: hsl(220 13% 91%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --sidebar-icon-active: hsl(270 92% 72%);
   /* border radius unit */
   --radius: 0.5rem;
   --sidebar: hsl(0 0% 98%);
@@ -78,13 +79,14 @@
   --chart-5: hsl(340 75% 55%);
   --sidebar-background: hsl(240 5.9% 10%);
   --sidebar-foreground: hsl(240 4.8% 95.9%);
-  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary: hsl(263 55% 38%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(240 3.7% 15.9%);
-  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-accent: hsl(263 55% 38%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
   --sidebar-border: hsl(240 3.7% 15.9%);
-  --sidebar-ring: hsl(217.2 91.2% 59.8%);
-  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-ring: hsl(263 55% 50%);
+  --sidebar-icon-active: hsl(270 95% 74%);
+  --sidebar: hsl(240 6% 6%);
 }
 
 /* define theme */
@@ -140,6 +142,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-icon-active: var(--sidebar-icon-active);
 }
 
 /*
@@ -306,6 +309,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-icon-active: var(--sidebar-icon-active);
 }
 
 @layer base {

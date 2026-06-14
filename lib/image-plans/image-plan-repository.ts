@@ -12,7 +12,10 @@ import type {
 } from "./image-plan-types";
 import { normalizeImageCount } from "./image-plan-validation";
 
-export function createImagePlanJob(userId: string, input: CreateImagePlanInput) {
+export function createImagePlanJob(
+  userId: string,
+  input: CreateImagePlanInput
+) {
   return prisma.imagePlanJob.create({
     data: {
       userId,
@@ -32,6 +35,33 @@ export function listImagePlanJobsByUser(userId: string) {
     where: { userId },
     orderBy: { updatedAt: "desc" },
   });
+}
+
+export type LatestImagePlanJob = {
+  id: string;
+  title: string;
+  updatedAt: string;
+};
+
+/** Most recently updated image-plan job for the home recent-projects card. */
+export async function getLatestImagePlanJob(
+  userId: string
+): Promise<LatestImagePlanJob | null> {
+  const job = await prisma.imagePlanJob.findFirst({
+    where: { userId },
+    orderBy: { updatedAt: "desc" },
+    select: { id: true, title: true, updatedAt: true },
+  });
+
+  if (!job) {
+    return null;
+  }
+
+  return {
+    id: job.id,
+    title: job.title,
+    updatedAt: job.updatedAt.toISOString(),
+  };
 }
 
 export function getImagePlanJobByIdForUser(userId: string, id: string) {

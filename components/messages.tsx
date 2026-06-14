@@ -52,35 +52,67 @@ function PureMessages({
         <div className="mx-auto flex min-w-0 max-w-4xl flex-col gap-4 px-2 py-4 md:gap-6 md:px-4">
           {messages.length === 0 && <Greeting />}
 
-          {messages.map((message, index) => (
-            <PreviewMessage
-              addToolApprovalResponse={addToolApprovalResponse}
-              chatId={chatId}
-              isLoading={
-                status === "streaming" && messages.length - 1 === index
-              }
-              isReadonly={isReadonly}
-              key={message.id}
-              message={message}
-              regenerate={regenerate}
-              requiresScrollPadding={
-                hasSentMessage && index === messages.length - 1
-              }
-              setMessages={setMessages}
-              vote={
-                votes
-                  ? votes.find((vote) => vote.messageId === message.id)
-                  : undefined
-              }
-            />
-          ))}
+          {messages.map((message, index) => {
+            const isLastMsg = index === messages.length - 1;
 
-          {status === "submitted" &&
-            !messages.some((msg) =>
-              msg.parts?.some(
-                (part) => "state" in part && part.state === "approval-responded"
+            // When streaming has just started and the last assistant message
+            // has no visible text yet, skip it — ThinkingMessage below
+            // provides the visual placeholder to avoid a double icon.
+            if (
+              isLastMsg &&
+              status === "streaming" &&
+              message.role === "assistant" &&
+              !message.parts?.some(
+                (p) => p.type === "text" && (p as { text?: string }).text?.trim(),
               )
-            ) && <ThinkingMessage />}
+            ) {
+              return null;
+            }
+
+            return (
+              <PreviewMessage
+                addToolApprovalResponse={addToolApprovalResponse}
+                chatId={chatId}
+                isLoading={status === "streaming" && isLastMsg}
+                isReadonly={isReadonly}
+                key={message.id}
+                message={message}
+                regenerate={regenerate}
+                requiresScrollPadding={hasSentMessage && isLastMsg}
+                setMessages={setMessages}
+                vote={
+                  votes
+                    ? votes.find((vote) => vote.messageId === message.id)
+                    : undefined
+                }
+              />
+            );
+          })}
+
+          {(() => {
+            const isToolApprovalFlow = messages.some((msg) =>
+              msg.parts?.some(
+                (part) => "state" in part && part.state === "approval-responded",
+              ),
+            );
+            if (isToolApprovalFlow) return null;
+
+            if (status === "submitted") return <ThinkingMessage />;
+
+            // Keep the animation visible during early streaming before the
+            // last assistant message has any visible text content.
+            if (status === "streaming") {
+              const lastMsg = messages.at(-1);
+              const hasVisibleText =
+                lastMsg?.role === "assistant" &&
+                lastMsg.parts?.some(
+                  (p) => p.type === "text" && (p as { text?: string }).text?.trim(),
+                );
+              if (!hasVisibleText) return <ThinkingMessage />;
+            }
+
+            return null;
+          })()}
 
           <div
             className="min-h-[24px] min-w-[24px] shrink-0"

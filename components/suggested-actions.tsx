@@ -1,53 +1,48 @@
 "use client";
 
-import type { UseChatHelpers } from "@ai-sdk/react";
 import { motion } from "framer-motion";
 import { memo } from "react";
 import { useTranslation } from "@/lib/i18n/provider";
-import type { ChatMessage } from "@/lib/types";
+import { getChatSkills, type ChatSkill } from "@/lib/chat/skills";
 import { Suggestion } from "./elements/suggestion";
-import type { VisibilityType } from "./visibility-selector";
 
 type SuggestedActionsProps = {
   chatId: string;
-  sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
-  selectedVisibilityType: VisibilityType;
+  onSkillSelect: (skill: ChatSkill) => void | Promise<void>;
+  disabled?: boolean;
 };
 
-function PureSuggestedActions({ chatId, sendMessage }: SuggestedActionsProps) {
+function PureSuggestedActions({
+  chatId,
+  onSkillSelect,
+  disabled = false,
+}: SuggestedActionsProps) {
   const { t } = useTranslation();
-  const suggestedActions = [
-    t("suggestions.0"),
-    t("suggestions.1"),
-    t("suggestions.2"),
-    t("suggestions.3"),
-  ];
+  const skills = getChatSkills(t);
 
   return (
     <div
       className="grid w-full gap-2 sm:grid-cols-2"
       data-testid="suggested-actions"
     >
-      {suggestedActions.map((suggestedAction, index) => (
+      {skills.map((skill, index) => (
         <motion.div
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           initial={{ opacity: 0, y: 20 }}
-          key={suggestedAction}
+          key={skill.id}
           transition={{ delay: 0.05 * index }}
         >
           <Suggestion
             className="h-auto w-full whitespace-normal p-3 text-left"
-            onClick={(suggestion) => {
+            disabled={disabled}
+            onClick={() => {
               window.history.pushState({}, "", `/chat/${chatId}`);
-              sendMessage({
-                role: "user",
-                parts: [{ type: "text", text: suggestion }],
-              });
+              void onSkillSelect(skill);
             }}
-            suggestion={suggestedAction}
+            suggestion={skill.title}
           >
-            {suggestedAction}
+            {skill.title}
           </Suggestion>
         </motion.div>
       ))}
@@ -61,12 +56,12 @@ export const SuggestedActions = memo(
     if (prevProps.chatId !== nextProps.chatId) {
       return false;
     }
-    if (prevProps.selectedVisibilityType !== nextProps.selectedVisibilityType) {
+    if (prevProps.onSkillSelect !== nextProps.onSkillSelect) {
       return false;
     }
-    if (prevProps.sendMessage !== nextProps.sendMessage) {
+    if (prevProps.disabled !== nextProps.disabled) {
       return false;
     }
     return true;
-  }
+  },
 );

@@ -21,6 +21,8 @@ export const outputRevealClientSchema = z.object({
 export const messageMetadataSchema = z.object({
   createdAt: z.string().optional(),
   outputReveal: outputRevealClientSchema.optional(),
+  kind: z.enum(["skill-intake"]).optional(),
+  skillId: z.string().optional(),
 });
 
 export type MessageMetadata = z.infer<typeof messageMetadataSchema>;
@@ -60,8 +62,16 @@ export type ChatMessage = UIMessage<
   ChatTools
 >;
 
+export type { AttachmentDocumentMeta } from "./documents/types";
+
 export type Attachment = {
   name: string;
   url: string;
   contentType: string;
+  /**
+   * Present when the attached file is a document (DOCX / XLSX / CSV) and
+   * extraction has been completed server-side. Absent for images and for
+   * attachments created before document extraction was introduced.
+   */
+  document?: import("./documents/types").AttachmentDocumentMeta;
 };

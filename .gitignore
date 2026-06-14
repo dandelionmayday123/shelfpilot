@@ -11,6 +11,7 @@ tsconfig.build.tsbuildinfo
 .prisma-engines
 .tmp-native
 .tmp-*.json
+.runtime-audit
 playwright-report
 test-results
 data/chat

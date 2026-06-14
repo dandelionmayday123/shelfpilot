@@ -14,13 +14,10 @@ import { useArtifact } from "@/hooks/use-artifact";
 import type { Document } from "@/lib/db/schema";
 import { cn, fetcher } from "@/lib/utils";
 import type { ArtifactKind, UIArtifact } from "./artifact";
-import { CodeEditor } from "./code-editor";
 import { DocumentToolCall, DocumentToolResult } from "./document";
 import { InlineDocumentSkeleton } from "./document-skeleton";
 import { FileIcon, FullscreenIcon, ImageIcon, LoaderIcon } from "./icons";
 import { ImageEditor } from "./image-editor";
-import { SpreadsheetEditor } from "./sheet-editor";
-import { Editor } from "./text-editor";
 
 type DocumentPreviewProps = {
   isReadonly: boolean;
@@ -242,6 +239,62 @@ const DocumentHeader = memo(PureDocumentHeader, (prevProps, nextProps) => {
   return true;
 });
 
+/**
+ * Collapsed inline preview only — full editors load in the Artifact panel on expand.
+ */
+function DocumentPreviewBody({
+  document,
+  status,
+}: {
+  document: Document;
+  status: "streaming" | "idle";
+}) {
+  const content = document.content ?? "";
+
+  if (document.kind === "image") {
+    return (
+      <ImageEditor
+        content={content}
+        currentVersionIndex={0}
+        isCurrentVersion={true}
+        isInline={true}
+        status={status}
+        title={document.title}
+      />
+    );
+  }
+
+  if (document.kind === "code") {
+    return (
+      <div className="relative flex min-h-[257px] w-full flex-1">
+        <div className="absolute inset-0 overflow-auto bg-[#282c34]">
+          <pre className="min-h-full p-4 font-mono text-sm leading-relaxed text-zinc-100">
+            <code>{content}</code>
+          </pre>
+        </div>
+      </div>
+    );
+  }
+
+  if (document.kind === "sheet") {
+    return (
+      <div className="relative flex min-h-[257px] size-full flex-1 p-4">
+        <div className="absolute inset-0 overflow-auto">
+          <pre className="size-full whitespace-pre font-mono text-sm leading-relaxed text-zinc-200">
+            {content}
+          </pre>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+      {content}
+    </div>
+  );
+}
+
 const DocumentContent = ({ document }: { document: Document }) => {
   const { artifact } = useArtifact();
 
@@ -253,43 +306,9 @@ const DocumentContent = ({ document }: { document: Document }) => {
     }
   );
 
-  const commonProps = {
-    content: document.content ?? "",
-    isCurrentVersion: true,
-    currentVersionIndex: 0,
-    status: artifact.status,
-    saveContent: () => null,
-    suggestions: [],
-  };
-
-  const handleSaveContent = () => null;
-
   return (
     <div className={containerClassName}>
-      {document.kind === "text" ? (
-        <Editor {...commonProps} onSaveContent={handleSaveContent} />
-      ) : document.kind === "code" ? (
-        <div className="relative flex w-full flex-1">
-          <div className="absolute inset-0">
-            <CodeEditor {...commonProps} onSaveContent={handleSaveContent} />
-          </div>
-        </div>
-      ) : document.kind === "sheet" ? (
-        <div className="relative flex size-full flex-1 p-4">
-          <div className="absolute inset-0">
-            <SpreadsheetEditor {...commonProps} />
-          </div>
-        </div>
-      ) : document.kind === "image" ? (
-        <ImageEditor
-          content={document.content ?? ""}
-          currentVersionIndex={0}
-          isCurrentVersion={true}
-          isInline={true}
-          status={artifact.status}
-          title={document.title}
-        />
-      ) : null}
+      <DocumentPreviewBody document={document} status={artifact.status} />
     </div>
   );
 };

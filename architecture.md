@@ -11,7 +11,6 @@ The following paths are private implementation details and must not be shared wi
 - `src/private/amazon-engine/brand-detection/**`
 - `src/private/amazon-engine/buyer-language/**`
 - `src/private/amazon-engine/image-plans/**`
-- `src/private/prompts/**`
 
 These files contain the core Amazon workflow assets:
 
@@ -19,8 +18,9 @@ These files contain the core Amazon workflow assets:
 - Amazon listing self-evaluation rules, including hard constraints and brand placement validation.
 - Keyword/search-term signal ingestion, CSV/Excel column selection, row filtering, and LLM prompt formatting.
 - Buyer-language output rules and marketplace-ready language prompt instructions.
-- Listing image requirements planning: multimodal competitor-image analysis, Amazon slot allocation, bilingual brief JSON output, and reference-image binding (`src/private/amazon-engine/image-plans/**`, `src/private/prompts/image-plans/**`).
-- Versioned Amazon identity prompts and any future private prompt templates.
+- Listing image requirements planning: multimodal competitor-image analysis, Amazon slot allocation, bilingual brief JSON output, and reference-image binding (`src/private/amazon-engine/image-plans/**`).
+
+Versioned Amazon prompt markdown lives under `config/prompts/amazon/` (by workflow: `listing/`, `search-terms/`, `image-plans/`, `image-studio/`). Loaders are in `config/prompts/semantic/**` and `lib/prompts/load-prompt.ts`.
 
 ## Engineering Implementation
 
@@ -33,7 +33,7 @@ The following areas are ordinary product and infrastructure code. They can gener
 - `lib/ai/**`: provider/gateway infrastructure that is not Amazon-workflow-specific.
 - `lib/db/**`, `prisma/**`, `tests/**`, and general configuration files.
 
-Some legacy files under `lib/listing-queue/**`, `lib/queue/keyword-import.ts`, `lib/queue/listing-languages.ts`, `config/keyword-import/**`, and `config/prompts/semantic/**` are compatibility shims. They should not receive new core logic.
+Some legacy files under `lib/listing-queue/**`, `lib/queue/keyword-import.ts`, `lib/queue/listing-languages.ts`, and `config/keyword-import/**` are compatibility shims. They should not receive new core logic. New Amazon prompt markdown belongs in `config/prompts/amazon/**`; `config/prompts/semantic/**` wires loaders only.
 
 ## Public Service Boundary
 
@@ -58,7 +58,7 @@ flowchart TD
   services --> signalCore[src/private/amazon-engine/search-terms]
   services --> brandCore[src/private/amazon-engine/brand-detection]
   services --> languageCore[src/private/amazon-engine/buyer-language]
-  listingCore --> prompts[src/private/prompts/listing]
+  listingCore --> prompts[config/prompts/amazon/listing]
   listingCore --> gateway[AI Gateway generateText]
 ```
 
@@ -70,7 +70,7 @@ flowchart TD
   imgApi --> imgLib[lib/image-plans/image-plan-service]
   imgLib --> imgSvc[src/services/image-plan-service]
   imgSvc --> imgCore[src/private/amazon-engine/image-plans]
-  imgCore --> imgPrompts[src/private/prompts/image-plans]
+  imgCore --> imgPrompts[config/prompts/amazon/image-plans]
   imgCore --> gateway
 ```
 
@@ -81,7 +81,7 @@ Product documentation: `docs/image-plans.md`.
 - Outsourced work should prefer `app/**`, `components/**`, `lib/queue/**`, and generic infrastructure.
 - Outsourced work may use `src/services/**` as stable integration points.
 - Outsourced work must not add imports from `src/private/**` outside `src/services/**` without explicit approval.
-- New Amazon listing, search-term, brand/IP, buyer-language, image-plan, or prompt logic belongs in `src/private/**`.
+- New Amazon listing, search-term, brand/IP, buyer-language, or image-plan engine logic belongs in `src/private/amazon-engine/**`. New prompt markdown belongs in `config/prompts/amazon/**`.
 - Prompt contents and prompt snapshots must not be copied into issues, PR descriptions, external docs, or logs intended for third parties.
 
 ## Notes

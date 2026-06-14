@@ -124,6 +124,65 @@ ${divider}
  * Logs the final assembled cognition context sent to `generateText`.
  * Call after assembly, constraints, and user-message build.
  */
+// ---------------------------------------------------------------------------
+// LLM response debug (gated)
+// ---------------------------------------------------------------------------
+
+const SEMANTIC_RESPONSE_PREVIEW_CHARS = 2000;
+
+export type SemanticListingResponseLogInput = {
+  label: string;
+  text: string;
+  finishReason?: string;
+  /** Log full raw text (not just preview). Defaults to DEBUG_SEMANTIC_RESPONSE. */
+  fullDump?: boolean;
+};
+
+/** True when `DEBUG_SEMANTIC_RESPONSE=true` — logs every model response. */
+export function isSemanticResponseDebugEnabled(): boolean {
+  return process.env.DEBUG_SEMANTIC_RESPONSE === "true";
+}
+
+/** Dump response preview/full on parse failure without enabling full debug. */
+export function shouldLogSemanticListingResponseOnParseFailure(): boolean {
+  return (
+    isSemanticResponseDebugEnabled() ||
+    process.env.DUMP_LLM_RAW_ON_PARSE_FAIL === "true"
+  );
+}
+
+/**
+ * Logs semantic-listing model output metadata and raw text (or preview).
+ * Never throws.
+ */
+export function logSemanticListingResponse(
+  input: SemanticListingResponseLogInput
+): void {
+  const { text, finishReason, label } = input;
+  const textLength = text.length;
+  const fullDump = input.fullDump ?? isSemanticResponseDebugEnabled();
+  const divider = "=".repeat(50);
+
+  console.log(`\n${divider}\n[LLM RESPONSE — ${label}]\n${divider}`);
+  console.log(`textLength: ${textLength}`);
+  console.log(`finishReason: ${finishReason ?? "(unknown)"}`);
+
+  if (fullDump) {
+    console.log(`\n--- raw text ---\n${text}\n--- end ---\n`);
+  } else if (textLength > 0) {
+    const shown = Math.min(SEMANTIC_RESPONSE_PREVIEW_CHARS, textLength);
+    const preview = text.slice(0, shown);
+    const truncated = textLength > SEMANTIC_RESPONSE_PREVIEW_CHARS;
+    console.log(
+      `\n--- preview (first ${shown} chars) ---\n${preview}${truncated ? "\n...(truncated in console; enable DEBUG_SEMANTIC_RESPONSE for full dump)" : ""}\n`
+    );
+  } else {
+    console.log("\n(empty response)\n");
+  }
+
+  console.log(`${divider}\n`);
+}
+
 export function logSemanticPromptDebug(input: SemanticPromptDebugInput): void {
   if (!isSemanticPromptDebugEnabled()) {
     return;

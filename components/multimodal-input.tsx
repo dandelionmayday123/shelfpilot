@@ -33,7 +33,7 @@ import {
   modelsByProvider,
 } from "@/lib/ai/models";
 import { useTranslation } from "@/lib/i18n/provider";
-import type { Attachment, ChatMessage } from "@/lib/types";
+import type { Attachment, AttachmentDocumentMeta, ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import {
   PromptInput,
@@ -46,7 +46,7 @@ import { ArrowUpIcon, PaperclipIcon, StopIcon } from "./icons";
 import { PreviewAttachment } from "./preview-attachment";
 import { SuggestedActions } from "./suggested-actions";
 import { Button } from "./ui/button";
-import type { VisibilityType } from "./visibility-selector";
+import type { ChatSkill } from "@/lib/chat/skills";
 
 function setCookie(name: string, value: string) {
   const maxAge = 60 * 60 * 24 * 365; // 1 year
@@ -66,9 +66,9 @@ function PureMultimodalInput({
   setMessages,
   sendMessage,
   className,
-  selectedVisibilityType,
   selectedModelId,
   onModelChange,
+  onSkillSelect,
 }: {
   chatId: string;
   input: string;
@@ -81,9 +81,9 @@ function PureMultimodalInput({
   setMessages: UseChatHelpers<ChatMessage>["setMessages"];
   sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
   className?: string;
-  selectedVisibilityType: VisibilityType;
   selectedModelId: string;
   onModelChange?: (modelId: string) => void;
+  onSkillSelect?: (skill: ChatSkill) => void | Promise<void>;
 }) {
   const { t } = useTranslation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -145,6 +145,7 @@ function PureMultimodalInput({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploadQueue, setUploadQueue] = useState<string[]>([]);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
 
   const submitForm = useCallback(() => {
     window.history.pushState({}, "", `/chat/${chatId}`);
@@ -152,14 +153,27 @@ function PureMultimodalInput({
     sendMessage({
       role: "user",
       parts: [
-        ...attachments.map((attachment) => ({
-          type: "file" as const,
-          url: attachment.url,
-          name: attachment.name,
-          mediaType: attachment.contentType,
-        })),
+        ...attachments.map((attachment) => {
+          // Carry extracted document metadata so the send route can inject
+          // file content into the AI prompt via buildGatewayUserContent.
+          const base = {
+            type: "file" as const,
+            url: attachment.url,
+            name: attachment.name,
+            mediaType: attachment.contentType,
+          };
+          if (attachment.document) {
+            return {
+              ...base,
+              // Extra field outside the SDK's type; cast to avoid TS error
+              // while keeping the JSON payload intact.
+              metadata: { document: attachment.document },
+            } as typeof base & { metadata: { document: AttachmentDocumentMeta } };
+          }
+          return base;
+        }),
         {
-          type: "text",
+          type: "text" as const,
           text: input,
         },
       ],
@@ -196,14 +210,17 @@ function PureMultimodalInput({
       });
 
       if (response.ok) {
-        const data = await response.json();
-        const { url, pathname, contentType } = data;
-
-        return {
-          url,
-          name: pathname,
-          contentType,
+        const data = await response.json() as {
+          url: string;
+          pathname: string;
+          contentType: string;
+          document?: AttachmentDocumentMeta;
         };
+        const { url, pathname, contentType, document: documentMeta } = data;
+
+        const attachment: Attachment = { url, name: pathname, contentType };
+        if (documentMeta) attachment.document = documentMeta;
+        return attachment;
       }
       const { error } = await response.json();
       toast.error(error);
@@ -286,6 +303,51 @@ function PureMultimodalInput({
     [setAttachments, uploadFile]
   );
 
+  // ── Drag-and-drop handlers ────────────────────────────────────────────────
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDraggingOver) setIsDraggingOver(true);
+  }, [isDraggingOver]);
+
+  const handleDragLeave = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    // Only clear when the pointer actually leaves the container, not when
+    // it moves over a child element.
+    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+      setIsDraggingOver(false);
+    }
+  }, []);
+
+  const handleDrop = useCallback(
+    async (e: React.DragEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setIsDraggingOver(false);
+
+      if (status !== "ready") {
+        toast.error(t("input.waitForModel"));
+        return;
+      }
+
+      const files = Array.from(e.dataTransfer.files);
+      if (!files.length) return;
+
+      setUploadQueue(files.map((f) => f.name));
+      try {
+        const uploaded = await Promise.all(files.map(uploadFile));
+        setAttachments((curr) => [
+          ...curr,
+          ...(uploaded.filter(Boolean) as Attachment[]),
+        ]);
+      } finally {
+        setUploadQueue([]);
+      }
+    },
+    [status, t, uploadFile, setAttachments],
+  );
+
   // Add paste event listener to textarea
   useEffect(() => {
     const textarea = textareaRef.current;
@@ -298,14 +360,27 @@ function PureMultimodalInput({
   }, [handlePaste]);
 
   return (
-    <div className={cn("relative flex w-full flex-col gap-4", className)}>
+    <div
+      className={cn("relative flex w-full flex-col gap-4", className)}
+      onDragLeave={handleDragLeave}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+    >
+      {isDraggingOver && (
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-primary/5">
+          <p className="text-sm font-medium text-primary">
+            {t("input.dropFiles")}
+          </p>
+        </div>
+      )}
       {messages.length === 0 &&
         attachments.length === 0 &&
-        uploadQueue.length === 0 && (
+        uploadQueue.length === 0 &&
+        onSkillSelect && (
           <SuggestedActions
             chatId={chatId}
-            selectedVisibilityType={selectedVisibilityType}
-            sendMessage={sendMessage}
+            disabled={status !== "ready"}
+            onSkillSelect={onSkillSelect}
           />
         )}
 
@@ -398,7 +473,7 @@ function PureMultimodalInput({
             <PromptInputSubmit
               className="size-8 rounded-full bg-primary text-primary-foreground transition-colors duration-200 hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground"
               data-testid="send-button"
-              disabled={!input.trim() || uploadQueue.length > 0}
+              disabled={(!input.trim() && attachments.length === 0) || uploadQueue.length > 0}
               status={status}
             >
               <ArrowUpIcon size={14} />
@@ -422,13 +497,13 @@ export const MultimodalInput = memo(
     if (!equal(prevProps.attachments, nextProps.attachments)) {
       return false;
     }
-    if (prevProps.selectedVisibilityType !== nextProps.selectedVisibilityType) {
-      return false;
-    }
     if (prevProps.selectedModelId !== nextProps.selectedModelId) {
       return false;
     }
     if (prevProps.sendMessage !== nextProps.sendMessage) {
+      return false;
+    }
+    if (prevProps.onSkillSelect !== nextProps.onSkillSelect) {
       return false;
     }
 
@@ -487,6 +562,8 @@ function PureModelSelectorCompact({
     anthropic: "Anthropic",
     openai: "OpenAI",
     google: "Google",
+    deepseek: "DeepSeek",
+    moonshotai: "Moonshot AI",
     xai: "xAI",
     reasoning: "Reasoning",
     stepfun: "StepFun",
@@ -525,8 +602,15 @@ function PureModelSelectorCompact({
                       value={model.id}
                     >
                       <ModelSelectorLogo provider={logoProvider} />
-                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-                        <ModelSelectorName>{model.name}</ModelSelectorName>
+                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                          <ModelSelectorName>{model.name}</ModelSelectorName>
+                          {model.badgeKey ? (
+                            <span className="rounded bg-white/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
+                              {t(model.badgeKey)}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
                       {model.id === selectedModel.id && (
                         <CheckIcon className="ml-auto size-4 shrink-0" />

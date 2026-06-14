@@ -10,6 +10,13 @@ export type PromptSnapshotMetadata = {
   timestamp: string;
 };
 
+export type ResponseSnapshotMetadata = PromptSnapshotMetadata & {
+  /** Distinguishes initial generation from a revision pass. */
+  pass?: "initial" | "revision";
+  finishReason?: string;
+  textLength: number;
+};
+
 export type PromptSnapshotContent = {
   system: string;
   user: string;
@@ -106,6 +113,56 @@ export async function writePromptSnapshot(
 
   await mkdir(dir, { recursive: true });
   await writeFile(filePath, buildSnapshotMarkdown(input), "utf8");
+
+  return filePath;
+}
+
+function buildResponseSnapshotText(
+  rawText: string,
+  metadata: ResponseSnapshotMetadata
+): string {
+  return [
+    "# Semantic Listing Response",
+    "",
+    `Job ID: ${metadata.jobId ?? "unknown"}`,
+    `Marketplace: ${metadata.marketplace}`,
+    `Language: ${metadata.language}`,
+    `Pass: ${metadata.pass ?? "initial"}`,
+    `Timestamp: ${metadata.timestamp}`,
+    `Text length: ${metadata.textLength}`,
+    `Finish reason: ${metadata.finishReason ?? "(unknown)"}`,
+    "",
+    "---",
+    "",
+    rawText,
+    "",
+  ].join("\n");
+}
+
+/**
+ * Writes model response to `./debug-prompts/{jobId}-{timestamp}[-revision].response.txt`.
+ * Caller gates on debug env flags.
+ */
+export async function writeResponseSnapshot(input: {
+  rawText: string;
+  metadata: ResponseSnapshotMetadata;
+}): Promise<string | null> {
+  const jobPart = sanitizeJobId(input.metadata.jobId ?? "unknown");
+  const timestampPart = snapshotTimestampForFilename(
+    new Date(input.metadata.timestamp)
+  );
+  const passSuffix =
+    input.metadata.pass === "revision" ? "-revision" : "";
+  const filename = `${jobPart}-${timestampPart}${passSuffix}.response.txt`;
+  const dir = path.join(process.cwd(), "debug-prompts");
+  const filePath = path.join(dir, filename);
+
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    filePath,
+    buildResponseSnapshotText(input.rawText, input.metadata),
+    "utf8"
+  );
 
   return filePath;
 }

@@ -1,6 +1,6 @@
 import {
   type ChatModel,
-  chatModels,
+  MODEL_CATALOG,
   TRIAL_BASIC_MODEL_IDS,
 } from "@/lib/ai/model-catalog";
 import { MODEL_CONFIG } from "./config";
@@ -10,6 +10,7 @@ const listingSurfaceIds = new Set<string>([
   ...MODEL_CONFIG["semantic-listing"].candidates,
   ...MODEL_CONFIG["amazon-search-terms"].candidates,
   ...MODEL_CONFIG["image-plans"].candidates,
+  ...MODEL_CONFIG["image-studio"].candidates,
 ]);
 
 const appModelById = new Map<AppModelId, AppModel>();
@@ -50,7 +51,7 @@ function inferCapabilities(model: ChatModel): ModelCapability[] {
 
 function buildCatalog(): AppModel[] {
   const list: AppModel[] = [];
-  for (const m of chatModels) {
+  for (const m of MODEL_CATALOG) {
     const row: AppModel = {
       id: m.id,
       label: m.name,

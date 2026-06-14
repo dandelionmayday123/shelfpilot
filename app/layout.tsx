@@ -80,9 +80,10 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           disableTransitionOnChange
           enableSystem
+          forcedTheme="dark"
         >
           <Toaster position="top-center" />
           <SessionProvider>

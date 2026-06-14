@@ -91,7 +91,7 @@ describe("formatRelevanceAuditReportMarkdown", () => {
 
     const markdown = formatRelevanceAuditReportMarkdown(report, {
       marketplace: "US",
-      promptVersion: "amazon/search-terms-relevance-v4.md",
+      promptVersion: "amazon/search-terms/search-terms-relevance-v4.md",
     });
 
     expect(markdown).toContain("# Relevance Audit Report");

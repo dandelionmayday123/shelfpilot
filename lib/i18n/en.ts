@@ -7,18 +7,60 @@ export const en: Record<TranslationKey, string> = {
 
   // Chat header
   "chat.newChat": "New Chat",
+  "chat.list.title": "Chat history",
+  "chat.list.subtitle": "View and manage your AI conversations",
+  "chat.list.new": "New chat",
+  "chat.list.untitled": "Untitled chat",
+  "chat.list.loginRequired": "Please sign in to view chat history",
+  "chat.list.empty.title": "No conversations yet",
+  "chat.list.empty.description":
+    "Start a new chat and your conversation history will appear here.",
+  "chat.list.table.title": "Name",
+  "chat.list.table.messages": "Messages",
+  "chat.list.table.updated": "Updated",
+  "chat.list.table.actions": "Actions",
+  "chat.list.delete": "Delete",
+  "chat.list.deleteTitle": "Delete this chat?",
+  "chat.list.deleteDescription":
+    "This chat and its messages will be permanently deleted.",
+  "chat.list.deleteSuccess": "Chat deleted",
+  "chat.list.deleteFailed": "Failed to delete. Please try again.",
+  "chat.batch.selectAll": "Select all",
+  "chat.batch.selectedCount": "{count} selected",
+  "chat.batch.deleteTitle": "Delete {count} chats?",
+  "chat.batch.deleteButton": "Delete ({count})",
+  "chat.batch.clearSelection": "Clear selection",
+  "chat.batch.deletePartialFailed": "Some chats could not be deleted",
+  "chat.backToList": "Back to list",
+  "chat.rename.edit": "Rename chat",
+  "chat.rename.placeholder": "Enter chat name",
+  "chat.rename.save": "Save",
+  "chat.rename.cancel": "Cancel",
+  "chat.rename.saving": "Saving…",
+  "chat.rename.success": "Chat name updated",
+  "chat.rename.failed": "Failed to rename chat. Please try again.",
+  "chat.rename.empty": "Please enter a chat name",
 
   // Sidebar
   "sidebar.title": "跨境智能体",
+  "sidebar.home": "Home",
   "sidebar.workspace": "Workspace",
+  "sidebar.aiAssistant": "AI Assistant",
+  "sidebar.resources": "Resources",
+  "sidebar.inDevelopmentSuffix": " (In development)",
+  "sidebar.settings": "Settings",
+  "sidebar.settingsCenter": "Settings Center",
+  "sidebar.teamManagement": "Team Management",
   "sidebar.chats": "Chats",
   "sidebar.recentChats": "Recent chats",
+  "sidebar.chatHistory": "Chat History",
   "sidebar.deleteAll": "Delete All Chats",
   "sidebar.deleteAllConfirmTitle": "Delete all chats?",
   "sidebar.deleteAllConfirmDesc":
     "This action cannot be undone. This will permanently delete all your chats and remove them from our servers.",
   "sidebar.cancel": "Cancel",
   "sidebar.deleteAllConfirm": "Delete All",
+  "sidebar.toggle": "Toggle sidebar",
 
   // History
   "history.today": "Today",
@@ -53,21 +95,58 @@ export const en: Record<TranslationKey, string> = {
   // Input
   "input.placeholder": "Send a message...",
   "input.searchModels": "Search models...",
+  "chat.modelBadge.default": "Default",
+  "chat.modelBadge.flagship": "Flagship",
+  "chat.modelBadge.bestValue": "Best value",
+  "chat.modelBadge.fast": "Fast",
+  "chat.modelBadge.analysis": "Deep analysis",
+  "chat.modelBadge.chinese": "Chinese-optimized",
   "input.waitForModel": "Please wait for the model to finish its response!",
   "input.uploadFailed": "Failed to upload file, please try again!",
   "input.pasteFailed": "Failed to upload pasted image(s)",
+  "input.dropFiles": "Drop files to upload",
 
-  // Visibility
-  "visibility.private": "Private",
-  "visibility.privateDesc": "Only you can access this chat",
-  "visibility.public": "Public",
-  "visibility.publicDesc": "Anyone with the link can access this chat",
+  // Attachment preview
+  "attachment.remove": "Remove attachment",
+  "attachment.format.docx": "Word Document",
+  "attachment.format.xlsx": "Excel Spreadsheet",
+  "attachment.format.csv": "CSV File",
+  "attachment.status.extracted": "Content extracted",
+  "attachment.status.extractionFailed": "Extraction failed",
+  "attachment.status.uploading": "Uploading",
 
   // Suggested actions
   "suggestions.0": "Analyze this product's keyword structure",
   "suggestions.1": "Optimize this Amazon bullet-point description",
   "suggestions.2": "Analyze competitor copy keyword coverage",
   "suggestions.3": "Check this listing copy for compliance risks",
+
+  // Chat skills
+  "skills.keywordAnalysis.title": "Analyze this product's keyword structure",
+  "skills.keywordAnalysis.description":
+    "Analyze keyword placement across the listing title and bullet points",
+  "skills.keywordAnalysis.starter":
+    "To analyze keyword structure, please provide:\n\n• Listing title\n• Bullet points\n• Product description (optional)\n• Search terms (optional)\n\nI will analyze:\n\n• Core keywords\n• Long-tail keywords\n• Keyword hierarchy\n• Keyword coverage\n• Potential keyword gaps",
+  "skills.bulletOptimization.title":
+    "Optimize this Amazon bullet-point description",
+  "skills.bulletOptimization.description":
+    "Improve bullet readability and keyword coverage",
+  "skills.bulletOptimization.starter":
+    "To optimize your bullet points, please provide:\n\n• Current bullet points\n• Product name (optional)\n• Target keywords (optional)\n• Key selling points (optional)\n\nI will help you:\n\n• Improve readability\n• Strengthen value propositions\n• Increase keyword coverage\n• Improve conversion potential",
+  "skills.competitorKeywordCoverage.title":
+    "Analyze competitor copy keyword coverage",
+  "skills.competitorKeywordCoverage.description":
+    "Compare keyword usage in competitor listings",
+  "skills.competitorKeywordCoverage.starter":
+    "To analyze competitor keyword coverage, please provide:\n\n• Competitor listing title\n• Competitor bullet points\n• Your listing content (optional)\n\nI will analyze:\n\n• High-frequency keywords\n• Core keyword coverage\n• Long-tail keyword opportunities\n• Keyword gaps\n• Optimization recommendations",
+  "skills.complianceCheck.title":
+    "Check this listing copy for compliance risks",
+  "skills.complianceCheck.description":
+    "Review listing copy for marketplace compliance risks",
+  "skills.complianceCheck.starter":
+    "To check compliance risks, please provide:\n\n• Listing title\n• Bullet points\n• Product description (optional)\n• Product category (optional)\n\nI will check for:\n\n• Sensitive claims\n• Absolute statements\n• Medical claims\n• Exaggerated marketing language\n• Potential compliance risks",
+  "skills.starterFooter":
+    "Please paste the content directly.\n\nThe current version does not support importing product information from Amazon links.",
 
   // Chat dialogs
   "chat.activateTitle": "Activate AI Gateway",
@@ -272,7 +351,7 @@ export const en: Record<TranslationKey, string> = {
   "misc.submitForm": "Submit form",
 
   // Queue (Listing workflow)
-  "queue.sidebar.entry": "Copy Queue",
+  "queue.sidebar.entry": "Copywriting Studio",
   "queue.sidebar.section": "Listing 工作流",
   "queue.sidebar.newJob": "New job",
   "queue.title": "Queue",
@@ -302,18 +381,20 @@ export const en: Record<TranslationKey, string> = {
   "queue.draft.brandNamePlaceholder": "Enter brand name",
   "queue.draft.titleLength": "Title length",
   "queue.draft.titleLengthHint":
-    "Recommended Amazon title length is around 15 words.",
+    "Recommended Amazon title length is around 250 characters.",
+  "queue.draft.characterCountLimitReached":
+    "Character limit reached ({max} max).",
   "queue.draft.bulletLength": "Bullet length",
   "queue.draft.bulletLengthHint":
-    "Recommended Amazon bullet length is around 20 words.",
+    "Recommended Amazon bullet length is around 330 characters.",
   "queue.draft.bulletCount": "Bullet count",
   "queue.draft.bulletCountHint": "Number of bullets to generate.",
   "queue.draft.bulletsUnit": "bullets",
-  "queue.draft.wordsUnit": "words",
+  "queue.draft.charactersUnit": "characters",
   "queue.draft.competitorRefs": "Competitor Reference",
   "queue.draft.competitorRefsOptional": "Optional",
   "queue.draft.competitorRefsHint":
-    "Optional. Add competitor listings or ASINs for keyword planning and style reference.",
+    "Add competitor listings or ASINs for keyword planning and style reference",
   "queue.draft.competitorRefsEmpty": "No competitor references yet. Add one below.",
   "queue.draft.competitorLabel": "Competitor",
   "queue.draft.competitorTitle": "Competitor title",
@@ -343,17 +424,13 @@ export const en: Record<TranslationKey, string> = {
   // AI Guidance / Constraints form
   "queue.constraints.title": "AI Guidance",
   "queue.constraints.subtitle":
-    "Hard constraints for must-include, title-required, and forbidden terms.",
+    "Set must-include, title-required, and forbidden terms",
   "queue.constraints.mustInclude": "Must Include",
   "queue.constraints.mustIncludePlaceholder": "Press Enter or comma to add",
-  "queue.constraints.mustIncludeHint":
-    "Hard constraint — each term must appear in the listing.",
   "queue.constraints.titleRequired": "Title Required",
   "queue.constraints.titleRequiredPlaceholder": "Terms that must appear in the title",
-  "queue.constraints.titleRequiredHint":
-    "Hard constraint — each term must appear in the title.",
   "queue.constraints.forbidden": "Must Not Include",
-  "queue.constraints.forbiddenPlaceholder": "e.g. brand names, trademarks",
+  "queue.constraints.forbiddenPlaceholder": "Press Enter or comma to add",
   "queue.constraints.forbiddenHint":
     "Hard constraint — these terms must not appear anywhere.",
   "queue.constraints.tagAdd": "Add",
@@ -378,6 +455,11 @@ export const en: Record<TranslationKey, string> = {
   "queue.action.qa_fail": "Regenerate",
   "queue.action.export": "Export",
   "queue.action.cancel": "Cancel and return to draft",
+  "queue.action.retryAsNew": "Create new task and regenerate",
+
+  "queue.retry.success": "Draft created — edit settings, then generate",
+  "queue.retry.failed": "Failed to create retry task",
+  "queue.retry.notRetryable": "Only generating jobs can be retried as new",
 
   "queue.generationOptions.title": "Listing Generation Options",
   "queue.generationOptions.hint": "Choose what to generate. Select at least one option.",
@@ -474,7 +556,90 @@ export const en: Record<TranslationKey, string> = {
   "queue.draft.asinResolvedFromDb": "Competitor added from product library",
   "queue.draft.asinResolvedFromApi": "Competitor fetched and added",
 
-  // Products (ASIN competitor library)
+  // Image Studio (PR1 — UI mock only)
+  "studio.sidebar.entry": "Image Studio",
+  "studio.title": "Image Studio",
+  "studio.subtitle":
+    "Upload product images to generate high-quality marketing assets",
+  "studio.badgePreview": "Preview",
+  "studio.greeting":
+    "Upload a product image to generate high-quality Amazon marketing assets",
+  "studio.upload.title": "Drag and drop or click to upload a product image",
+  "studio.upload.hint": "JPG, PNG, WebP up to 10MB",
+  "studio.upload.selectFile": "Select file",
+  "studio.quickGenerate.title": "Quick generate",
+  "studio.quickGenerate.lifestyle.title": "Generate lifestyle image",
+  "studio.quickGenerate.lifestyle.desc": "Natural in-use scene in a real-world setting",
+  "studio.quickGenerate.mainImage.title": "Main image",
+  "studio.quickGenerate.mainImage.desc": "Amazon main image with white background",
+  "studio.quickGenerate.aPlus.title": "A+ content",
+  "studio.quickGenerate.aPlus.desc": "A+ page module images",
+  "studio.quickGenerate.infographic.title": "Infographic",
+  "studio.quickGenerate.infographic.desc": "Product feature infographic",
+  "studio.templates.lifestyle":
+    "Use the uploaded image as the source product.\n\nCreate a realistic Amazon lifestyle image.\n\nShow the product being naturally used in a relevant real-world environment.\n\nRequirements:\n- Realistic commercial photography\n- Natural lighting\n- Product remains the visual focus\n- Preserve product appearance\n- Professional Amazon lifestyle style\n- High quality advertising image\n\nAvoid unrealistic scaling or floating objects.",
+  "studio.templates.mainImage":
+    "Use the uploaded image as the source product.\n\nOptimize this image into a premium Amazon main image.\n\nRequirements:\n\n- Keep the original product unchanged\n- Preserve product shape, color, material, and details\n- Remove distractions and unnecessary objects\n- Improve lighting and contrast\n- Improve sharpness and visual clarity\n- Center the product professionally\n- Maximize product visibility within the frame\n- Ensure a pure white background (#FFFFFF)\n- Create a clean, premium e-commerce presentation\n\nAmazon Compliance:\n\n- Product only\n- No text\n- No badges\n- No logos\n- No watermarks\n- No decorative props\n- No additional products\n\nThe final image should look like a top-performing Amazon main image with professional studio photography quality.",
+  "studio.templates.aPlus":
+    "Use the uploaded image as the source product.\n\nCreate a premium Amazon A+ hero banner image.\n\nRequirements:\n\n- Make the product the primary visual element\n- Use a premium branded environment\n- Create a clean hero-banner composition\n- Product should occupy approximately 30-50% of the frame\n- Leave generous negative space for future headlines and marketing copy\n\nDo not add:\n\n- Text\n- Logos\n- Watermarks\n\nStyle:\n\n- Premium e-commerce branding\n- Luxury commercial photography\n- Amazon A+ hero banner style\n- High-end advertising quality",
+  "studio.templates.infographic":
+    "Use the uploaded image as the source product.\n\nCreate an Amazon selling-point infographic image.\n\nRequirements:\n\n- Make the product the primary visual focus\n- Showcase multiple product detail views\n- Highlight materials, construction, and key product advantages\n- Use a modern e-commerce infographic layout\n\nLayout:\n\n- Dedicated hero product section\n- Product detail close-up sections\n- Multiple clean areas reserved for feature copy\n\nDo not add:\n\n- Text\n- Logos\n- Watermarks\n\nThe final image should be suitable for an Amazon listing feature-highlight image.",
+  "studio.chat.generating": "Generating your image…",
+  "studio.chat.success": "Image generated. See the results on the right.",
+  "studio.chat.errorGenerate": "Image generation failed. Please try again.",
+  "studio.upload.failed": "Upload failed. Please try again.",
+  "studio.upload.uploading": "Uploading…",
+  "studio.chat.inputPlaceholder": "Describe the image you want…",
+  "studio.chat.editTarget.prefix": "Current edit target:",
+  "studio.chat.editTarget.upload": "Original upload",
+  "studio.chat.editTarget.generated": "Image #{n}",
+  "studio.chat.editTarget.infoAria": "About the edit target",
+  "studio.chat.editTarget.infoLine1":
+    "Template buttons generate from the original upload.",
+  "studio.chat.editTarget.infoLine2":
+    "Free-form chat edits build on the latest generated image.",
+  "studio.chat.modelSelectTitle": "Select image model",
+  "studio.chat.model": "Gemini 2.5 Flash Image",
+  "studio.results.generatingImage": "Generating image…",
+  "studio.results.title": "Image results",
+  "studio.results.generatedAt": "Generated at {time}",
+  "studio.results.clear": "Clear",
+  "studio.results.clearSuccess": "Results cleared",
+  "studio.results.clearFailed": "Failed to clear results. Please try again.",
+  "studio.results.download": "Download",
+  "studio.results.edit": "Edit",
+  "studio.results.loadMore": "Load more",
+  "studio.results.emptyTitle": "No results yet",
+  "studio.results.emptyDesc":
+    "Upload a product image and send a prompt to see results here",
+  "studio.list.new": "New session",
+  "studio.list.untitled": "Untitled session",
+  "studio.list.loginRequired": "Please sign in to view your image sessions",
+  "studio.list.empty.title": "No image sessions yet",
+  "studio.list.empty.description":
+    "Create a session, upload product images, and generate marketing assets.",
+  "studio.list.table.title": "Name",
+  "studio.list.table.model": "Model",
+  "studio.list.table.generated": "Generated",
+  "studio.list.table.updated": "Updated",
+  "studio.list.table.actions": "Actions",
+  "studio.list.delete": "Delete",
+  "studio.list.deleteTitle": "Delete this session?",
+  "studio.list.deleteDescription":
+    "This session and its images will be permanently deleted and cannot be recovered.",
+  "studio.list.deleteSuccess": "Session deleted",
+  "studio.list.deleteFailed": "Failed to delete. Please try again.",
+  "studio.backToList": "Back to list",
+  "studio.rename.edit": "Rename session",
+  "studio.rename.placeholder": "Enter session name",
+  "studio.rename.save": "Save",
+  "studio.rename.cancel": "Cancel",
+  "studio.rename.saving": "Saving…",
+  "studio.rename.success": "Session name updated",
+  "studio.rename.failed": "Failed to rename session. Please try again.",
+  "studio.rename.empty": "Please enter a session name",
+
+  // Products (ASIN product library)
   "products.sidebar.entry": "Competitor Library",
   "products.title": "Competitor Library",
   "products.subtitle":
@@ -586,7 +751,8 @@ export const en: Record<TranslationKey, string> = {
   "catalog.errors.uploadFailed": "Image upload failed, please retry",
 
   // Image plans
-  "imagePlans.sidebar.entry": "Image Plans",
+  "imagePlans.sidebar.entry": "Image Requirements Studio",
+  "imagePlans.sidebar.newJob": "New job",
   "imagePlans.title": "Image Plans",
   "imagePlans.subtitle":
     "Upload competitor reference images to generate a Listing image requirements plan.",
@@ -594,10 +760,17 @@ export const en: Record<TranslationKey, string> = {
   "imagePlans.new": "New image plan",
   "imagePlans.newSubtitle":
     "Reference images are required; provide notes or link a Listing source.",
+  "imagePlans.draft.hint":
+    "Generation starts after submit. Track progress and results on the job detail page.",
   "imagePlans.backToList": "Back to list",
-  "imagePlans.empty.title": "No image plan jobs yet",
+  "imagePlans.empty.title": "No jobs yet",
   "imagePlans.empty.description":
-    "Upload competitor references to generate Hero, Feature, Lifestyle, and Comparison briefs.",
+    "Upload competitor references to generate image requirement plans. Start by creating a job.",
+  "imagePlans.empty.action": "Create your first job",
+  "imagePlans.empty.filterTitle": "No matches",
+  "imagePlans.empty.filterDescription":
+    'No jobs match this filter. Switch back to "All" to see everything.',
+  "imagePlans.filter.all": "All",
   "imagePlans.table.title": "Title",
   "imagePlans.table.state": "State",
   "imagePlans.table.images": "Images",
@@ -611,9 +784,10 @@ export const en: Record<TranslationKey, string> = {
   "imagePlans.form.referenceImages": "Reference images",
   "imagePlans.form.notes": "Notes",
   "imagePlans.form.notesPlaceholder": "Selling points, materials, use cases, etc.",
-  "imagePlans.form.imageCount": "Total images (incl. hero)",
+  "imagePlans.form.imageCount": "Total images (incl. main image)",
   "imagePlans.form.imageCountHint":
-    "4–9 images including 1 hero; secondary split follows Amazon conventions.",
+    "4–9 images including 1 main image; secondary split follows Amazon conventions.",
+  "imagePlans.form.imagesUnit": "images",
   "imagePlans.form.listingSource": "Linked Listing copy (optional)",
   "imagePlans.upload.add": "Add images",
   "imagePlans.upload.uploading": "Uploading…",
@@ -632,11 +806,11 @@ export const en: Record<TranslationKey, string> = {
     "Provide notes or select a linked Listing source",
   "imagePlans.delete": "Delete",
   "imagePlans.delete.failed": "Delete failed",
-  "imagePlans.detail.imageCount": "Total images: {count} (incl. hero)",
+  "imagePlans.detail.imageCount": "Total images: {count} (incl. main image)",
   "imagePlans.detail.linkedListing": "Linked Listing:",
   "imagePlans.detail.referenceImages": "Reference images",
   "imagePlans.detail.result": "Listing image plan",
-  "imagePlans.result.hero": "Hero image",
+  "imagePlans.result.hero": "Main image",
   "imagePlans.result.features": "Feature images",
   "imagePlans.result.lifestyles": "Lifestyle images",
   "imagePlans.result.comparisons": "Comparison images",
@@ -651,4 +825,10 @@ export const en: Record<TranslationKey, string> = {
   "imagePlans.result.targetUser": "Target user",
   "imagePlans.result.comparisonContent": "Comparison content",
   "imagePlans.result.comparisonFocus": "Comparison focus",
+
+  // Unified workflow generation status (presentation layer)
+  "workflow.status.draft": "Draft",
+  "workflow.status.generating": "Generating",
+  "workflow.status.completed": "Completed",
+  "workflow.status.failed": "Failed",
 };

@@ -6,8 +6,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  borderBottomBaseClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n/provider";
-import type { CompetitorReference, JobDTO } from "@/lib/queue/job-types";
+import {
+  emptyGenerationConstraints,
+  type CompetitorReference,
+  type GenerationConstraints,
+  type JobDTO,
+} from "@/lib/queue/job-types";
 import {
   type AmazonMarketplace,
   parseMarketplace,
@@ -15,9 +25,16 @@ import {
 import { normalizeCompetitorRefs } from "@/lib/queue/workflow-context";
 import { DEFAULT_OUTPUT_LANGUAGE } from "@/src/services/buyer-language-service";
 import { CompetitorRefsEditor } from "./competitor-refs-editor";
+import { GenerationConstraintsForm } from "./generation-constraints-form";
 import { MarketplaceSelect } from "./marketplace-select";
 import { OutputLanguageSelect } from "./output-language-select";
 import { ImportStatsBar } from "./queue-keyword-csv-import";
+
+function normalizeConstraints(
+  raw: GenerationConstraints | undefined
+): GenerationConstraints {
+  return raw ?? emptyGenerationConstraints();
+}
 
 export function JobFieldsPanel({
   job,
@@ -41,6 +58,9 @@ export function JobFieldsPanel({
   const [competitorRefs, setCompetitorRefs] = useState<CompetitorReference[]>(
     job.stageData.competitorRefs ?? []
   );
+  const [constraints, setConstraints] = useState<GenerationConstraints>(() =>
+    normalizeConstraints(job.stageData.generationConstraints)
+  );
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -50,6 +70,7 @@ export function JobFieldsPanel({
     setProductInfo(job.productInfo);
     setKeywords(job.keywords);
     setCompetitorRefs(job.stageData.competitorRefs ?? []);
+    setConstraints(normalizeConstraints(job.stageData.generationConstraints));
   }, [
     job.title,
     job.marketplace,
@@ -57,6 +78,7 @@ export function JobFieldsPanel({
     job.keywords,
     job.stageData.outputLanguage,
     job.stageData.competitorRefs,
+    job.stageData.generationConstraints,
   ]);
 
   const normalizedCompetitors = normalizeCompetitorRefs(competitorRefs) ?? [];
@@ -65,6 +87,10 @@ export function JobFieldsPanel({
   const competitorsDirty =
     JSON.stringify(normalizedCompetitors) !== JSON.stringify(savedCompetitors);
 
+  const constraintsDirty =
+    JSON.stringify(constraints) !==
+    JSON.stringify(normalizeConstraints(job.stageData.generationConstraints));
+
   const dirty =
     title !== job.title ||
     marketplace !== parseMarketplace(job.marketplace) ||
@@ -72,6 +98,7 @@ export function JobFieldsPanel({
       (job.stageData.outputLanguage ?? DEFAULT_OUTPUT_LANGUAGE) ||
     productInfo !== job.productInfo ||
     competitorsDirty ||
+    constraintsDirty ||
     (!keywordSource && keywords !== job.keywords);
 
   const onSave = async () => {
@@ -90,6 +117,7 @@ export function JobFieldsPanel({
           outputLanguage,
           competitorRefs: normalizedCompetitors,
           productInfo,
+          generationConstraints: constraints,
           ...(keywordSource ? {} : { keywords }),
         }),
       });
@@ -107,11 +135,17 @@ export function JobFieldsPanel({
   };
 
   return (
-    <section className="rounded-lg border bg-card">
-      <header className="flex items-center justify-between border-b px-4 py-3">
+    <>
+    <section className={surfaceCardClass}>
+      <header
+        className={cn(
+          "flex items-center justify-between px-4 py-3",
+          borderBottomBaseClass
+        )}
+      >
         <div>
-          <p className="font-medium text-sm">任务输入</p>
-          <p className="text-muted-foreground text-xs">
+          <p className="font-semibold text-[15px] text-white">任务输入</p>
+          <p className="text-xs text-zinc-500">
             {editable
               ? "草稿阶段可编辑。提交后将锁定并进入队列。"
               : "只读 — 如需修改请请求退回草稿。"}
@@ -201,5 +235,12 @@ export function JobFieldsPanel({
         />
       </div>
     </section>
+
+    <GenerationConstraintsForm
+      disabled={!editable}
+      onChange={setConstraints}
+      value={constraints}
+    />
+    </>
   );
 }

@@ -12,7 +12,7 @@ export function formatBrandSection(brand: BrandConfig): string {
     `- Brand: "${brand.name}"`,
     placementLine,
     "- Do not place the brand name in bullets.",
-    "- The brand name counts toward the title word target T.",
+    "- The brand name counts toward the title character target T.",
   ].join("\n");
 }
 

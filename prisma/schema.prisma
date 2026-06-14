@@ -156,10 +156,27 @@ model AppChat {
   product  Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
   messages AppChatMessage[]
   votes    AppChatVote[]
+  assets   AppChatAsset[]
 
   @@index([userId, updatedAt])
   @@index([productId])
   @@map("app_chats")
+}
+
+/// Image Studio asset metadata (files live in Vercel Blob; DB stores url only).
+model AppChatAsset {
+  id        String   @id
+  chatId    String
+  kind      String
+  url       String
+  prompt    String?
+  modelId   String?
+  createdAt DateTime @default(now())
+
+  chat AppChat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@index([chatId, kind, createdAt])
+  @@map("app_chat_assets")
 }
 
 model AppChatMessage {
@@ -286,7 +303,6 @@ model ListingGeneration {
 model ListingJob {
   id          String   @id @default(cuid())
   userId      String
-  productId   String?
   title       String
   marketplace String   @default("US")
   productInfo String   @default("")
@@ -296,6 +312,7 @@ model ListingJob {
   stageData   Json     @default("{}")
   /// Free-form review notes captured at review checkpoints.
   reviewNotes String   @default("")
+  productId   String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -313,7 +330,6 @@ model ListingJob {
 model ImagePlanJob {
   id                 String   @id @default(cuid())
   userId             String
-  productId          String?
   title              String
   notes              String   @default("")
   imageCount         Int      @default(7)
@@ -321,6 +337,7 @@ model ImagePlanJob {
   referenceImages    Json     @default("[]")
   state              String   @default("draft")
   stageData          Json     @default("{}")
+  productId          String?
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 

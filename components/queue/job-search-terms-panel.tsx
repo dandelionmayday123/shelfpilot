@@ -11,6 +11,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  borderBottomBaseClass,
+  subCardClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { DetectedEntity } from "@/lib/listing-queue/search-term-types";
 import type { JobDTO, SearchTermsStage } from "@/lib/queue/job-types";
@@ -30,10 +35,12 @@ export function JobSearchTermsPanel({ job }: { job: JobDTO }) {
   }
 
   return (
-    <section className="rounded-lg border bg-card">
-      <header className="border-b px-4 py-3">
-        <p className="font-medium text-sm">{t("queue.job.searchTerms.title")}</p>
-        <p className="text-muted-foreground text-xs">
+    <section className={surfaceCardClass}>
+      <header className={cn("px-4 py-3", borderBottomBaseClass)}>
+        <p className="font-semibold text-[15px] text-white">
+          {t("queue.job.searchTerms.title")}
+        </p>
+        <p className="text-xs text-zinc-500">
           {t("queue.job.searchTerms.generatedAt").replace(
             "{time}",
             formatTime(searchTerms.generatedAt, locale)
@@ -82,7 +89,7 @@ function PackedTermsField({ searchTerms }: { searchTerms: SearchTermsStage }) {
   return (
     <div>
       <div className="mb-1 flex items-center justify-between gap-2">
-        <p className="text-muted-foreground text-[11px] uppercase tracking-wide">
+        <p className="text-[11px] text-zinc-500 uppercase tracking-wide">
           {t("queue.job.searchTerms.finalTerms")}
         </p>
         <Button
@@ -124,11 +131,11 @@ function PackingStats({ searchTerms }: { searchTerms: SearchTermsStage }) {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md border bg-muted/20 px-3 py-2">
-      <p className="text-muted-foreground text-[11px] uppercase tracking-wide">
+    <div className={cn(subCardClass, "px-3 py-2")}>
+      <p className="text-[11px] text-zinc-500 uppercase tracking-wide">
         {label}
       </p>
-      <p className="mt-1 font-medium text-sm tabular-nums">{value}</p>
+      <p className="mt-1 font-medium text-sm text-white tabular-nums">{value}</p>
     </div>
   );
 }
@@ -145,22 +152,22 @@ function DetectedEntitiesSection({
 
   return (
     <Collapsible onOpenChange={setOpen} open={open}>
-      <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-sm hover:bg-muted/30">
-        <span className="font-medium">{title}</span>
+      <CollapsibleTrigger className="flex w-full items-center justify-between gap-2 rounded-xl border border-white/[0.08] px-3 py-2 text-left text-sm hover:bg-white/[0.03]">
+        <span className="font-medium text-white">{title}</span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 shrink-0 text-muted-foreground transition-transform",
+            "h-4 w-4 shrink-0 text-zinc-500 transition-transform",
             open && "rotate-180"
           )}
         />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2">
         {entities.length === 0 ? (
-          <p className="text-muted-foreground px-1 text-xs">
+          <p className="px-1 text-xs text-zinc-500">
             {t("queue.job.searchTerms.noneDetected")}
           </p>
         ) : (
-          <ul className="space-y-1.5 rounded-md border bg-muted/10 px-3 py-2">
+          <ul className="space-y-1.5 rounded-xl border border-white/[0.08] bg-[#16161c] px-3 py-2">
             {entities.map((entity) => (
               <li className="text-sm" key={`${entity.term}-${entity.confidence}`}>
                 {formatEntity(entity)}

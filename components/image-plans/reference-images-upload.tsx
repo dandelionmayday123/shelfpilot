@@ -83,7 +83,7 @@ export function ReferenceImagesUpload({
       <div className="flex flex-wrap gap-3">
         {images.map((img) => (
           <div
-            className="relative h-24 w-24 overflow-hidden rounded-md border bg-muted/30"
+            className="relative h-24 w-24 overflow-hidden rounded-md border border-white/[0.08] bg-[#16161c]"
             key={img.id}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +104,7 @@ export function ReferenceImagesUpload({
         ))}
         {images.length < REFERENCE_IMAGE_MAX ? (
           <button
-            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-md border border-dashed text-muted-foreground text-xs hover:bg-muted/30 disabled:opacity-50"
+            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-md border border-dashed border-white/[0.08] text-xs text-zinc-500 hover:bg-white/[0.03] disabled:opacity-50"
             disabled={disabled || uploading}
             onClick={() => inputRef.current?.click()}
             type="button"
@@ -122,7 +122,7 @@ export function ReferenceImagesUpload({
         ref={inputRef}
         type="file"
       />
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-zinc-500">
         {t("imagePlans.upload.hint")}
       </p>
     </div>

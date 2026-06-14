@@ -193,7 +193,7 @@ type BilingualText = { zh: string; en: string };
 | 路径 | 职责 |
 |------|------|
 | `src/private/amazon-engine/image-plans/**` | Prompt 组装、多模态调用、JSON 解析 |
-| `src/private/prompts/image-plans/identity-v1.md` | 系统指令与输出 schema |
+| `config/prompts/amazon/image-plans/identity-v1.md` | 系统指令与输出 schema |
 | `src/services/image-plan-service.ts` | 对外服务边界（re-export runner/parser） |
 
 非 `src/services/**` 代码不应直接 import `src/private/**`（见 `architecture.md`）。

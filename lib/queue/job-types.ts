@@ -60,10 +60,10 @@ export type StageData = {
   outputLanguage?: string;
   /** Optional competitor listing references for SEO context. */
   competitorRefs?: CompetitorReference[];
-  /** Soft target word count for generated listing titles. */
-  titleWordCount?: number;
-  /** Soft target word count for each generated bullet. */
-  bulletWordCount?: number;
+  /** Soft target character count for generated listing titles. */
+  titleCharacterCount?: number;
+  /** Soft target character count for each generated bullet. */
+  bulletCharacterCount?: number;
   /** Number of bullet slots to generate (hard constraint). */
   bulletCount?: number;
   /** Optional brand name and its placement in the listing title. */
@@ -291,6 +291,7 @@ export type JobListItemDTO = {
   state: JobState;
   hasKeywords: boolean;
   hasListing: boolean;
+  hasSearchTerms: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -316,8 +317,8 @@ export type CreateJobInput = {
   keywordSource?: KeywordSourceStage;
   outputLanguage?: string;
   competitorRefs?: CompetitorReference[];
-  titleWordCount?: number;
-  bulletWordCount?: number;
+  titleCharacterCount?: number;
+  bulletCharacterCount?: number;
   bulletCount?: number;
   brand?: BrandConfig;
   generationConstraints?: GenerationConstraints;

@@ -59,6 +59,7 @@ function ensureModelConfigValidated(): void {
     "semantic-listing",
     "amazon-search-terms",
     "image-plans",
+    "image-studio",
   ] as const;
   for (const surface of workflowSurfaces) {
     validatePolicyShape(surface, surface, MODEL_CONFIG[surface]);
@@ -80,6 +81,9 @@ export function getRawSurfacePolicy(
   }
   if (surface === "image-plans") {
     return MODEL_CONFIG["image-plans"];
+  }
+  if (surface === "image-studio") {
+    return MODEL_CONFIG["image-studio"];
   }
   if (surface === "chat") {
     if (!userGroup) {
@@ -117,4 +121,12 @@ export function getModelForSurface(input: {
     );
   }
   return pref.id;
+}
+
+/** Human-readable label for a workflow surface's preferred model. */
+export function getSurfaceModelLabel(
+  surface: Exclude<ModelSurface, "chat">,
+): string {
+  const id = getModelForSurface({ surface });
+  return getModelById(id)?.label ?? id;
 }

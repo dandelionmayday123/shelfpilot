@@ -12,7 +12,7 @@ export type WorkflowStageConfig = {
 export const WORKFLOW_STAGE_CONFIG: Record<WorkflowStage, WorkflowStageConfig> = {
   semanticListing: {
     surface: "semantic-listing",
-    maxOutputTokens: 6144,
+    maxOutputTokens: 24576,
     temperature: 0.5,
   },
   searchTerms: {

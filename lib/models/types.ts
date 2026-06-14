@@ -23,6 +23,7 @@ export type ModelSurface =
   | "semantic-listing"
   | "amazon-search-terms"
   | "image-plans"
+  | "image-studio"
   | "ad-lab"
   | "keyword-lab"
   | "unknown";
@@ -50,6 +51,7 @@ export type ModelRoutingConfig = {
   "semantic-listing": SurfaceModelPolicy;
   "amazon-search-terms": SurfaceModelPolicy;
   "image-plans": SurfaceModelPolicy;
+  "image-studio": SurfaceModelPolicy;
 };
 
 export type ResolvedModelPolicy = {

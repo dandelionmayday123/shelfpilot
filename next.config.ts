@@ -11,6 +11,17 @@ const nextConfig: NextConfig = {
     root: import.meta.dirname,
   },
   images: {
+    localPatterns: [
+      {
+        // Private-blob delivery proxy: /api/files/delivery?pathname=…
+        pathname: "/api/files/delivery",
+        search: "**",
+      },
+      {
+        // Static public assets under /images/
+        pathname: "/images/**",
+      },
+    ],
     remotePatterns: [
       {
         hostname: "avatar.vercel.sh",

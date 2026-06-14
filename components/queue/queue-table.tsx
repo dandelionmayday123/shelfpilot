@@ -2,7 +2,7 @@
 
 import { formatDistanceToNow } from "date-fns";
 import { zhCN } from "date-fns/locale";
-import { MoreHorizontal, Trash2 } from "lucide-react";
+import { CopyPlus, MoreHorizontal, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -22,10 +22,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  surfaceCardClass,
+  tableHeadClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
+import { displayState } from "@/lib/queue/job-states";
 import type { JobListItemDTO } from "@/lib/queue/job-types";
 import { cn } from "@/lib/utils";
 import { StateBadge } from "./state-badge";
+import { useRetryJobAsNew } from "./use-retry-job-as-new";
 
 type DeleteDialogMode =
   | { type: "single"; job: JobListItemDTO }
@@ -44,6 +50,7 @@ export function QueueTable({
   onJobDeleted: () => void;
 }) {
   const { t } = useTranslation();
+  const { retry, retryingId } = useRetryJobAsNew();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [deleteDialog, setDeleteDialog] = useState<DeleteDialogMode>(null);
   const [deleting, setDeleting] = useState(false);
@@ -149,8 +156,8 @@ export function QueueTable({
   return (
     <>
       {selectedCount > 0 ? (
-        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2">
-          <span className="text-muted-foreground text-xs tabular-nums">
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.08] bg-[#16161c] px-3 py-2">
+          <span className="text-xs text-zinc-500 tabular-nums">
             {formatCountMessage(t("queue.batch.selectedCount"), selectedCount)}
           </span>
           <Button
@@ -176,9 +183,9 @@ export function QueueTable({
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-lg border bg-background">
+      <div className={cn(surfaceCardClass, "overflow-hidden")}>
         <table className="w-full text-sm">
-          <thead className="bg-muted/40 text-muted-foreground text-xs">
+          <thead className={cn(tableHeadClass, "text-xs")}>
             <tr>
               <Th className="w-10">
                 <RowCheckbox
@@ -198,14 +205,14 @@ export function QueueTable({
               <Th className="w-10" />
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-white/[0.08]">
             {jobs.map((j) => {
               const checked = selectedIds.has(j.id);
               return (
                 <tr
                   className={cn(
-                    "group hover:bg-muted/30",
-                    checked && "bg-muted/20"
+                    "group hover:bg-white/[0.03]",
+                    checked && "bg-white/[0.04]"
                   )}
                   key={j.id}
                 >
@@ -224,7 +231,7 @@ export function QueueTable({
                     >
                       {j.title}
                     </Link>
-                    <p className="text-muted-foreground text-[11px]">
+                    <p className="text-[11px] text-zinc-500">
                       {j.id.slice(0, 8)}
                     </p>
                   </Td>
@@ -232,15 +239,18 @@ export function QueueTable({
                     <StateBadge state={j.state} variant="bucket" />
                   </Td>
                   <Td>
-                    <span className="rounded bg-muted px-1.5 py-0.5 font-medium text-[11px] text-muted-foreground">
+                    <span className="rounded bg-[#16161c] px-1.5 py-0.5 font-medium text-[11px] text-zinc-400">
                       {j.marketplace}
                     </span>
                   </Td>
                   <Td>
-                    <StagePips hasListing={j.hasListing} />
+                    <StagePips
+                      hasListing={j.hasListing}
+                      hasSearchTerms={j.hasSearchTerms}
+                    />
                   </Td>
                   <Td align="right">
-                    <span className="text-muted-foreground text-xs tabular-nums">
+                    <span className="text-xs text-zinc-500 tabular-nums">
                       {formatDistanceToNow(new Date(j.updatedAt), {
                         addSuffix: true,
                         locale: zhCN,
@@ -261,6 +271,17 @@ export function QueueTable({
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
+                        {displayState(j.state) === "generating" ? (
+                          <DropdownMenuItem
+                            disabled={retryingId === j.id}
+                            onSelect={() => {
+                              void retry(j);
+                            }}
+                          >
+                            <CopyPlus className="h-4 w-4" />
+                            {t("queue.action.retryAsNew")}
+                          </DropdownMenuItem>
+                        ) : null}
                         <DropdownMenuItem
                           className="text-destructive focus:text-destructive"
                           onSelect={() =>
@@ -330,7 +351,7 @@ const RowCheckbox = forwardRef<
     <input
       {...props}
       checked={checked}
-      className="size-4 rounded border border-input accent-primary"
+      className="size-4 rounded border border-white/[0.12] accent-[#6339F9]"
       onChange={(e) => onChange(e.target.checked)}
       onClick={(e) => e.stopPropagation()}
       ref={ref}
@@ -383,10 +404,25 @@ function Td({
   );
 }
 
-function StagePips({ hasListing }: { hasListing: boolean }) {
+function StagePips({
+  hasListing,
+  hasSearchTerms,
+}: {
+  hasListing: boolean;
+  hasSearchTerms: boolean;
+}) {
+  const pending = !hasListing && !hasSearchTerms;
+  const showTerms = hasSearchTerms || pending;
+  const showListing = hasListing || pending;
+
   return (
     <div className="flex items-center gap-1">
-      <Pip filled={hasListing} label="文" title="Listing 阶段" />
+      {showTerms ? (
+        <Pip filled={hasSearchTerms} label="词" title="Search Terms 阶段" />
+      ) : null}
+      {showListing ? (
+        <Pip filled={hasListing} label="文" title="Listing 阶段" />
+      ) : null}
     </div>
   );
 }
@@ -406,7 +442,7 @@ function Pip({
         "inline-flex h-5 w-5 items-center justify-center rounded font-semibold text-[10px]",
         filled
           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-          : "bg-muted text-muted-foreground/60"
+          : "bg-[#16161c] text-zinc-600"
       )}
       title={title}
     >

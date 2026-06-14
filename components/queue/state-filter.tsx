@@ -55,8 +55,8 @@ function Chip({
       className={cn(
         "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium transition-colors",
         active
-          ? "border-foreground/20 bg-foreground/5 text-foreground"
-          : "border-transparent text-muted-foreground hover:border-border hover:bg-muted/50 hover:text-foreground"
+          ? "border-violet-500/40 bg-violet-500/15 text-white"
+          : "border-transparent text-zinc-500 hover:border-white/[0.12] hover:bg-white/[0.03] hover:text-white"
       )}
       onClick={onClick}
       type="button"
@@ -65,7 +65,7 @@ function Chip({
       <span
         className={cn(
           "rounded px-1 text-[10px] tabular-nums",
-          active ? "bg-foreground/10" : "bg-muted text-muted-foreground"
+          active ? "bg-white/[0.12] text-white" : "bg-white/[0.06] text-zinc-500"
         )}
       >
         {count}

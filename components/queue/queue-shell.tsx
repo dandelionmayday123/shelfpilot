@@ -6,13 +6,17 @@ import { useSession } from "next-auth/react";
 import { useMemo, useState } from "react";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
+import {
+  borderBottomBaseClass,
+  primaryButtonClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { JobListItemDTO, JobState } from "@/lib/queue/job-types";
 import {
   jobMatchesQueueFilter,
   type QueueFilterBucket,
 } from "@/lib/queue/queue-filters";
-import { fetcher } from "@/lib/utils";
+import { cn, fetcher } from "@/lib/utils";
 import { EmptyState } from "./empty-state";
 import { QueueTable } from "./queue-table";
 import { StateFilter } from "./state-filter";
@@ -67,14 +71,20 @@ export function QueueShell() {
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b px-6 py-4">
+      <header
+        className={cn(
+          "flex shrink-0 items-center justify-between gap-3 px-6 py-4",
+          borderBottomBaseClass
+        )}
+      >
         <div className="min-w-0">
-          <h1 className="font-semibold text-lg tracking-tight">
+          <h1 className="font-bold text-[22px] text-white tracking-tight">
             {t("queue.title")}
           </h1>
-          <p className="text-muted-foreground text-xs">{t("queue.subtitle")}</p>
+          <p className="text-[13px] text-zinc-500">{t("queue.subtitle")}</p>
         </div>
         <Button
+          className={primaryButtonClass}
           onClick={() => router.push("/queue/new")}
           size="sm"
           type="button"
@@ -83,7 +93,12 @@ export function QueueShell() {
         </Button>
       </header>
 
-      <div className="flex shrink-0 items-center gap-3 border-b px-6 py-3">
+      <div
+        className={cn(
+          "flex shrink-0 items-center gap-3 px-6 py-3",
+          borderBottomBaseClass
+        )}
+      >
         <StateFilter
           active={filter}
           counts={counts}
@@ -125,7 +140,7 @@ function SkeletonTable() {
     <div className="space-y-2">
       {[0, 1, 2, 3].map((i) => (
         <div
-          className="h-12 animate-pulse rounded-md border bg-muted/20"
+          className="h-12 animate-pulse rounded-xl border border-white/[0.08] bg-[#16161c]"
           key={i}
         />
       ))}

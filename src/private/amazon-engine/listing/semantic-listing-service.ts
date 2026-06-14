@@ -3,11 +3,18 @@ import "server-only";
 import { generateText } from "ai";
 import { getWorkflowGenerationOptions } from "@/config/workflow/stages";
 import { getWorkflowGenerateModel } from "./model-resolver";
-import { writePromptSnapshot } from "./prompt-snapshot-export";
 import {
+  writePromptSnapshot,
+  writeResponseSnapshot,
+} from "./prompt-snapshot-export";
+import {
+  emitInfo,
   emitWarning,
+  isSemanticResponseDebugEnabled,
   logFinalLlmInputSections,
+  logSemanticListingResponse,
   logSemanticPromptDebug,
+  shouldLogSemanticListingResponseOnParseFailure,
   type SemanticWarning,
 } from "./semantic-debug";
 import {
@@ -91,7 +98,13 @@ export async function runSemanticListing(
     });
   }
 
-  const { text } = await generateText({
+  const pass: "initial" | "revision" = input.revisionAdvice?.trim()
+    ? "revision"
+    : "initial";
+  const responseLabel =
+    pass === "revision" ? "semantic-listing (revision)" : "semantic-listing";
+
+  const { text, finishReason } = await generateText({
     model: getWorkflowGenerateModel("semanticListing"),
     ...getWorkflowGenerationOptions("semanticListing"),
     system,
@@ -104,6 +117,63 @@ export async function runSemanticListing(
     input.operational.bulletCount,
     warnings
   );
+
+  const parseDegraded =
+    !isListingViable(listing) ||
+    warnings.some(
+      (w) =>
+        w.source === "parser" &&
+        (w.code === "partial_recovery_used" || w.code === "listing_not_viable")
+    );
+
+  const shouldLogResponse =
+    isSemanticResponseDebugEnabled() ||
+    (parseDegraded && shouldLogSemanticListingResponseOnParseFailure());
+
+  if (shouldLogResponse) {
+    logSemanticListingResponse({
+      label: responseLabel,
+      text,
+      finishReason,
+      fullDump: isSemanticResponseDebugEnabled(),
+    });
+
+    if (
+      isSemanticResponseDebugEnabled() ||
+      (parseDegraded && process.env.DUMP_LLM_RAW_ON_PARSE_FAIL === "true")
+    ) {
+      try {
+        const responsePath = await writeResponseSnapshot({
+          rawText: text,
+          metadata: {
+            ...(input.snapshotJobId ? { jobId: input.snapshotJobId } : {}),
+            marketplace: input.marketplace,
+            language: input.outputLanguage,
+            timestamp: snapshotTimestamp,
+            pass,
+            finishReason,
+            textLength: text.length,
+          },
+        });
+        if (responsePath) {
+          emitInfo("pipeline", "response_snapshot_written", {
+            path: responsePath,
+            pass,
+            finishReason,
+            textLength: text.length,
+          });
+        }
+      } catch (error) {
+        emitWarning({
+          source: "pipeline",
+          code: "response_snapshot_write_failed",
+          detail: {
+            message: error instanceof Error ? error.message : String(error),
+          },
+        });
+      }
+    }
+  }
 
   return { listing, raw: text, warnings };
 }

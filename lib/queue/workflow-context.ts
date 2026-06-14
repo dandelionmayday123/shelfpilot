@@ -4,19 +4,20 @@ import {
   type ListingOutputLanguage,
 } from "@/src/services/buyer-language-service";
 import {
+  BULLET_CHARACTER_COUNT_MAX,
   BULLET_COUNT_MAX,
   BULLET_COUNT_MIN,
+  DEFAULT_BULLET_CHARACTER_COUNT,
   DEFAULT_BULLET_COUNT,
-  DEFAULT_BULLET_WORD_COUNT,
-  DEFAULT_TITLE_WORD_COUNT,
+  DEFAULT_TITLE_CHARACTER_COUNT,
   JOB_BRAND_NAME_MAX,
   JOB_COMPETITOR_CONTENT_MAX,
   JOB_COMPETITOR_MAX,
   JOB_COMPETITOR_TITLE_MAX,
-  LISTING_WORD_COUNT_MAX,
-  LISTING_WORD_COUNT_MIN,
+  LISTING_CHARACTER_COUNT_MIN,
+  TITLE_CHARACTER_COUNT_MAX,
 } from "./job-limits";
-import type { BrandConfig, CompetitorReference } from "./job-types";
+import type { BrandConfig, CompetitorReference, StageData } from "./job-types";
 
 export function createCompetitorReference(): CompetitorReference {
   return {
@@ -70,26 +71,60 @@ export function parseOutputLanguage(raw: unknown): ListingOutputLanguage {
   return DEFAULT_OUTPUT_LANGUAGE;
 }
 
-export function parseWordCountPreference(
+export function parseCharacterCountPreference(
   raw: unknown,
-  defaultValue: number
+  defaultValue: number,
+  max: number
 ): number {
   if (typeof raw !== "number" || !Number.isFinite(raw)) {
     return defaultValue;
   }
   const rounded = Math.round(raw);
-  return Math.min(
-    LISTING_WORD_COUNT_MAX,
-    Math.max(LISTING_WORD_COUNT_MIN, rounded)
+  return Math.min(max, Math.max(LISTING_CHARACTER_COUNT_MIN, rounded));
+}
+
+export function parseTitleCharacterCount(raw: unknown): number {
+  return parseCharacterCountPreference(
+    raw,
+    DEFAULT_TITLE_CHARACTER_COUNT,
+    TITLE_CHARACTER_COUNT_MAX
   );
 }
 
-export function parseTitleWordCount(raw: unknown): number {
-  return parseWordCountPreference(raw, DEFAULT_TITLE_WORD_COUNT);
+export function parseBulletCharacterCount(raw: unknown): number {
+  return parseCharacterCountPreference(
+    raw,
+    DEFAULT_BULLET_CHARACTER_COUNT,
+    BULLET_CHARACTER_COUNT_MAX
+  );
 }
 
-export function parseBulletWordCount(raw: unknown): number {
-  return parseWordCountPreference(raw, DEFAULT_BULLET_WORD_COUNT);
+/** Reads persisted title character target; accepts legacy `titleWordCount`. */
+export function readTitleCharacterCount(
+  stage: StageData | Record<string, unknown>
+): number | undefined {
+  const s = stage as Record<string, unknown>;
+  if (typeof s.titleCharacterCount === "number") {
+    return s.titleCharacterCount;
+  }
+  if (typeof s.titleWordCount === "number") {
+    return s.titleWordCount;
+  }
+  return undefined;
+}
+
+/** Reads persisted bullet character target; accepts legacy `bulletWordCount`. */
+export function readBulletCharacterCount(
+  stage: StageData | Record<string, unknown>
+): number | undefined {
+  const s = stage as Record<string, unknown>;
+  if (typeof s.bulletCharacterCount === "number") {
+    return s.bulletCharacterCount;
+  }
+  if (typeof s.bulletWordCount === "number") {
+    return s.bulletWordCount;
+  }
+  return undefined;
 }
 
 export function parseBulletCount(raw: unknown): number {

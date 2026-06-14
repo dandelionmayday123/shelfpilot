@@ -8,9 +8,13 @@ import { useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
+import { borderBottomBaseClass } from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { JobDTO } from "@/lib/queue/job-types";
-import { fetcher } from "@/lib/utils";
+import { mapQueueJobState } from "@/lib/workflow/generation-status";
+import { useGenerationPolling } from "@/hooks/use-generation-polling";
+import { cn, fetcher } from "@/lib/utils";
+import { GenerationStatusBadge } from "@/components/workflow/generation-status-badge";
 import { JobFieldsPanel } from "./job-fields-panel";
 import { JobSearchTermsPanel } from "./job-search-terms-panel";
 import { JobStagePanel } from "./job-stage-panel";
@@ -34,6 +38,14 @@ export function JobDetailShell({ jobId }: { jobId: string }) {
   );
   const [deleting, setDeleting] = useState(false);
 
+  const job = data?.job;
+  const generationStatus = job ? mapQueueJobState(job.state) : "draft";
+
+  useGenerationPolling({
+    status: generationStatus,
+    refetch: () => void mutate(),
+  });
+
   if (status === "loading" || isLoading) {
     return (
       <div className="flex flex-1 items-center justify-center text-muted-foreground text-sm">
@@ -55,7 +67,7 @@ export function JobDetailShell({ jobId }: { jobId: string }) {
     );
   }
 
-  if (error || !data?.job) {
+  if (error || !job) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
         <p className="text-muted-foreground text-sm">任务不存在</p>
@@ -65,8 +77,6 @@ export function JobDetailShell({ jobId }: { jobId: string }) {
       </div>
     );
   }
-
-  const job = data.job;
 
   const onDelete = async () => {
     if (!window.confirm(t("queue.job.deleteConfirm"))) {
@@ -97,7 +107,12 @@ export function JobDetailShell({ jobId }: { jobId: string }) {
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b px-6 py-4">
+      <header
+        className={cn(
+          "flex shrink-0 items-center justify-between gap-3 px-6 py-4",
+          borderBottomBaseClass
+        )}
+      >
         <div className="flex min-w-0 items-center gap-3">
           <Button asChild size="icon-sm" variant="ghost">
             <Link aria-label={t("queue.backToQueue")} href="/queue">
@@ -105,15 +120,18 @@ export function JobDetailShell({ jobId }: { jobId: string }) {
             </Link>
           </Button>
           <div className="min-w-0">
-            <p className="text-muted-foreground text-[11px] uppercase tracking-wide">
+            <p className="text-[11px] text-zinc-500 uppercase tracking-wide">
               {job.marketplace} · Listing 工作流
             </p>
-            <h1
-              className="truncate font-semibold text-lg tracking-tight"
-              title={job.title}
-            >
-              {job.title}
-            </h1>
+            <div className="flex min-w-0 items-center gap-2">
+              <h1
+                className="truncate font-bold text-[22px] text-white tracking-tight"
+                title={job.title}
+              >
+                {job.title}
+              </h1>
+              <GenerationStatusBadge status={generationStatus} />
+            </div>
           </div>
         </div>
         <Button

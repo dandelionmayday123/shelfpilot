@@ -16,7 +16,7 @@ import type {
 import { formatBrandSection } from "@/src/private/amazon-engine/brand-detection/brand-title";
 import { formatOutputLanguageSection } from "@/src/private/amazon-engine/buyer-language/listing-languages";
 import { formatKeywordPromptRowsForLlm } from "@/src/private/amazon-engine/search-terms/column-selector";
-import { semanticIdentityLayer } from "@/src/private/prompts/listing/semantic-identity";
+import { semanticIdentityLayer } from "@/config/prompts/semantic/semantic-identity";
 import { formatOperationalTargetsSection } from "./generation-constraints";
 import { logKeywordRowCounts, type SemanticWarning } from "./semantic-debug";
 
@@ -31,8 +31,8 @@ export type SemanticPromptInput = {
   competitorRefs?: CompetitorReference[];
   brand?: BrandConfig;
   operational: {
-    titleTargetWords: number;
-    bulletTargetWords: number;
+    titleTargetCharacters: number;
+    bulletTargetCharacters: number;
     bulletCount: number;
   };
   revisionAdvice?: string;

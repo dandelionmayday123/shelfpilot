@@ -20,16 +20,15 @@ import {
 import {
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
 import type { Chat } from "@/lib/db/schema";
+import { STUDIO_CHAT_TITLE } from "@/lib/image-studio/constants";
+import { sidebarGroupClass } from "@/lib/sidebar/nav-styles";
 import { useTranslation } from "@/lib/i18n/provider";
 import { fetcher } from "@/lib/utils";
-import { LoaderIcon, PlusIcon } from "./icons";
+import { LoaderIcon } from "./icons";
 import { ChatItem } from "./sidebar-history-item";
 
 type GroupedChats = {
@@ -46,6 +45,11 @@ export type ChatHistory = {
 };
 
 const PAGE_SIZE = 20;
+export const RECENT_CHAT_PREVIEW_COUNT = 3;
+
+export function isTextChatHistoryEntry(chat: Chat): boolean {
+  return chat.title !== STUDIO_CHAT_TITLE;
+}
 
 const groupChatsByDate = (chats: Chat[]): GroupedChats => {
   const now = new Date();
@@ -121,30 +125,20 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
-  const startNewChat = () => {
-    setOpenMobile(false);
-    router.push("/");
-    router.refresh();
-  };
-
-  const newChatButton = user ? (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <SidebarMenuButton onClick={startNewChat}>
-          <PlusIcon />
-          <span>{t("chat.newChat")}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
-  ) : null;
-
   const hasReachedEnd = paginatedChatHistories
     ? paginatedChatHistories.some((page) => page.hasMore === false)
     : false;
 
-  const hasEmptyChatHistory = paginatedChatHistories
-    ? paginatedChatHistories.every((page) => page.chats.length === 0)
-    : false;
+  const allVisibleChats = paginatedChatHistories
+    ? paginatedChatHistories
+        .flatMap((page) => page.chats)
+        .filter(isTextChatHistoryEntry)
+    : [];
+
+  const visibleChats = allVisibleChats.slice(RECENT_CHAT_PREVIEW_COUNT);
+
+  const hasEmptyVisibleHistory = !isLoading && allVisibleChats.length === 0;
+  const hasHistoryBeyondPreview = visibleChats.length > 0;
 
   const handleDelete = () => {
     const chatToDelete = deleteId;
@@ -171,7 +165,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
         });
 
         if (isCurrentChat) {
-          router.replace("/");
+          router.replace("/chat/new");
           router.refresh();
         }
 
@@ -182,30 +176,18 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
   };
 
   if (!user) {
-    return (
-      <SidebarGroup>
-        <SidebarGroupLabel className="text-sidebar-foreground/60">
-          {t("sidebar.recentChats")}
-        </SidebarGroupLabel>
-        <SidebarGroupContent>
-          {newChatButton}
-          <div className="flex w-full flex-row items-center justify-center gap-2 px-2 text-sm text-zinc-500">
-            {t("history.loginPrompt")}
-          </div>
-        </SidebarGroupContent>
-      </SidebarGroup>
-    );
+    return null;
+  }
+
+  if (pathname === "/") {
+    return null;
   }
 
   if (isLoading) {
     return (
-      <SidebarGroup>
-        <SidebarGroupLabel className="text-sidebar-foreground/60">
-          {t("sidebar.recentChats")}
-        </SidebarGroupLabel>
+      <SidebarGroup className={sidebarGroupClass} id="sidebar-chat-history">
         <SidebarGroupContent>
-          {newChatButton}
-          <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+          <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
             {t("history.today")}
           </div>
           <div className="flex flex-col">
@@ -230,15 +212,11 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
     );
   }
 
-  if (hasEmptyChatHistory) {
+  if (hasEmptyVisibleHistory) {
     return (
-      <SidebarGroup>
-        <SidebarGroupLabel className="text-sidebar-foreground/60">
-          {t("sidebar.recentChats")}
-        </SidebarGroupLabel>
+      <SidebarGroup className={sidebarGroupClass} id="sidebar-chat-history">
         <SidebarGroupContent>
-          {newChatButton}
-          <div className="flex w-full flex-row items-center justify-center gap-2 px-2 text-sm text-zinc-500">
+          <div className="flex w-full flex-row items-center justify-center gap-2 px-4 py-2 text-xs text-sidebar-foreground/40">
             {t("history.empty")}
           </div>
         </SidebarGroupContent>
@@ -246,28 +224,24 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
     );
   }
 
+  if (!hasHistoryBeyondPreview) {
+    return null;
+  }
+
   return (
     <>
-      <SidebarGroup>
-        <SidebarGroupLabel className="text-sidebar-foreground/60">
-          {t("sidebar.recentChats")}
-        </SidebarGroupLabel>
+      <SidebarGroup className={sidebarGroupClass} id="sidebar-chat-history">
         <SidebarGroupContent>
-          {newChatButton}
-          <SidebarMenu>
+          <SidebarMenu className="gap-0.5">
             {paginatedChatHistories &&
               (() => {
-                const chatsFromHistory = paginatedChatHistories.flatMap(
-                  (paginatedChatHistory) => paginatedChatHistory.chats
-                );
-
-                const groupedChats = groupChatsByDate(chatsFromHistory);
+                const groupedChats = groupChatsByDate(visibleChats);
 
                 return (
                   <div className="flex flex-col gap-6">
                     {groupedChats.today.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+                        <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
                           {t("history.today")}
                         </div>
                         {groupedChats.today.map((chat) => (
@@ -287,7 +261,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.yesterday.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+                        <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
                           {t("history.yesterday")}
                         </div>
                         {groupedChats.yesterday.map((chat) => (
@@ -307,7 +281,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.lastWeek.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+                        <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
                           {t("history.last7days")}
                         </div>
                         {groupedChats.lastWeek.map((chat) => (
@@ -327,7 +301,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.lastMonth.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+                        <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
                           {t("history.last30days")}
                         </div>
                         {groupedChats.lastMonth.map((chat) => (
@@ -347,7 +321,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.older.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-sidebar-foreground/50 text-xs">
+                        <div className="px-4 py-1 text-[11px] text-sidebar-foreground/40">
                           {t("history.older")}
                         </div>
                         {groupedChats.older.map((chat) => (
@@ -378,11 +352,11 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
           />
 
           {hasReachedEnd ? (
-            <div className="mt-8 flex w-full flex-row items-center justify-center gap-2 px-2 text-sm text-zinc-500">
+            <div className="mt-4 flex w-full flex-row items-center justify-center gap-2 px-4 text-xs text-sidebar-foreground/35">
               {t("history.reachedEnd")}
             </div>
           ) : (
-            <div className="mt-8 flex flex-row items-center gap-2 p-2 text-zinc-500 dark:text-zinc-400">
+            <div className="mt-4 flex flex-row items-center gap-2 px-4 text-sidebar-foreground/35">
               <div className="animate-spin">
                 <LoaderIcon />
               </div>

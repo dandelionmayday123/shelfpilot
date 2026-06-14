@@ -33,6 +33,7 @@ export function mapJobListItem(row: ListingJobRow): JobListItemDTO {
     state: parseState(row.state),
     hasKeywords: Boolean(stageData.keywords),
     hasListing: Boolean(stageData.listing),
+    hasSearchTerms: Boolean(stageData.searchTerms),
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };

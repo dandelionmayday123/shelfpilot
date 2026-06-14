@@ -12,8 +12,8 @@ import type {
 export function createJob(userId: string, input: CreateJobInput) {
   const stageData: StageData = {
     outputLanguage: input.outputLanguage ?? "en",
-    titleWordCount: input.titleWordCount,
-    bulletWordCount: input.bulletWordCount,
+    titleCharacterCount: input.titleCharacterCount,
+    bulletCharacterCount: input.bulletCharacterCount,
     bulletCount: input.bulletCount,
     ...(input.competitorRefs?.length
       ? { competitorRefs: input.competitorRefs }
@@ -45,6 +45,33 @@ export function listJobsByUser(userId: string, state?: JobState) {
     },
     orderBy: { updatedAt: "desc" },
   });
+}
+
+export type LatestListingJob = {
+  id: string;
+  title: string;
+  updatedAt: string;
+};
+
+/** Most recently updated listing job for the home recent-projects card. */
+export async function getLatestListingJob(
+  userId: string
+): Promise<LatestListingJob | null> {
+  const job = await prisma.listingJob.findFirst({
+    where: { userId },
+    orderBy: { updatedAt: "desc" },
+    select: { id: true, title: true, updatedAt: true },
+  });
+
+  if (!job) {
+    return null;
+  }
+
+  return {
+    id: job.id,
+    title: job.title,
+    updatedAt: job.updatedAt.toISOString(),
+  };
 }
 
 export function getJobByIdForUser(userId: string, id: string) {

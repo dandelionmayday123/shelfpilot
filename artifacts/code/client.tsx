@@ -14,6 +14,10 @@ import {
   RedoIcon,
   UndoIcon,
 } from "@/components/icons";
+import {
+  ensurePyodideBootstrap,
+  PYODIDE_INDEX_URL,
+} from "@/lib/pyodide/ensure-pyodide-loaded";
 import { generateUUID } from "@/lib/utils";
 
 const OUTPUT_HANDLERS = {
@@ -133,9 +137,11 @@ export const codeArtifact = new Artifact<"code", Metadata>({
         }));
 
         try {
-          // @ts-expect-error - loadPyodide is not defined
+          await ensurePyodideBootstrap();
+
+          // @ts-expect-error - loadPyodide is injected by the bootstrap script
           const currentPyodideInstance = await globalThis.loadPyodide({
-            indexURL: "https://cdn.jsdelivr.net/pyodide/v0.23.4/full/",
+            indexURL: PYODIDE_INDEX_URL,
           });
 
           currentPyodideInstance.setStdout({

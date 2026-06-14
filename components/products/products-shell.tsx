@@ -15,9 +15,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  borderBottomBaseClass,
+  primaryButtonClass,
+  subCardClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import { AMAZON_DOMAINS, DEFAULT_AMAZON_DOMAIN } from "@/lib/rainforest/domains";
-import { fetcher } from "@/lib/utils";
+import { cn, fetcher } from "@/lib/utils";
 
 type ProductPreview = {
   asin: string;
@@ -170,16 +176,16 @@ export function ProductsShell() {
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
-      <header className="shrink-0 border-b px-6 py-4">
-        <h1 className="font-semibold text-lg tracking-tight">
+      <header className={cn("shrink-0 px-6 py-4", borderBottomBaseClass)}>
+        <h1 className="font-bold text-[22px] text-white tracking-tight">
           {t("products.title")}
         </h1>
-        <p className="text-muted-foreground text-xs">{t("products.subtitle")}</p>
+        <p className="text-[13px] text-zinc-500">{t("products.subtitle")}</p>
       </header>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-        <div className="mx-auto flex max-w-3xl flex-col gap-5">
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
+        <div className="flex w-full flex-col gap-5">
+          <div className={cn(surfaceCardClass, "p-4")}>
             <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
               <div className="grid gap-1.5">
                 <Label className="text-xs" htmlFor="product-asin">
@@ -220,6 +226,7 @@ export function ProductsShell() {
             </div>
             <div className="mt-3">
               <Button
+                className={primaryButtonClass}
                 disabled={looking}
                 onClick={() => void handleLookup()}
                 size="sm"
@@ -240,18 +247,20 @@ export function ProductsShell() {
           ) : null}
 
           <div className="grid gap-2">
-            <h2 className="font-medium text-sm">{t("products.savedTitle")}</h2>
+            <h2 className="font-semibold text-[15px] text-white">
+              {t("products.savedTitle")}
+            </h2>
             {isLoading && products.length === 0 ? (
               <div className="space-y-2">
                 {[0, 1, 2].map((i) => (
                   <div
-                    className="h-16 animate-pulse rounded-md border bg-muted/20"
+                    className="h-16 animate-pulse rounded-xl border border-white/[0.08] bg-[#16161c]"
                     key={i}
                   />
                 ))}
               </div>
             ) : products.length === 0 ? (
-              <p className="rounded-md border border-dashed px-3 py-6 text-center text-muted-foreground text-xs">
+              <p className="rounded-xl border border-dashed border-white/[0.08] px-3 py-6 text-center text-xs text-zinc-500">
                 {t("products.savedEmpty")}
               </p>
             ) : (
@@ -285,19 +294,21 @@ function ProductPreviewCard({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-sm">
+    <div className={cn(surfaceCardClass, "p-4")}>
       <div className="flex gap-4">
         {preview.mainImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             alt={preview.title}
-            className="h-28 w-28 shrink-0 rounded-md border object-contain"
+            className="h-28 w-28 shrink-0 rounded-md border border-white/[0.08] object-contain"
             src={preview.mainImage}
           />
         ) : null}
         <div className="min-w-0 flex-1">
-          <p className="font-medium text-sm leading-snug">{preview.title}</p>
-          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-xs">
+          <p className="font-medium text-sm text-white leading-snug">
+            {preview.title}
+          </p>
+          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
             <span>ASIN: {preview.asin}</span>
             {preview.brand ? (
               <span>
@@ -330,13 +341,14 @@ function ProductPreviewCard({
       ) : null}
 
       {preview.description ? (
-        <p className="mt-3 line-clamp-4 text-muted-foreground text-xs">
+        <p className="mt-3 line-clamp-4 text-xs text-zinc-400">
           {preview.description}
         </p>
       ) : null}
 
       <div className="mt-4 flex items-center gap-3">
         <Button
+          className={existsInDb ? undefined : primaryButtonClass}
           disabled={saving}
           onClick={onSave}
           size="sm"
@@ -350,13 +362,13 @@ function ProductPreviewCard({
               : t("products.save")}
         </Button>
         {existsInDb ? (
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-zinc-500">
             {t("products.alreadySaved")}
           </span>
         ) : null}
         {preview.link ? (
           <a
-            className="text-primary text-xs underline"
+            className="text-[#6339F9] text-xs underline"
             href={preview.link}
             rel="noopener noreferrer"
             target="_blank"
@@ -378,24 +390,24 @@ function SavedProductRow({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-3 rounded-lg border bg-muted/10 p-3">
+    <div className={cn(subCardClass, "flex items-center gap-3 p-3")}>
       {product.mainImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           alt={product.title}
-          className="h-12 w-12 shrink-0 rounded border object-contain"
+          className="h-12 w-12 shrink-0 rounded border border-white/[0.08] object-contain"
           src={product.mainImage}
         />
       ) : null}
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm">{product.title}</p>
-        <p className="text-muted-foreground text-xs">
+        <p className="truncate text-sm text-zinc-200">{product.title}</p>
+        <p className="text-xs text-zinc-500">
           {product.asin} · {product.amazonDomain}
           {product.price ? ` · ${product.price}` : ""}
         </p>
       </div>
       <Button
-        className="text-muted-foreground"
+        className="text-zinc-500"
         onClick={onDelete}
         size="sm"
         type="button"

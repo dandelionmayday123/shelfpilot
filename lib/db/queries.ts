@@ -12,7 +12,6 @@ import {
   inArray,
 } from "drizzle-orm";
 import type { ArtifactKind } from "@/components/artifact";
-import type { VisibilityType } from "@/components/visibility-selector";
 import { prisma } from "@/lib/db";
 import {
   deleteAllChatsByUserId as deleteAllAppChatsForUser,
@@ -22,7 +21,6 @@ import {
   getAppChatMessagesOrdered,
   getAppChatVotesByChatId,
   listChatsByUserId as listAppChatsByUserId,
-  updateAppChatVisibilityById,
   voteAppChatMessage,
 } from "@/lib/storage/chat-db";
 import { ChatbotError } from "../errors";
@@ -95,7 +93,7 @@ export async function saveChat({
   id: string;
   userId: string;
   title: string;
-  visibility: VisibilityType;
+  visibility: "private" | "public";
 }) {
   try {
     await prisma.appChat.create({
@@ -430,23 +428,6 @@ export async function deleteMessagesByChatIdAfterTimestamp({
     throw new ChatbotError(
       "bad_request:database",
       "Failed to delete messages by chat id after timestamp"
-    );
-  }
-}
-
-export async function updateChatVisibilityById({
-  chatId,
-  visibility,
-}: {
-  chatId: string;
-  visibility: "private" | "public";
-}) {
-  try {
-    await updateAppChatVisibilityById({ chatId, visibility });
-  } catch (_error) {
-    throw new ChatbotError(
-      "bad_request:database",
-      "Failed to update chat visibility by id"
     );
   }
 }

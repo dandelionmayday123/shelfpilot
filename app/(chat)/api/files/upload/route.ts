@@ -1,20 +1,39 @@
-import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { auth } from "@/app/(auth)/auth";
+import {
+  buildUploadPathname,
+  formatBlobUploadError,
+  uploadBufferToBlob,
+} from "@/lib/storage/blob-upload";
+import {
+  DocumentExtractionError,
+  extractDocument,
+} from "@/lib/documents/extract-document";
+import { isDocumentMimeType, DOCUMENT_LIMITS } from "@/lib/documents/types";
 
-// Use Blob instead of File since File is not available in Node.js environment
+const ACCEPTED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 const FileSchema = z.object({
   file: z
     .instanceof(Blob)
-    .refine((file) => file.size <= 5 * 1024 * 1024, {
-      message: "File size should be less than 5MB",
-    })
-    // Update the file type based on the kind of files you want to accept
-    .refine((file) => ["image/jpeg", "image/png"].includes(file.type), {
-      message: "File type should be JPEG or PNG",
-    }),
+    .refine(
+      (file) =>
+        ACCEPTED_IMAGE_TYPES.includes(file.type) ||
+        isDocumentMimeType(file.type),
+      { message: "File type not supported" },
+    )
+    .refine(
+      (file) => {
+        const limit = isDocumentMimeType(file.type)
+          ? DOCUMENT_LIMITS.maxFileSizeBytes
+          : MAX_IMAGE_SIZE_BYTES;
+        return file.size <= limit;
+      },
+      { message: "File size exceeds limit" },
+    ),
 });
 
 export async function POST(request: Request) {
@@ -46,23 +65,62 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: errorMessage }, { status: 400 });
     }
 
-    // Get filename from formData since Blob doesn't have name property
-    const filename = (formData.get("file") as File).name;
+    const filename = (formData.get("file") as File).name || "upload";
     const fileBuffer = await file.arrayBuffer();
+    const pathname = buildUploadPathname(filename);
 
     try {
-      const data = await put(`${filename}`, fileBuffer, {
-        access: "public",
+      const uploaded = await uploadBufferToBlob({
+        pathname,
+        data: fileBuffer,
+        contentType: file.type,
       });
 
-      return NextResponse.json(data);
-    } catch (_error) {
-      return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+      // Extract document content for supported formats (DOCX / XLSX / CSV).
+      // Extraction failures are non-fatal: the file is still uploaded and the
+      // message is sent without document context rather than failing the upload.
+      let documentMeta: Awaited<ReturnType<typeof extractDocument>> | undefined;
+      if (isDocumentMimeType(file.type)) {
+        try {
+          documentMeta = await extractDocument({
+            buffer: fileBuffer,
+            fileName: filename,
+            mimeType: file.type,
+          });
+        } catch (extractErr) {
+          const reason =
+            extractErr instanceof DocumentExtractionError
+              ? extractErr.message
+              : String(extractErr);
+          console.warn(
+            `[files/upload] document extraction skipped: ${reason}`,
+          );
+        }
+      }
+
+      return NextResponse.json({
+        url: uploaded.deliveryUrl,
+        pathname: uploaded.pathname,
+        contentType: uploaded.contentType,
+        ...(documentMeta ? { document: documentMeta } : {}),
+      });
+    } catch (error) {
+      console.error("[files/upload] Blob put failed:", error);
+      const message = formatBlobUploadError(error);
+      return NextResponse.json(
+        {
+          error: "Upload failed",
+          detail:
+            process.env.NODE_ENV === "development" ? message : undefined,
+        },
+        { status: 500 },
+      );
     }
-  } catch (_error) {
+  } catch (error) {
+    console.error("[files/upload] Request processing failed:", error);
     return NextResponse.json(
       { error: "Failed to process request" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -23,10 +23,10 @@ import { isValidState } from "@/lib/queue/job-states";
 import {
   normalizeCompetitorRefs,
   parseBrandConfig,
+  parseBulletCharacterCount,
   parseBulletCount,
-  parseBulletWordCount,
   parseOutputLanguage,
-  parseTitleWordCount,
+  parseTitleCharacterCount,
 } from "@/lib/queue/workflow-context";
 import { parseMarketplace } from "@/lib/queue/marketplaces";
 
@@ -97,8 +97,12 @@ export async function POST(request: Request) {
   const keywordSource = parseKeywordSourcePayload(b);
   const outputLanguage = parseOutputLanguage(b.outputLanguage);
   const competitorRefs = normalizeCompetitorRefs(b.competitorRefs) ?? [];
-  const titleWordCount = parseTitleWordCount(b.titleWordCount);
-  const bulletWordCount = parseBulletWordCount(b.bulletWordCount);
+  const titleCharacterCount = parseTitleCharacterCount(
+    b.titleCharacterCount ?? b.titleWordCount
+  );
+  const bulletCharacterCount = parseBulletCharacterCount(
+    b.bulletCharacterCount ?? b.bulletWordCount
+  );
   const bulletCount = parseBulletCount(b.bulletCount);
   const generationConstraints =
     coerceGenerationConstraints(b.generationConstraints) ?? null;
@@ -112,8 +116,8 @@ export async function POST(request: Request) {
       keywords,
       outputLanguage,
       competitorRefs,
-      titleWordCount,
-      bulletWordCount,
+      titleCharacterCount,
+      bulletCharacterCount,
       bulletCount,
       ...(keywordSource ? { keywordSource } : {}),
       ...(generationConstraints ? { generationConstraints } : {}),

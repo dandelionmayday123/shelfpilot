@@ -6,6 +6,12 @@ import { useSession } from "next-auth/react";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import {
+  borderBottomBaseClass,
+  primaryButtonClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -19,14 +25,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { useTranslation } from "@/lib/i18n/provider";
 import { queueCreateErrorMessage } from "@/lib/queue/job-create-errors";
 import {
+  DEFAULT_BULLET_CHARACTER_COUNT,
+  DEFAULT_BULLET_COUNT,
+  DEFAULT_TITLE_CHARACTER_COUNT,
+  JOB_BRAND_NAME_MAX,
+  BULLET_CHARACTER_COUNT_MAX,
   BULLET_COUNT_MAX,
   BULLET_COUNT_MIN,
-  DEFAULT_BULLET_COUNT,
-  DEFAULT_BULLET_WORD_COUNT,
-  DEFAULT_TITLE_WORD_COUNT,
-  JOB_BRAND_NAME_MAX,
-  LISTING_WORD_COUNT_MAX,
-  LISTING_WORD_COUNT_MIN,
+  TITLE_CHARACTER_COUNT_MAX,
 } from "@/lib/queue/job-limits";
 import type {
   BrandTitlePlacement,
@@ -44,12 +50,12 @@ import {
 import {
   normalizeCompetitorRefs,
   parseBulletCount,
-  parseWordCountPreference,
 } from "@/lib/queue/workflow-context";
 import { DEFAULT_OUTPUT_LANGUAGE } from "@/src/services/buyer-language-service";
 import { promptRowsToKeywordText } from "@/src/services/keyword-signal-service";
 import { CompetitorRefsEditor } from "./competitor-refs-editor";
 import { GenerationConstraintsForm } from "./generation-constraints-form";
+import { ListingCharacterCountInput } from "./listing-character-count-input";
 import { MarketplaceSelect } from "./marketplace-select";
 import { OutputLanguageSelect } from "./output-language-select";
 import { QueueKeywordCsvImport } from "./queue-keyword-csv-import";
@@ -57,10 +63,6 @@ import { QueueKeywordCsvImport } from "./queue-keyword-csv-import";
 const TITLE_MAX = 120;
 
 type BrandPlacementOption = "none" | BrandTitlePlacement;
-
-function clampWordCount(value: number, defaultValue: number): number {
-  return parseWordCountPreference(value, defaultValue);
-}
 
 function deriveTitle(productInfo: string, explicitTitle: string): string {
   const trimmed = explicitTitle.trim();
@@ -88,11 +90,11 @@ export function JobDraftShell() {
   const [brandPlacement, setBrandPlacement] =
     useState<BrandPlacementOption>("none");
   const [brandName, setBrandName] = useState("");
-  const [titleWordCount, setTitleWordCount] = useState(
-    DEFAULT_TITLE_WORD_COUNT
+  const [titleCharacterCount, setTitleCharacterCount] = useState(
+    DEFAULT_TITLE_CHARACTER_COUNT
   );
-  const [bulletWordCount, setBulletWordCount] = useState(
-    DEFAULT_BULLET_WORD_COUNT
+  const [bulletCharacterCount, setBulletCharacterCount] = useState(
+    DEFAULT_BULLET_CHARACTER_COUNT
   );
   const [bulletCount, setBulletCount] = useState(DEFAULT_BULLET_COUNT);
   const [productInfo, setProductInfo] = useState("");
@@ -135,8 +137,8 @@ export function JobDraftShell() {
               }
             : {}),
           competitorRefs: normalizeCompetitorRefs(competitorRefs) ?? [],
-          titleWordCount,
-          bulletWordCount,
+          titleCharacterCount,
+          bulletCharacterCount,
           bulletCount,
           productInfo,
           keywords: promptRowsToKeywordText(promptRows, keywordHeader),
@@ -162,7 +164,7 @@ export function JobDraftShell() {
     brandName,
     brandPlacement,
     bulletCount,
-    bulletWordCount,
+    bulletCharacterCount,
     competitorRefs,
     constraints,
     importStats,
@@ -175,7 +177,7 @@ export function JobDraftShell() {
     router,
     t,
     title,
-    titleWordCount,
+    titleCharacterCount,
   ]);
 
   if (status === "loading") {
@@ -201,17 +203,22 @@ export function JobDraftShell() {
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3">
+      <header
+        className={cn(
+          "flex shrink-0 items-center justify-between gap-3 px-4 py-3",
+          borderBottomBaseClass
+        )}
+      >
         <div className="min-w-0">
-          <h1 className="font-semibold text-lg tracking-tight">
+          <h1 className="font-bold text-[22px] text-white tracking-tight">
             {t("queue.draft.title")}
           </h1>
-          <p className="truncate text-muted-foreground text-xs">
+          <p className="truncate text-[13px] text-zinc-500">
             {t("queue.draft.subtitle")}
           </p>
         </div>
         <Link
-          className="text-muted-foreground text-xs underline-offset-4 hover:text-foreground hover:underline"
+          className="text-[13px] text-zinc-500 underline-offset-4 hover:text-white hover:underline"
           href="/queue"
         >
           {t("queue.backToQueue")}
@@ -220,7 +227,7 @@ export function JobDraftShell() {
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-4">
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
+          <div className={cn(surfaceCardClass, "p-4")}>
             <div className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="draft-title">{t("queue.draft.jobTitle")}</Label>
@@ -279,9 +286,6 @@ export function JobDraftShell() {
                       <SelectItem value="start">
                         {t("queue.draft.brandPlacementStart")}
                       </SelectItem>
-                      <SelectItem value="end">
-                        {t("queue.draft.brandPlacementEnd")}
-                      </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -300,68 +304,24 @@ export function JobDraftShell() {
                 </div>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="grid gap-2">
-                  <Label htmlFor="draft-title-length">
-                    {t("queue.draft.titleLength")}
-                  </Label>
-                  <div className="flex items-center gap-2">
-                    <Input
-                      className="max-w-[5rem] tabular-nums"
-                      id="draft-title-length"
-                      inputMode="numeric"
-                      max={LISTING_WORD_COUNT_MAX}
-                      min={LISTING_WORD_COUNT_MIN}
-                      onChange={(e) => {
-                        const next = Number.parseInt(e.target.value, 10);
-                        if (Number.isNaN(next)) {
-                          return;
-                        }
-                        setTitleWordCount(
-                          clampWordCount(next, DEFAULT_TITLE_WORD_COUNT)
-                        );
-                      }}
-                      type="number"
-                      value={titleWordCount}
-                    />
-                    <span className="text-muted-foreground text-xs">
-                      {t("queue.draft.wordsUnit")}
-                    </span>
-                  </div>
-                  <p className="text-muted-foreground text-xs">
-                    {t("queue.draft.titleLengthHint")}
-                  </p>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="draft-bullet-length">
-                    {t("queue.draft.bulletLength")}
-                  </Label>
-                  <div className="flex items-center gap-2">
-                    <Input
-                      className="max-w-[5rem] tabular-nums"
-                      id="draft-bullet-length"
-                      inputMode="numeric"
-                      max={LISTING_WORD_COUNT_MAX}
-                      min={LISTING_WORD_COUNT_MIN}
-                      onChange={(e) => {
-                        const next = Number.parseInt(e.target.value, 10);
-                        if (Number.isNaN(next)) {
-                          return;
-                        }
-                        setBulletWordCount(
-                          clampWordCount(next, DEFAULT_BULLET_WORD_COUNT)
-                        );
-                      }}
-                      type="number"
-                      value={bulletWordCount}
-                    />
-                    <span className="text-muted-foreground text-xs">
-                      {t("queue.draft.wordsUnit")}
-                    </span>
-                  </div>
-                  <p className="text-muted-foreground text-xs">
-                    {t("queue.draft.bulletLengthHint")}
-                  </p>
-                </div>
+                <ListingCharacterCountInput
+                  defaultValue={DEFAULT_TITLE_CHARACTER_COUNT}
+                  hint={t("queue.draft.titleLengthHint")}
+                  id="draft-title-length"
+                  label={t("queue.draft.titleLength")}
+                  max={TITLE_CHARACTER_COUNT_MAX}
+                  onChange={setTitleCharacterCount}
+                  value={titleCharacterCount}
+                />
+                <ListingCharacterCountInput
+                  defaultValue={DEFAULT_BULLET_CHARACTER_COUNT}
+                  hint={t("queue.draft.bulletLengthHint")}
+                  id="draft-bullet-length"
+                  label={t("queue.draft.bulletLength")}
+                  max={BULLET_CHARACTER_COUNT_MAX}
+                  onChange={setBulletCharacterCount}
+                  value={bulletCharacterCount}
+                />
                 <div className="grid gap-2">
                   <Label htmlFor="draft-bullet-count">
                     {t("queue.draft.bulletCount")}
@@ -395,7 +355,7 @@ export function JobDraftShell() {
             </div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
+          <div className={cn(surfaceCardClass, "p-4")}>
             <div className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="draft-product">
@@ -436,7 +396,7 @@ export function JobDraftShell() {
             </div>
           </div>
 
-          <div className="rounded-xl border bg-card p-4 shadow-sm">
+          <div className={cn(surfaceCardClass, "p-4")}>
             <CompetitorRefsEditor
               onChange={setCompetitorRefs}
               value={competitorRefs}
@@ -449,12 +409,17 @@ export function JobDraftShell() {
           />
 
           <div className="flex flex-wrap gap-2">
-            <Button disabled={createLoading} onClick={onCreate} type="button">
+            <Button
+              className={primaryButtonClass}
+              disabled={createLoading}
+              onClick={onCreate}
+              type="button"
+            >
               {createLoading ? "保存中…" : t("queue.draft.create")}
             </Button>
           </div>
 
-          <p className="text-center text-muted-foreground text-sm leading-relaxed">
+          <p className="text-center text-[13px] text-zinc-500 leading-relaxed">
             {t("queue.draft.hint")}
           </p>
         </div>

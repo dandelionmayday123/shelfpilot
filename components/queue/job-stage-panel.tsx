@@ -4,6 +4,11 @@ import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { useCopyToClipboard } from "usehooks-ts";
 import { Button } from "@/components/ui/button";
+import {
+  borderBottomBaseClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { TranslationKey } from "@/lib/i18n/zh";
 import type { JobDTO } from "@/lib/queue/job-types";
@@ -60,10 +65,10 @@ export function JobStagePanel({ job }: { job: JobDTO }) {
     );
 
   return (
-    <section className="rounded-lg border bg-card">
-      <header className="border-b px-4 py-3">
-        <p className="font-medium text-sm">Listing 生成结果</p>
-        <p className="text-muted-foreground text-xs">
+    <section className={surfaceCardClass}>
+      <header className={cn("px-4 py-3", borderBottomBaseClass)}>
+        <p className="font-semibold text-[15px] text-white">Listing 生成结果</p>
+        <p className="text-xs text-zinc-500">
           生成时间 {formatTime(listing.generatedAt)}
         </p>
       </header>
@@ -99,7 +104,7 @@ export function JobStagePanel({ job }: { job: JobDTO }) {
         )}
         {listing.description ? (
           <Field label="补充说明">
-            <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-zinc-400 leading-relaxed whitespace-pre-wrap">
               {listing.description}
             </p>
           </Field>
@@ -123,7 +128,7 @@ function Field({
   return (
     <div>
       <div className="mb-1 flex items-center justify-between gap-2">
-        <p className="text-muted-foreground text-[11px] uppercase tracking-wide">
+        <p className="text-[11px] text-zinc-500 uppercase tracking-wide">
           {label}
         </p>
         {onCopy ? (

@@ -6,9 +6,15 @@ import { useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
+import {
+  primaryButtonClass,
+  surfaceCardClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import type { ImagePlanJobDTO } from "@/lib/image-plans/image-plan-types";
-import { generateUUID, fetcher } from "@/lib/utils";
+import { mapImagePlanState } from "@/lib/workflow/generation-status";
+import { useGenerationPolling } from "@/hooks/use-generation-polling";
+import { cn, generateUUID, fetcher } from "@/lib/utils";
 import { ImagePlanStateBadge } from "./image-plan-state-badge";
 import { ListingImagePlanPanel } from "./listing-image-plan-panel";
 import { ReferenceImagesUpload } from "./reference-images-upload";
@@ -20,14 +26,17 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
   const router = useRouter();
   const { data, mutate, isLoading } = useSWR<JobResponse>(
     `/api/image-plans/${jobId}`,
-    fetcher,
-    { refreshInterval: (latest) =>
-      latest?.job.state === "generating" ? 2000 : 0
-    }
+    fetcher
   );
   const [generating, setGenerating] = useState(false);
 
   const job = data?.job;
+  const generationStatus = job ? mapImagePlanState(job.state) : "draft";
+
+  useGenerationPolling({
+    status: generationStatus,
+    refetch: () => void mutate(),
+  });
 
   const handleGenerate = async () => {
     setGenerating(true);
@@ -81,20 +90,22 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <h1 className="font-semibold text-lg">{job.title}</h1>
+            <h1 className="font-bold text-[22px] text-white tracking-tight">
+              {job.title}
+            </h1>
             <ImagePlanStateBadge state={job.state} />
           </div>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-[13px] text-zinc-500">
             {t("imagePlans.detail.imageCount").replace(
               "{count}",
               String(job.imageCount)
             )}
           </p>
           {job.sourceListingJobId ? (
-            <p className="text-muted-foreground text-sm">
+            <p className="text-[13px] text-zinc-500">
               {t("imagePlans.detail.linkedListing")}{" "}
               <Link
-                className="text-foreground underline"
+                className="text-white underline"
                 href={`/queue/${job.sourceListingJobId}`}
               >
                 {job.stageData.sourceListing?.title ?? job.sourceListingJobId}
@@ -111,6 +122,7 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
           </Button>
           {canGenerate ? (
             <Button
+              className={primaryButtonClass}
               disabled={generating || job.state === "generating"}
               onClick={() => void handleGenerate()}
               size="sm"
@@ -129,8 +141,8 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
         </div>
       ) : null}
 
-      <section className="rounded-lg border p-4">
-        <h2 className="mb-3 font-medium text-sm">
+      <section className={cn(surfaceCardClass, "p-4")}>
+        <h2 className="mb-3 font-semibold text-[15px] text-white">
           {t("imagePlans.detail.referenceImages")}
         </h2>
         <ReferenceImagesUpload
@@ -140,17 +152,19 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
         />
         {job.notes ? (
           <div className="mt-4 space-y-1">
-            <p className="font-medium text-muted-foreground text-xs">
+            <p className="font-medium text-xs text-zinc-500">
               {t("imagePlans.form.notes")}
             </p>
-            <p className="whitespace-pre-wrap text-sm">{job.notes}</p>
+            <p className="whitespace-pre-wrap text-sm text-zinc-200">
+              {job.notes}
+            </p>
           </div>
         ) : null}
       </section>
 
       {plan ? (
         <section>
-          <h2 className="mb-3 font-medium text-sm">
+          <h2 className="mb-3 font-semibold text-[15px] text-white">
             {t("imagePlans.detail.result")}
           </h2>
           <ListingImagePlanPanel
@@ -159,7 +173,7 @@ export function ImagePlanDetailShell({ jobId }: { jobId: string }) {
           />
         </section>
       ) : job.state === "generating" ? (
-        <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground text-sm">
+        <div className="rounded-[20px] border border-dashed border-white/[0.08] p-8 text-center text-sm text-zinc-500">
           {t("imagePlans.generate.running")}
         </div>
       ) : null}

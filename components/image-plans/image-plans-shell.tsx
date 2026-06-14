@@ -1,32 +1,57 @@
 "use client";
 
-import { formatDistanceToNow } from "date-fns";
-import { zhCN } from "date-fns/locale";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { useMemo, useState } from "react";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/queue/empty-state";
+import {
+  borderBottomBaseClass,
+  primaryButtonClass,
+} from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
-import type { ImagePlanListItemDTO } from "@/lib/image-plans/image-plan-types";
-import { fetcher } from "@/lib/utils";
-import { ImagePlanStateBadge } from "./image-plan-state-badge";
+import {
+  imagePlanMatchesFilter,
+  type ImagePlanFilterBucket,
+} from "@/lib/image-plans/image-plan-filters";
+import type {
+  ImagePlanListItemDTO,
+  ImagePlanState,
+} from "@/lib/image-plans/image-plan-types";
+import { cn, fetcher } from "@/lib/utils";
+import { ImagePlanStateFilter } from "./image-plan-state-filter";
+import { ImagePlansTable } from "./image-plans-table";
 
 type JobsResponse = { jobs: ImagePlanListItemDTO[] };
 
 export function ImagePlansShell() {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const router = useRouter();
   const { status } = useSession();
+  const [filter, setFilter] = useState<ImagePlanFilterBucket>("all");
+
   const swrKey = status === "authenticated" ? "/api/image-plans" : null;
-  const { data, isLoading } = useSWR<JobsResponse>(swrKey, fetcher, {
+  const { data, isLoading, mutate } = useSWR<JobsResponse>(swrKey, fetcher, {
     revalidateOnFocus: false,
   });
 
   const jobs = data?.jobs ?? [];
+  const counts = useMemo(() => {
+    const acc: Partial<Record<ImagePlanState, number>> = {};
+    for (const job of jobs) {
+      acc[job.state] = (acc[job.state] ?? 0) + 1;
+    }
+    return acc;
+  }, [jobs]);
 
-  if (status === "loading" || isLoading) {
+  const filtered = useMemo(
+    () => jobs.filter((job) => imagePlanMatchesFilter(job.state, filter)),
+    [filter, jobs]
+  );
+
+  if (status === "loading") {
     return (
       <div className="flex flex-1 items-center justify-center text-muted-foreground text-sm">
         {t("misc.loading")}
@@ -40,71 +65,88 @@ export function ImagePlansShell() {
         <p className="text-muted-foreground text-sm">
           {t("imagePlans.loginRequired")}
         </p>
+        <Link className="text-primary text-sm underline" href="/login">
+          {t("auth.signIn")}
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 p-4 md:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="font-semibold text-lg">{t("imagePlans.title")}</h1>
-          <p className="text-muted-foreground text-sm">
-            {t("imagePlans.subtitle")}
-          </p>
+    <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
+      <header
+        className={cn(
+          "flex shrink-0 items-center justify-between gap-3 px-6 py-4",
+          borderBottomBaseClass
+        )}
+      >
+        <div className="min-w-0">
+          <h1 className="font-bold text-[22px] text-white tracking-tight">
+            {t("imagePlans.title")}
+          </h1>
+          <p className="text-[13px] text-zinc-500">{t("imagePlans.subtitle")}</p>
         </div>
-        <Button asChild size="sm">
-          <Link href="/image-plans/new">{t("imagePlans.new")}</Link>
+        <Button
+          className={primaryButtonClass}
+          onClick={() => router.push("/image-plans/new")}
+          size="sm"
+          type="button"
+        >
+          {t("imagePlans.sidebar.newJob")}
         </Button>
+      </header>
+
+      <div
+        className={cn(
+          "flex shrink-0 items-center gap-3 px-6 py-3",
+          borderBottomBaseClass
+        )}
+      >
+        <ImagePlanStateFilter
+          active={filter}
+          counts={counts}
+          onChange={setFilter}
+          total={jobs.length}
+        />
       </div>
 
-      {jobs.length === 0 ? (
-        <EmptyState
-          actionLabel={t("imagePlans.new")}
-          description={t("imagePlans.empty.description")}
-          onAction={() => router.push("/image-plans/new")}
-          title={t("imagePlans.empty.title")}
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        {isLoading && jobs.length === 0 ? (
+          <SkeletonTable />
+        ) : filtered.length === 0 ? (
+          jobs.length === 0 ? (
+            <EmptyState
+              actionLabel={t("imagePlans.empty.action")}
+              description={t("imagePlans.empty.description")}
+              onAction={() => router.push("/image-plans/new")}
+              title={t("imagePlans.empty.title")}
+            />
+          ) : (
+            <EmptyState
+              description={t("imagePlans.empty.filterDescription")}
+              title={t("imagePlans.empty.filterTitle")}
+            />
+          )
+        ) : (
+          <ImagePlansTable
+            jobs={filtered}
+            onJobDeleted={() => void mutate()}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SkeletonTable() {
+  return (
+    <div className="space-y-2">
+      {[0, 1, 2, 3].map((i) => (
+        <div
+          className="h-12 animate-pulse rounded-xl border border-white/[0.08] bg-[#16161c]"
+          key={i}
         />
-      ) : (
-        <div className="overflow-hidden rounded-lg border">
-          <table className="w-full text-sm">
-            <thead className="bg-muted/40 text-left text-muted-foreground text-xs">
-              <tr>
-                <th className="px-4 py-2 font-medium">{t("imagePlans.table.title")}</th>
-                <th className="px-4 py-2 font-medium">{t("imagePlans.table.state")}</th>
-                <th className="px-4 py-2 font-medium">{t("imagePlans.table.images")}</th>
-                <th className="px-4 py-2 font-medium">{t("imagePlans.table.updated")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {jobs.map((job) => (
-                <tr className="border-t hover:bg-muted/20" key={job.id}>
-                  <td className="px-4 py-3">
-                    <Link
-                      className="font-medium hover:underline"
-                      href={`/image-plans/${job.id}`}
-                    >
-                      {job.title}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3">
-                    <ImagePlanStateBadge state={job.state} />
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">
-                    {job.referenceImageCount}
-                  </td>
-                  <td className="px-4 py-3 text-muted-foreground">
-                    {formatDistanceToNow(new Date(job.updatedAt), {
-                      addSuffix: true,
-                      locale: locale === "zh" ? zhCN : undefined,
-                    })}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      ))}
     </div>
   );
 }

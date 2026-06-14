@@ -64,29 +64,32 @@ export function SidebarUserNav({ user }: { user: User }) {
               </SidebarMenuButton>
             ) : (
               <SidebarMenuButton
-                className="h-10 bg-background data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                className="h-12 rounded-lg bg-sidebar-accent/10 px-2.5 data-[state=open]:bg-sidebar-accent data-[state=open]:text-white"
                 data-testid="user-nav-button"
               >
                 <Image
                   alt={user.email ?? "User Avatar"}
-                  className="rounded-full"
-                  height={24}
+                  className="rounded-full ring-2 ring-emerald-500/40"
+                  height={28}
                   src={`https://avatar.vercel.sh/${user.email}`}
-                  width={24}
+                  width={28}
                 />
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm" data-testid="user-email">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span
+                    className="truncate text-sm text-sidebar-foreground"
+                    data-testid="user-email"
+                  >
                     {user?.email}
                   </span>
                   {me && (
-                    <span className="truncate text-xs text-muted-foreground">
+                    <span className="truncate text-xs text-sidebar-foreground/45">
                       {me.isBypassBilling
                         ? PLAN_LABELS["bypass"][locale]
                         : PLAN_LABELS[me.planId]?.[locale] ?? me.planId}
                     </span>
                   )}
                 </div>
-                <ChevronUp className="ml-auto" />
+                <ChevronUp className="ml-auto size-4 text-sidebar-foreground/45" />
               </SidebarMenuButton>
             )}
           </DropdownMenuTrigger>

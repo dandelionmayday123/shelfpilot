@@ -33,6 +33,9 @@ export async function GET() {
   const now = new Date();
   const todayStart = startOfUtcDay(now);
   const monthStart = startOfUtcMonth(now);
+  const lastMonthStart = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)
+  );
 
   const baseWhere = {
     userId,
@@ -40,7 +43,8 @@ export async function GET() {
     operationType: { in: ["chat_request", "chat_continue"] },
   };
 
-  const [rows, spendTodayAgg, spendMonthAgg, totalAgg] = await Promise.all([
+  const [rows, spendTodayAgg, spendMonthAgg, totalAgg, monthCountAgg, lastMonthCountAgg] =
+    await Promise.all([
     prisma.usageLedger.findMany({
       where: baseWhere,
       orderBy: { committedAt: "desc" },
@@ -67,6 +71,17 @@ export async function GET() {
       _sum: { cost: true },
       _count: true,
     }),
+    prisma.usageLedger.aggregate({
+      where: { ...baseWhere, committedAt: { gte: monthStart } },
+      _count: true,
+    }),
+    prisma.usageLedger.aggregate({
+      where: {
+        ...baseWhere,
+        committedAt: { gte: lastMonthStart, lt: monthStart },
+      },
+      _count: true,
+    }),
   ]);
 
   return Response.json({
@@ -81,5 +96,7 @@ export async function GET() {
     spendMonth: spendMonthAgg._sum.cost ?? 0,
     totalSpend: totalAgg._sum.cost ?? 0,
     requestCount: totalAgg._count,
+    requestCountMonth: monthCountAgg._count,
+    requestCountLastMonth: lastMonthCountAgg._count,
   });
 }

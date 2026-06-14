@@ -281,24 +281,6 @@ export const TRANSITIONS: TransitionDef[] = [
     intent: "secondary",
     trigger: "user",
   },
-  ...(
-    [
-      "queued",
-      "processing_keywords",
-      "waiting_for_review",
-      "approved",
-      "generating",
-      "qa_review",
-    ] as JobState[]
-  ).map((s) => ({
-    event: "cancel" as JobEvent,
-    from: s,
-    to: "draft" as JobState,
-    label: "取消并回到草稿",
-    labelKey: "queue.action.cancel",
-    intent: "danger" as const,
-    trigger: "user" as const,
-  })),
 ];
 
 /**

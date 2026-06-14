@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { primaryButtonClass } from "@/lib/design/class-bundles";
 import { useTranslation } from "@/lib/i18n/provider";
 import {
   JOB_COMPETITOR_CONTENT_MAX,
@@ -113,28 +114,28 @@ export function CompetitorRefsEditor({
       <div>
         <Label className="font-normal">
           {t("queue.draft.competitorRefs")}{" "}
-          <span className="font-normal text-muted-foreground text-xs">
+          <span className="font-normal text-xs text-zinc-500">
             ({t("queue.draft.competitorRefsOptional")})
           </span>
         </Label>
-        <p className="text-muted-foreground/80 text-xs">
+        <p className="text-xs text-zinc-500">
           {t("queue.draft.competitorRefsHint")}
         </p>
       </div>
 
       {value.length === 0 ? (
-        <p className="rounded-md border border-dashed px-3 py-2 text-muted-foreground text-xs">
+        <p className="rounded-md border border-dashed border-white/[0.08] px-3 py-2 text-xs text-zinc-500">
           {t("queue.draft.competitorRefsEmpty")}
         </p>
       ) : (
         <div className="grid gap-2">
           {value.map((item, index) => (
             <div
-              className="rounded-lg border bg-muted/20 p-3"
+              className="rounded-xl border border-white/[0.08] bg-[#16161c] p-3"
               key={item.id}
             >
               <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="font-medium text-muted-foreground text-xs">
+                <span className="font-medium text-xs text-zinc-500">
                   {t("queue.draft.competitorLabel")} {index + 1}
                 </span>
                 {!disabled ? (
@@ -208,11 +209,11 @@ export function CompetitorRefsEditor({
             {t("queue.draft.addCompetitor")}
           </Button>
 
-          <div className="rounded-lg border border-dashed bg-muted/10 p-3">
+          <div className="rounded-xl border border-dashed border-white/[0.08] bg-[#16161c] p-3">
             <Label className="text-xs">
               {t("queue.draft.addCompetitorByAsin")}
             </Label>
-            <p className="mb-2 text-muted-foreground/80 text-xs">
+            <p className="mb-2 text-xs text-zinc-500">
               {t("queue.draft.addCompetitorByAsinHint")}
             </p>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -246,7 +247,7 @@ export function CompetitorRefsEditor({
                 </SelectContent>
               </Select>
               <Button
-                className="w-fit"
+                className={`w-fit ${primaryButtonClass}`}
                 disabled={resolving || atMax}
                 onClick={() => void addByAsin()}
                 size="sm"

@@ -69,6 +69,13 @@ export function resolveModelPolicy(
       getRawSurfacePolicy("image-plans"),
     );
   }
+  if (input.surface === "image-studio") {
+    return toResolved(
+      "image-studio",
+      undefined,
+      getRawSurfacePolicy("image-studio"),
+    );
+  }
   if (input.surface === "chat") {
     if (!input.userGroup) {
       throw new ModelRoutingError(

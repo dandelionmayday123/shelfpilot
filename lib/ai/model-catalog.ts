@@ -6,6 +6,8 @@
  * `lib/models/config.ts` (`MODEL_CONFIG`); resolve via `lib/models/getModel.ts`.
  */
 
+import { IMAGE_STUDIO_MODEL_CONFIG } from "@/config/models/image-studio";
+
 export type ModelProvider =
   | "stepfun"
   | "nvidia"
@@ -21,11 +23,21 @@ export type ModelProvider =
 
 export type PlanCode = "trial" | "basic" | "pro" | "premium" | "credit";
 
+/** i18n key for the short badge shown in the chat model picker. */
+export type ChatModelBadgeKey =
+  | "chat.modelBadge.default"
+  | "chat.modelBadge.flagship"
+  | "chat.modelBadge.bestValue"
+  | "chat.modelBadge.fast"
+  | "chat.modelBadge.analysis"
+  | "chat.modelBadge.chinese";
+
 export type ChatModel = {
   id: string;
   name: string;
   provider: ModelProvider;
   description: string;
+  badgeKey?: ChatModelBadgeKey;
 };
 
 const PROVIDER_NAMES: Record<ModelProvider, string> = {
@@ -42,13 +54,95 @@ const PROVIDER_NAMES: Record<ModelProvider, string> = {
   deepseek: "DeepSeek",
 };
 
-export const MODEL_CATALOG = [
+/** Models shown in the chat picker (one flagship + one value tier per vendor). */
+export const CHAT_MODELS = [
+  {
+    id: "openai/gpt-4o-mini",
+    name: "GPT-4o Mini",
+    provider: "openai",
+    description: "Fast, affordable everyday chat",
+    badgeKey: "chat.modelBadge.fast",
+  },
   {
     id: "openai/gpt-5.5",
     name: "GPT-5.5",
     provider: "openai",
-    description: "Premium multimodal model for image planning",
+    description: "Default — OpenAI flagship for complex reasoning and long-form writing",
+    badgeKey: "chat.modelBadge.default",
   },
+  {
+    id: "anthropic/claude-sonnet-4.6",
+    name: "Claude Sonnet 4.6",
+    provider: "anthropic",
+    description: "Balanced quality and speed for listing copy and analysis",
+    badgeKey: "chat.modelBadge.flagship",
+  },
+  {
+    id: "anthropic/claude-haiku-4.5",
+    name: "Claude Haiku 4.5",
+    provider: "anthropic",
+    description: "Fast, low-cost responses for quick tasks",
+    badgeKey: "chat.modelBadge.fast",
+  },
+  {
+    id: "google/gemini-2.5-flash-lite",
+    name: "Gemini 2.5 Flash Lite",
+    provider: "google",
+    description: "Ultra-low cost for high-volume Q&A and translation",
+    badgeKey: "chat.modelBadge.bestValue",
+  },
+  {
+    id: "google/gemini-2.5-pro-preview-06-05",
+    name: "Gemini 2.5 Pro",
+    provider: "google",
+    description: "Deep analysis and long-context tasks",
+    badgeKey: "chat.modelBadge.analysis",
+  },
+  {
+    id: "deepseek/deepseek-v3.2",
+    name: "DeepSeek V3.2",
+    provider: "deepseek",
+    description: "Strong Chinese + English at low cost",
+    badgeKey: "chat.modelBadge.chinese",
+  },
+  {
+    id: "moonshotai/kimi-k2.5",
+    name: "Kimi K2.5",
+    provider: "moonshotai",
+    description: "Long-context Chinese assistant",
+    badgeKey: "chat.modelBadge.chinese",
+  },
+] as const satisfies readonly ChatModel[];
+
+const IMAGE_GENERATION_MODELS = [
+  {
+    id: "google/gemini-2.5-flash-image",
+    name: "Gemini 2.5 Flash Image",
+    provider: "google",
+    description: "Multimodal image generation for Image Studio",
+  },
+  {
+    id: "openai/gpt-5.4-image-2",
+    name: "GPT-5.4 Image 2",
+    provider: "openai",
+    description: "OpenAI high-quality image generation for Image Studio",
+  },
+  {
+    id: "openai/gpt-5-image-mini",
+    name: "GPT-5 Image Mini",
+    provider: "openai",
+    description: "OpenAI efficient image generation for Image Studio",
+  },
+  {
+    id: "openai/gpt-5-image",
+    name: "GPT-5 Image",
+    provider: "openai",
+    description: "OpenAI image generation for Image Studio",
+  },
+] as const satisfies readonly ChatModel[];
+
+/** Used by workflow surfaces; not shown in chat picker. */
+const WORKFLOW_ONLY_MODELS = [
   {
     id: "openai/gpt-5.4-mini",
     name: "GPT-5.4 Mini",
@@ -62,12 +156,6 @@ export const MODEL_CATALOG = [
     description: "Pro tier — efficient for writing and analysis",
   },
   {
-    id: "openai/gpt-4o-mini",
-    name: "GPT-4o Mini",
-    provider: "openai",
-    description: "OpenAI fast efficient multimodal model",
-  },
-  {
     id: "openai/gpt-4.1-mini",
     name: "GPT-4.1 Mini",
     provider: "openai",
@@ -75,43 +163,47 @@ export const MODEL_CATALOG = [
   },
 ] as const satisfies readonly ChatModel[];
 
-export const chatModels: ChatModel[] = [...MODEL_CATALOG];
+export const MODEL_CATALOG = [
+  ...CHAT_MODELS,
+  ...IMAGE_GENERATION_MODELS,
+  ...WORKFLOW_ONLY_MODELS,
+] as const satisfies readonly ChatModel[];
 
-/** Trial & Basic: free-model pool only */
+/** Text chat picker — excludes image-generation and workflow-only models. */
+export const chatModels: ChatModel[] = [...CHAT_MODELS];
+
+/** Trial & Basic: free / low-cost pool */
 export const TRIAL_BASIC_MODEL_IDS = [
-  "openai/gpt-4o-mini"
+  "openai/gpt-4o-mini",
+  "google/gemini-2.5-flash-lite",
 ] as const;
 
-/** Pro adds fast paid models */
+/** Pro tier unlocks flagship and specialty chat models. */
 export const PRO_ADDITIONAL_IDS = [
-  "openai/gpt-4.1-mini",
   "openai/gpt-5.5",
-  "openai/gpt-5.4-mini",
-  "openai/gpt-5-mini",
-] as const;
-
-/** Premium adds high-end models */
-export const PREMIUM_ADDITIONAL_IDS = [
-  "openai/gpt-5.5",
-  "openai/gpt-5.4-mini",
-  "openai/gpt-5-mini"
+  "anthropic/claude-sonnet-4.6",
+  "anthropic/claude-haiku-4.5",
+  "google/gemini-2.5-pro-preview-06-05",
+  "deepseek/deepseek-v3.2",
+  "moonshotai/kimi-k2.5",
 ] as const;
 
 export const TRIAL_MODEL_IDS = [...TRIAL_BASIC_MODEL_IDS];
 export const BASIC_MODEL_IDS = [...TRIAL_BASIC_MODEL_IDS];
 export const PRO_MODEL_IDS = [...TRIAL_BASIC_MODEL_IDS, ...PRO_ADDITIONAL_IDS];
-export const PREMIUM_MODEL_IDS = [
-  ...TRIAL_BASIC_MODEL_IDS,
-  ...PRO_ADDITIONAL_IDS,
-  ...PREMIUM_ADDITIONAL_IDS,
-];
+export const PREMIUM_ADDITIONAL_IDS = [...PRO_ADDITIONAL_IDS] as const;
+export const PREMIUM_MODEL_IDS = [...PRO_MODEL_IDS];
 
-/** Credit users and bypass users can access the full catalog */
+/** Credit users and bypass users can access the full chat catalog */
 export const ALL_MODEL_IDS = chatModels.map((model) => model.id);
 
-export const DEFAULT_CHAT_MODEL = "openai/gpt-4o-mini";
+export const DEFAULT_CHAT_MODEL = "openai/gpt-5.5";
 
-export const allowedModelIds = new Set(ALL_MODEL_IDS);
+export const allowedModelIds = new Set([
+  ...ALL_MODEL_IDS,
+  ...WORKFLOW_ONLY_MODELS.map((m) => m.id),
+  ...IMAGE_GENERATION_MODELS.map((m) => m.id),
+]);
 
 export const modelsByProvider = chatModels.reduce(
   (acc, model) => {
@@ -127,7 +219,7 @@ export function getProviderDisplayName(provider: ModelProvider): string {
 }
 
 export function getModelById(modelId: string): ChatModel | undefined {
-  return chatModels.find((model) => model.id === modelId);
+  return MODEL_CATALOG.find((model) => model.id === modelId);
 }
 
 export function getAllowedModelIdsForPlan(planCode: PlanCode): string[] {

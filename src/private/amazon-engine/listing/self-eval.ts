@@ -5,7 +5,7 @@
  * Readability / naturalness / stuffingRisk are informational only.
  */
 
-import { OPERATIONAL_WORD_TOLERANCE } from "@/lib/queue/job-limits";
+import { OPERATIONAL_CHARACTER_TOLERANCE } from "@/lib/queue/job-limits";
 import type {
   BrandConfig,
   GenerationConstraints,
@@ -18,15 +18,15 @@ export interface RunSelfEvalInput {
   constraints?: GenerationConstraints;
   brand?: BrandConfig;
   expectedBulletCount?: number;
-  titleTargetWords?: number;
-  bulletTargetWords?: number;
+  titleTargetCharacters?: number;
+  bulletTargetCharacters?: number;
 }
 
 const DEFAULT_BULLET_COUNT = 5;
 
 export function runSelfEval(input: RunSelfEvalInput): SelfEvalResult {
   const failures = collectHardFailures(input);
-  const wordAdvisories = collectWordCountAdvisories(input);
+  const characterAdvisories = collectCharacterCountAdvisories(input);
 
   const dimensions = {
     readability: scoreReadability(input.listing),
@@ -45,8 +45,8 @@ export function runSelfEval(input: RunSelfEvalInput): SelfEvalResult {
   let revisionAdvice: string | undefined;
   if (failures.length > 0) {
     revisionAdvice = buildRevisionAdvice(failures);
-    if (wordAdvisories.length > 0) {
-      revisionAdvice = `${revisionAdvice}\n${wordAdvisories.join("\n")}`;
+    if (characterAdvisories.length > 0) {
+      revisionAdvice = `${revisionAdvice}\n${characterAdvisories.join("\n")}`;
     }
   }
 
@@ -136,32 +136,32 @@ function collectHardFailures(input: RunSelfEvalInput): HardFailure[] {
   return failures;
 }
 
-function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter(Boolean).length;
+function countCharacters(text: string): number {
+  return text.trim().length;
 }
 
 /** Soft T/W guidance — appended to revision advice when hard failures exist. */
-function collectWordCountAdvisories(input: RunSelfEvalInput): string[] {
+function collectCharacterCountAdvisories(input: RunSelfEvalInput): string[] {
   const lines: string[] = [];
-  const tol = OPERATIONAL_WORD_TOLERANCE;
-  const titleTarget = input.titleTargetWords;
-  const bulletTarget = input.bulletTargetWords;
+  const tol = OPERATIONAL_CHARACTER_TOLERANCE;
+  const titleTarget = input.titleTargetCharacters;
+  const bulletTarget = input.bulletTargetCharacters;
 
   if (titleTarget != null) {
-    const got = countWords(input.listing.title);
+    const got = countCharacters(input.listing.title);
     if (got < titleTarget - tol || got > titleTarget + tol) {
       lines.push(
-        `Title has ${got} words; target ${titleTarget} (acceptable ${titleTarget - tol}–${titleTarget + tol}). Adjust titleEn length.`
+        `Title has ${got} characters; target ${titleTarget} (acceptable ${titleTarget - tol}–${titleTarget + tol}). Adjust titleListing length.`
       );
     }
   }
 
   if (bulletTarget != null) {
     for (const [index, bullet] of input.listing.bullets.entries()) {
-      const got = countWords(bullet);
+      const got = countCharacters(bullet);
       if (got < bulletTarget - tol || got > bulletTarget + tol) {
         lines.push(
-          `Bullet ${index + 1} has ${got} words; target ${bulletTarget} (acceptable ${bulletTarget - tol}–${bulletTarget + tol}). Adjust bulletsEn[${index}].`
+          `Bullet ${index + 1} has ${got} characters; target ${bulletTarget} (acceptable ${bulletTarget - tol}–${bulletTarget + tol}). Adjust bulletsListing[${index}] length.`
         );
       }
     }

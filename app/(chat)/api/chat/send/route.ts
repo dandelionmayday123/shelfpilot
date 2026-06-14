@@ -41,6 +41,20 @@ import {
 } from "@/lib/services/usage";
 import { generateUUID } from "@/lib/utils";
 import { chatSystemPrompt } from "@/config/prompts/chat";
+import {
+  getChatSkillSystemPrompt,
+  isChatSkillId,
+} from "@/lib/chat/skills";
+import {
+  deriveSkillSession,
+  EMPTY_SKILL_SESSION,
+} from "@/lib/chat/skill-session";
+import { getConversation } from "@/lib/storage/conversations";
+import {
+  buildGatewayUserContent,
+  extractDocumentAttachments,
+  extractUserText,
+} from "@/lib/chat/build-gateway-user-content";
 
 export const maxDuration = 60;
 
@@ -55,7 +69,13 @@ interface UIMessage {
   parts?: UIMessagePart[];
 }
 
-function toGatewayMessages(uiMessages: UIMessage[]): GatewayMessage[] {
+/**
+ * Convert all messages except the last user message to gateway format
+ * (text-only; prior context has no document attachments to inject).
+ * The last user message is handled separately via buildGatewayUserContent
+ * so document extracts are included.
+ */
+function historyToGatewayMessages(uiMessages: UIMessage[]): GatewayMessage[] {
   const out: GatewayMessage[] = [];
   for (const msg of uiMessages) {
     const role = msg.role === "user" ? "user" : "assistant";
@@ -92,6 +112,8 @@ export async function POST(request: Request) {
     messages?: UIMessage[];
     selectedChatModel?: string;
     clientRequestId?: string;
+    skillId?: string;
+    skillExecute?: boolean;
   };
 
   try {
@@ -247,23 +269,90 @@ export async function POST(request: Request) {
     return new Response(t("errors.invalidRequest"), { status: 400 });
   }
 
-  const gatewayMessages = toGatewayMessages(uiMessages);
+  let skillSystemPrompt: string | null = null;
+  if (body.skillExecute) {
+    const skillId = body.skillId?.trim();
+    if (!skillId || !isChatSkillId(skillId)) {
+      return Response.json(
+        { code: "INVALID_REQUEST", error: t("errors.invalidRequest") },
+        { status: 400 },
+      );
+    }
+
+    const conversation = await getConversation(userId, conversationId);
+    const pendingSkill = conversation
+      ? deriveSkillSession(conversation.messages)
+      : EMPTY_SKILL_SESSION;
+
+    if (
+      !pendingSkill.waitingForSkillInput ||
+      pendingSkill.selectedSkillId !== skillId
+    ) {
+      return Response.json(
+        { code: "INVALID_REQUEST", error: t("errors.invalidRequest") },
+        { status: 400 },
+      );
+    }
+
+    skillSystemPrompt = getChatSkillSystemPrompt(skillId);
+  }
+
+  // ── Build gateway messages ────────────────────────────────────────────────
+  // History messages (everything before the last user turn) use text-only
+  // conversion.  The last user message is built with document-awareness so
+  // extracted file content is injected before sending to the model.
+  const historyMessages = uiMessages.slice(0, -1);
+  const gatewayHistory = historyToGatewayMessages(historyMessages);
+
+  const documentAttachments = extractDocumentAttachments(uiMessages);
+  const userText = extractUserText(uiMessages);
+  const { content: lastUserContent, truncated: docTruncated } =
+    buildGatewayUserContent({
+      userText,
+      documentAttachments,
+      maxChars: planConfig.maxInputCharsPerRequest,
+    });
+
+  // Reject if the message is truly empty (no text, no extractable documents).
+  if (!lastUserContent.trim()) {
+    return new Response(t("errors.invalidRequest"), { status: 400 });
+  }
+
+  const gatewayMessages: GatewayMessage[] = [
+    ...gatewayHistory,
+    { role: "user", content: lastUserContent },
+  ];
+
   const systemMessage = chatSystemPrompt({
     selectedChatModel: modelId,
     currentDate: new Date().toISOString().slice(0, 10),
   });
-  const messagesWithSystem = [
-    { role: "system" as const, content: systemMessage },
+  const messagesWithSystem: GatewayMessage[] = [
+    { role: "system", content: systemMessage },
+    ...(skillSystemPrompt
+      ? [{ role: "system" as const, content: skillSystemPrompt }]
+      : []),
     ...gatewayMessages,
   ];
+
   const inputCharCount = gatewayMessages.reduce(
     (n, m) => n + m.content.length,
     0,
   );
+
+  // The builder already trims to maxInputCharsPerRequest for the last user
+  // turn, but guard against edge cases where history alone exceeds the limit.
   if (inputCharCount > planConfig.maxInputCharsPerRequest) {
     return Response.json(
       { code: "INTERNAL_ERROR", error: t("errors.inputTooLong") },
       { status: 400 },
+    );
+  }
+
+  // Log when document content was truncated to aid debugging.
+  if (docTruncated) {
+    console.info(
+      `[chat/send] document content truncated user=${userId} model=${modelId} chars=${inputCharCount}`,
     );
   }
 

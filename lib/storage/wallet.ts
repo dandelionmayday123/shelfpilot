@@ -44,6 +44,7 @@ const MODEL_PRICING_FALLBACK: Record<string, ModelPricing> = {
   "openai/gpt-oss-120b":                 { inputPer1KTokens: 0.000039,  outputPer1KTokens: 0.00019  },
   "anthropic/claude-sonnet-4.6":         { inputPer1KTokens: 0.003,     outputPer1KTokens: 0.015    },
   "anthropic/claude-opus-4.6":           { inputPer1KTokens: 0.005,     outputPer1KTokens: 0.025    },
+  "anthropic/claude-haiku-4.5":          { inputPer1KTokens: 0.0008,    outputPer1KTokens: 0.004    },
 };
 
 const FREE_FALLBACK: ModelPricing = { inputPer1KTokens: 0, outputPer1KTokens: 0 };

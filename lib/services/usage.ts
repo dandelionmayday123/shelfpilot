@@ -9,6 +9,7 @@ import type { BillingMode } from "./entitlement";
 export type OperationType =
   | "chat_request"
   | "chat_continue"
+  | "image_generate"
   | "image_plan_generation";
 
 export interface CreatePendingUsageInput {
