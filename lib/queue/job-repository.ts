@@ -33,6 +33,7 @@ export function createJob(userId: string, input: CreateJobInput) {
       keywords: input.keywords,
       state: "draft",
       stageData: stageData as Prisma.InputJsonValue,
+      ...(input.productId ? { productId: input.productId } : {}),
     },
   });
 }

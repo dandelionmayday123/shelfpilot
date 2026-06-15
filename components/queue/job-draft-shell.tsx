@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import {
+  ProductContextBanner,
+  useProductContext,
+} from "@/components/catalog/product-context-banner";
+import { buildProductInfo } from "@/lib/catalog/product-context";
 import { Button } from "@/components/ui/button";
 import {
   borderBottomBaseClass,
@@ -46,6 +51,7 @@ import { emptyGenerationConstraints } from "@/lib/queue/job-types";
 import {
   type AmazonMarketplace,
   DEFAULT_MARKETPLACE,
+  parseMarketplace,
 } from "@/lib/queue/marketplaces";
 import {
   normalizeCompetitorRefs,
@@ -82,6 +88,10 @@ export function JobDraftShell() {
   const { t } = useTranslation();
   const router = useRouter();
   const { status } = useSession();
+  const searchParams = useSearchParams();
+  const productId = searchParams.get("productId");
+  const { product } = useProductContext(productId);
+  const [prefilled, setPrefilled] = useState(false);
 
   const [title, setTitle] = useState("");
   const [marketplace, setMarketplace] =
@@ -112,6 +122,16 @@ export function JobDraftShell() {
     emptyGenerationConstraints()
   );
   const [createLoading, setCreateLoading] = useState(false);
+
+  useEffect(() => {
+    if (!product || prefilled) {
+      return;
+    }
+    setTitle((prev) => (prev.trim() ? prev : product.name));
+    setMarketplace(parseMarketplace(product.marketplace));
+    setProductInfo((prev) => (prev.trim() ? prev : buildProductInfo(product)));
+    setPrefilled(true);
+  }, [product, prefilled]);
 
   const onCreate = useCallback(async () => {
     if (!productInfo.trim()) {
@@ -146,6 +166,7 @@ export function JobDraftShell() {
           selectedHeaders,
           importStats,
           generationConstraints: constraints,
+          ...(productId ? { productId } : {}),
         }),
       });
       if (!res.ok) {
@@ -173,6 +194,7 @@ export function JobDraftShell() {
     selectedHeaders,
     marketplace,
     outputLanguage,
+    productId,
     productInfo,
     router,
     t,
@@ -227,6 +249,7 @@ export function JobDraftShell() {
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-4">
+          {productId ? <ProductContextBanner productId={productId} /> : null}
           <div className={cn(surfaceCardClass, "p-4")}>
             <div className="grid gap-4">
               <div className="grid gap-2">

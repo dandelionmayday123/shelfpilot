@@ -31,7 +31,10 @@ export async function getLatestStudioChat(
   return chat;
 }
 
-export async function createStudioChat(userId: string): Promise<string> {
+export async function createStudioChat(
+  userId: string,
+  productId?: string
+): Promise<string> {
   const id = generateUUID();
 
   await prisma.appChat.create({
@@ -41,6 +44,7 @@ export async function createStudioChat(userId: string): Promise<string> {
       title: STUDIO_CHAT_TITLE,
       visibility: "private",
       status: "active",
+      ...(productId ? { productId } : {}),
     },
   });
 
@@ -50,10 +54,10 @@ export async function createStudioChat(userId: string): Promise<string> {
 export async function getStudioChatForUser(
   userId: string,
   chatId: string
-): Promise<{ id: string; title: string } | null> {
+): Promise<{ id: string; title: string; productId: string | null } | null> {
   const chat = await prisma.appChat.findFirst({
     where: { id: chatId, userId },
-    select: { id: true, title: true },
+    select: { id: true, title: true, productId: true },
   });
 
   return chat;

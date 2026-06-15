@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import {
+  ProductContextBanner,
+  useProductContext,
+} from "@/components/catalog/product-context-banner";
+import { buildProductInfo } from "@/lib/catalog/product-context";
 import { Button } from "@/components/ui/button";
 import {
   borderBottomBaseClass,
@@ -41,6 +46,10 @@ export function ImagePlanDraftShell() {
   const { t } = useTranslation();
   const router = useRouter();
   const { status } = useSession();
+  const searchParams = useSearchParams();
+  const productId = searchParams.get("productId");
+  const { product } = useProductContext(productId);
+  const [prefilled, setPrefilled] = useState(false);
   const [title, setTitle] = useState("");
   const [notes, setNotes] = useState("");
   const [imageCount, setImageCount] = useState(IMAGE_COUNT_DEFAULT);
@@ -49,6 +58,15 @@ export function ImagePlanDraftShell() {
   );
   const [referenceImages, setReferenceImages] = useState<ReferenceImage[]>([]);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!product || prefilled) {
+      return;
+    }
+    setTitle((prev) => (prev.trim() ? prev : product.name));
+    setNotes((prev) => (prev.trim() ? prev : buildProductInfo(product)));
+    setPrefilled(true);
+  }, [product, prefilled]);
 
   const canSubmit =
     referenceImages.length >= 1 &&
@@ -71,6 +89,7 @@ export function ImagePlanDraftShell() {
           imageCount,
           sourceListingJobId,
           referenceImages,
+          ...(productId ? { productId } : {}),
         }),
       });
       if (!createRes.ok) {
@@ -158,6 +177,7 @@ export function ImagePlanDraftShell() {
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-4">
+          {productId ? <ProductContextBanner productId={productId} /> : null}
           <div className={cn(surfaceCardClass, "p-4")}>
             <div className="grid gap-4">
               <div className="grid gap-2">

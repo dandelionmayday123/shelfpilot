@@ -699,6 +699,18 @@ export const zh = {
   "catalog.errors.deleteFailed": "删除失败，请稍后重试",
   "catalog.errors.extractFailed": "AI 提取失败，请重试或改用手动填表",
   "catalog.errors.uploadFailed": "图片上传失败，请重试",
+  "catalog.context.creatingFor": "正在为该商品创建",
+  "catalog.context.viewProduct": "返回商品详情",
+  "catalog.detail.competitorAdd": "从竞品库关联",
+  "catalog.detail.competitorEmpty": "还没有关联竞品。",
+  "catalog.detail.competitorRemove": "移除",
+  "catalog.detail.competitorPickerTitle": "选择竞品",
+  "catalog.detail.competitorPickerEmpty": "竞品库为空，先到竞品库添加 ASIN。",
+  "catalog.detail.competitorSearch": "搜索竞品库…",
+  "catalog.detail.competitorLinked": "已关联竞品",
+  "catalog.detail.competitorUnlinked": "已移除竞品",
+  "catalog.detail.competitorLinkFailed": "关联失败，请稍后重试",
+  "catalog.detail.competitorClose": "完成",
 
   // Image plans
   "imagePlans.sidebar.entry": "图需工作室",

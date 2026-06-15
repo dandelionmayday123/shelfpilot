@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { CompetitorTab } from "@/components/catalog/competitor-tab";
 import {
   ProductFormPanel,
   type ProductFormValue,
@@ -209,9 +210,13 @@ export function ProductDetailShell({ productId }: { productId: string }) {
           ) : null}
 
           {tab === "competitors" ? (
-            <p className="rounded-md border border-dashed px-3 py-10 text-center text-muted-foreground text-sm">
-              {t("catalog.detail.competitorsComingSoon")}
-            </p>
+            <CompetitorTab
+              competitors={product.competitors}
+              onChanged={(next) => {
+                void mutate({ product: next }, { revalidate: false });
+              }}
+              productId={productId}
+            />
           ) : null}
 
           {tab === "media" ? (

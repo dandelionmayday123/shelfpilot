@@ -19,6 +19,7 @@ import {
   listJobsByUser,
 } from "@/lib/queue/job-repository";
 import { requireSessionUserId } from "@/lib/queue/job-service";
+import { productExistsForUser } from "@/lib/catalog/product-repository";
 import { isValidState } from "@/lib/queue/job-states";
 import {
   normalizeCompetitorRefs,
@@ -108,6 +109,14 @@ export async function POST(request: Request) {
     coerceGenerationConstraints(b.generationConstraints) ?? null;
   const brand = parseBrandConfig(b.brand);
 
+  let productId: string | undefined;
+  if (typeof b.productId === "string" && b.productId.trim()) {
+    const candidate = b.productId.trim();
+    if (await productExistsForUser(authd.userId, candidate)) {
+      productId = candidate;
+    }
+  }
+
   try {
     const created = await createJob(authd.userId, {
       title,
@@ -122,6 +131,7 @@ export async function POST(request: Request) {
       ...(keywordSource ? { keywordSource } : {}),
       ...(generationConstraints ? { generationConstraints } : {}),
       ...(brand ? { brand } : {}),
+      ...(productId ? { productId } : {}),
     });
 
     const fresh = await getJobByIdForUser(authd.userId, created.id);

@@ -26,6 +26,7 @@ export function createImagePlanJob(
       referenceImages: input.referenceImages as Prisma.InputJsonValue,
       state: "draft",
       stageData: {} as Prisma.InputJsonValue,
+      ...(input.productId ? { productId: input.productId } : {}),
     },
   });
 }

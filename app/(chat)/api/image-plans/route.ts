@@ -8,6 +8,7 @@ import {
   validateCreateInput,
 } from "@/lib/image-plans/image-plan-validation";
 import { parseReferenceImagesPayload } from "@/lib/image-plans/parse-reference-images";
+import { productExistsForUser } from "@/lib/catalog/product-repository";
 
 export async function GET() {
   const authd = await requireImagePlanSessionUserId();
@@ -62,6 +63,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: validationError.message }, { status: 400 });
   }
 
+  let productId: string | undefined;
+  if (typeof b.productId === "string" && b.productId.trim()) {
+    const candidate = b.productId.trim();
+    if (await productExistsForUser(authd.userId, candidate)) {
+      productId = candidate;
+    }
+  }
+
   try {
     const row = await createImagePlanJob(authd.userId, {
       title,
@@ -69,6 +78,7 @@ export async function POST(request: Request) {
       imageCount,
       sourceListingJobId,
       referenceImages,
+      ...(productId ? { productId } : {}),
     });
     return NextResponse.json({ job: mapImagePlanDTO(row) }, { status: 201 });
   } catch (error) {

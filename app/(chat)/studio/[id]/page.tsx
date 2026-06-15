@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { auth } from "@/app/(auth)/auth";
+import { ProductContextBanner } from "@/components/catalog/product-context-banner";
 import { ImageStudioWorkspace } from "@/components/image-studio/image-studio-workspace";
 import { getStudioChatForUser } from "@/lib/storage/studio-chat";
 
@@ -36,6 +37,11 @@ async function StudioChatPageInner({
 
   return (
     <div className="flex h-dvh min-h-0 flex-col">
+      {chat.productId ? (
+        <div className="shrink-0 px-3 pt-3">
+          <ProductContextBanner productId={chat.productId} />
+        </div>
+      ) : null}
       <ImageStudioWorkspace chatId={chat.id} initialDbTitle={chat.title} />
     </div>
   );

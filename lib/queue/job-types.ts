@@ -322,6 +322,8 @@ export type CreateJobInput = {
   bulletCount?: number;
   brand?: BrandConfig;
   generationConstraints?: GenerationConstraints;
+  /** Optional owning Product (「我的商品」) this job belongs to. */
+  productId?: string;
 };
 
 export type UpdateJobFieldsInput = {

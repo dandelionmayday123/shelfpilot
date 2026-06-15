@@ -112,6 +112,60 @@ export function deleteProductForUser(userId: string, id: string) {
   return prisma.product.deleteMany({ where: { id, userId } });
 }
 
+/** Lightweight ownership check used before linking a job/session to a product. */
+export async function productExistsForUser(
+  userId: string,
+  id: string
+): Promise<boolean> {
+  const row = await prisma.product.findFirst({
+    where: { id, userId },
+    select: { id: true },
+  });
+  return row !== null;
+}
+
+export async function addCompetitorLink(
+  userId: string,
+  productId: string,
+  asinProductId: string
+): Promise<"ok" | "not_found" | "exists"> {
+  const owns = await productExistsForUser(userId, productId);
+  if (!owns) {
+    return "not_found";
+  }
+  const asin = await prisma.asinProduct.findUnique({
+    where: { id: asinProductId },
+    select: { id: true },
+  });
+  if (!asin) {
+    return "not_found";
+  }
+  try {
+    await prisma.productCompetitor.create({
+      data: { productId, asinProductId },
+    });
+    return "ok";
+  } catch {
+    // Unique constraint → already linked.
+    return "exists";
+  }
+}
+
+export async function removeCompetitorLink(
+  userId: string,
+  productId: string,
+  asinProductId: string
+): Promise<boolean> {
+  const owns = await productExistsForUser(userId, productId);
+  if (!owns) {
+    return false;
+  }
+  const result = await prisma.productCompetitor.deleteMany({
+    where: { productId, asinProductId },
+  });
+  return result.count > 0;
+}
+
 /**
  * Loads the latest related job/chat per pipeline stage and folds them into a
  * status summary. Kept here (not the mapper) because it issues queries.

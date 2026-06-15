@@ -749,6 +749,18 @@ export const en: Record<TranslationKey, string> = {
   "catalog.errors.extractFailed":
     "AI extraction failed — retry or use the manual form",
   "catalog.errors.uploadFailed": "Image upload failed, please retry",
+  "catalog.context.creatingFor": "Creating for this product",
+  "catalog.context.viewProduct": "Back to product",
+  "catalog.detail.competitorAdd": "Link from library",
+  "catalog.detail.competitorEmpty": "No linked competitors yet.",
+  "catalog.detail.competitorRemove": "Remove",
+  "catalog.detail.competitorPickerTitle": "Select competitor",
+  "catalog.detail.competitorPickerEmpty": "Competitor library is empty. Add an ASIN there first.",
+  "catalog.detail.competitorSearch": "Search competitor library…",
+  "catalog.detail.competitorLinked": "Competitor linked",
+  "catalog.detail.competitorUnlinked": "Competitor removed",
+  "catalog.detail.competitorLinkFailed": "Failed to link, please retry",
+  "catalog.detail.competitorClose": "Done",
 
   // Image plans
   "imagePlans.sidebar.entry": "Image Requirements Studio",
